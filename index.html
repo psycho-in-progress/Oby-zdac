@@ -592,16 +592,16 @@ function cntLabel(n){ return n === 0 ? ["dziś",""] : n === 1 ? ["jutro",""] : [
 function allDeadlines(){
   const mine = state.terms.map(x => ({ p:x.przedmiot, n:x.nazwa, d:x.data, g:x.godzina || "", o:x.opis || "", id:x.id, zast:x.zastepuje || "" }));
   const replaced = new Set(mine.map(x => x.zast).filter(Boolean));
-  const base = TERMINY.map((x, i) => ({ ...x, key:"s" + i })).filter(x => !replaced.has(x.key));
+  const base = TERMINY.map(x => ({ ...x, key: x.p + "|" + x.n })).filter(x => !replaced.has(x.key));
   return [...base, ...mine];
 }
 function dlRow(x, opts){
   const s = SUBJECTS.find(y => y.id === x.p); const col = s ? `var(${s.kolor})` : "var(--accent)";
   const subj = opts.subj && s ? `<span class="sub">${esc(s.nazwa)}</span> ` : "";
   const tag = x.id ? `<span class="tag">dopisane</span>` : (x.c && !x.own ? `<span class="tag">${x.max ? "najpóźniej" : "z planu"}</span>` : "");
-  const del = x.id && state.canWrite ? `<button class="btn small danger" data-tdel="${esc(x.id)}">Usuń</button>` : "";
+  const del = (state.canWrite && state.db ? `<button class="btn small ghost" data-tset="${esc(x.id || x.key)}">Zmień</button>` : "") + (x.id && state.canWrite ? `<button class="btn small danger" data-tdel="${esc(x.id)}">Usuń</button>` : "");
   if (!x.d) return `<div class="dl undated" style="--c:${col}"><div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
-    ${state.canWrite && state.db ? `<div class="acts"><button class="btn small ghost" data-tset="${x.key}">Dopisz datę</button></div>` : ""}</div>`;
+    ${state.canWrite && state.db ? `<div class="acts"><button class="btn small ghost" data-tset="${esc(x.key)}">Dopisz datę</button></div>` : ""}</div>`;
   const n = daysTo(x.d); const [a, b] = cntLabel(n);
   return `<div class="dl${n <= 7 ? " soon" : ""}" style="--c:${col}"><div class="cnt"><b>${a}</b><small>${b}</small></div>
     <div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}${tag}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
@@ -611,22 +611,22 @@ function upcoming(p){ const t = todayIso(); return allDeadlines().filter(x => x.
 function termForm(pre){
   if (!(state.canWrite && state.db)) return "";
   const s = pre && SUBJECTS.find(y => y.id === pre.p);
-  return `<form class="add" id="termform"${pre ? ` data-zast="${pre.key}"` : ""}>
+  return `<form class="add" id="termform"${pre ? ` data-zast="${esc(pre.id ? pre.zast : pre.key)}"${pre.id ? ` data-edit="${esc(pre.id)}"` : ""}` : ""}>
     <label>Przedmiot<select id="tf-p">${SUBJECTS.map(y => `<option value="${y.id}"${pre && pre.p === y.id ? " selected" : ""}>${esc(y.nazwa)}</option>`).join("")}</select></label>
     <label>Co<input id="tf-n" required maxlength="120" value="${pre ? esc(pre.n) : ""}" placeholder="np. Wejściówka 3"></label>
-    <label>Data<input id="tf-d" required type="date"></label>
-    <label>Godzina (opcjonalnie)<input id="tf-g" type="time"></label>
+    <label>Data<input id="tf-d" required type="date" value="${pre && pre.d ? esc(pre.d) : ""}"></label>
+    <label>Godzina (opcjonalnie)<input id="tf-g" type="time" value="${pre && /^\d\d:\d\d$/.test(pre.g || "") ? pre.g : ""}"></label>
     <label>Notatka (opcjonalnie)<input id="tf-o" maxlength="200" value="${pre ? esc(pre.o) : ""}"></label>
     <button class="btn" type="submit">Zapisz termin</button><p class="msg" id="tf-msg"></p></form>`;
 }
 function renderTerms(){
   const up = upcoming(); const und = allDeadlines().filter(x => !x.d);
-  const pre = state.termPre ? allDeadlines().find(x => x.key === state.termPre) : null;
+  const pre = state.termPre ? allDeadlines().find(x => x.key === state.termPre || x.id === state.termPre) : null;
   return `<header><div class="eyebrow">Odliczanie</div><h1>Terminy zaliczeń</h1>
-    <p class="lede">Kolokwia, wejściówki, wyjściówki i oddanie prac. Część terminów wynika z sylabusów i planu zajęć. Pozostałe dopisujesz sama, gdy prowadzący je poda.</p></header>
+    <p class="lede">Kolokwia, wejściówki, wyjściówki i oddanie prac. Część terminów wynika z sylabusów i planu zajęć. Pozostałe dopisujesz sama, gdy prowadzący je poda. Na tej stronie dodane i zmienione terminy zapisują się w tej przeglądarce.</p></header>
     <section class="panel"><div class="panel-head"><h2>Nadchodzące</h2><span class="chip">${up.length}</span></div>
     <div class="cd-list">${up.length ? up.map(x => dlRow(x, { subj:true })).join("") : `<div class="empty">Brak nadchodzących terminów z datą.</div>`}</div></section>
-    <section class="panel" id="dopisz"><div class="panel-head"><h2>${pre ? "Dopisz datę: " + esc(pre.n) : "Dodaj termin"}</h2></div>${termForm(pre) || `<p class="note">Terminy dopisuje właścicielka atlasu.</p>`}</section>
+    <section class="panel" id="dopisz"><div class="panel-head"><h2>${pre ? (pre.d ? "Zmień termin: " : "Dopisz datę: ") + esc(pre.n) : "Dodaj termin"}</h2></div>${termForm(pre) || `<p class="note">Terminy dopisuje właścicielka atlasu.</p>`}</section>
     <section class="panel"><div class="panel-head"><h2>Bez daty</h2><span class="chip">${und.length}</span></div>
     <p class="note">Wiadomo z sylabusów, że będą, ale daty jeszcze nie znamy.</p>
     <div class="cd-list">${und.map(x => dlRow(x, { subj:true })).join("")}</div></section>` + scaleFooter();
@@ -811,7 +811,7 @@ async function openPdf(url, title){
     const buf = await res.arrayBuffer(); if (tok !== reader.token) return;
     reader.bytes = new Uint8Array(buf.slice(0));
     $("#reader-dl").hidden = false;
-    if (!window.pdfjsLib) { body.innerHTML = '<iframe title="PDF" src="' + url + '" style="width:100%;height:100%;min-height:80vh;border:0;background:#fff"></iframe>'; return; }
+    if (!window.pdfjsLib) throw new Error("brak pdf.js");
     const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise; if (tok !== reader.token) return;
     body.innerHTML = ""; $("#reader-pg").textContent = pdf.numPages + " str.";
     const w = Math.min(body.clientWidth - 32, 980), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -871,7 +871,7 @@ document.addEventListener("submit", async e => {
   if (e.target.id !== "termform") return; e.preventDefault();
   const msg = $("#tf-msg"); const rec = { przedmiot: $("#tf-p").value, nazwa: $("#tf-n").value.trim(), data: $("#tf-d").value, godzina: $("#tf-g").value, opis: $("#tf-o").value.trim(), zastepuje: e.target.dataset.zast || "", dodano: new Date().toISOString() };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.data)) { msg.textContent = "Podaj datę."; return; }
-  try { await state.db.collection("terminy").add(rec); state.termPre = ""; render(); }
+  try { await state.db.collection("terminy").add(rec); if (e.target.dataset.edit) await state.db.collection("terminy").doc(e.target.dataset.edit).delete(); state.termPre = ""; render(); }
   catch (err) { msg.textContent = "Nie udało się zapisać. Spróbuj ponownie za chwilę."; }
 });
 document.addEventListener("submit", async e => {
@@ -887,10 +887,24 @@ document.addEventListener("submit", async e => {
 function saveLocal(){ try { localStorage.setItem("atlas-postep", JSON.stringify(state.done)); } catch (e) {} }
 try { state.done = JSON.parse(localStorage.getItem("atlas-postep") || "{}") || {}; } catch (e) { state.done = {}; }
 
-/* Wersja GitHub: narzędzia i dopisane terminy zapisane na stałe */
-state.tools = [{"id": "edu-notatki-przepisane", "dodano": "2026-11-26T22:15:00.000Z", "nazwa": "Notatki z wykładów (przepisane słowo w słowo)", "opis": "Odręczne notatki ze skanów, strony 1–10", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/przepisane.html"}, {"id": "givn116k7gux71i25mz1", "dodano": "2026-11-26T19:51:11.007Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-poznawcza", "url": "https://claude.ai/artifact/66gN1X9xToeiXm3BqJb1Uh"}, {"id": "or6ypfisl16oorsprbca", "dodano": "2026-11-26T19:54:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "metodologia-i-statystyka", "url": "https://claude.ai/artifact/GBR157EYeHiV5swVCz5vEZ"}, {"id": "oaup2mabbu4pko74lz85", "dodano": "2026-11-26T19:56:16Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-kliniczna-i-zdrowia", "url": "https://claude.ai/artifact/FoVR76cSfAiXzcVPtgK9j8"}, {"id": "vwqs3xr0caf0zopvqmrq", "dodano": "2026-11-26T19:57:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-edukacji", "url": "https://claude.ai/artifact/NfRG2zwESXUE5esnqA3sog"}, {"id": "rvist80qsl22bofdc4n9", "dodano": "2026-11-26T20:40:41Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-pracy-i-organizacji", "url": "https://claude.ai/artifact/D4YFQGLPoQtJSYq7SdqaZt"}, {"id": "edu-notatka-w1", "dodano": "2026-11-29T08:00:00Z", "nazwa": "Notatka z pytaniami: Wykład 1. Specyfika i obszary psychologii edukacji", "opis": "20 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w1.html"}, {"id": "edu-notatka-w2", "dodano": "2026-11-29T08:00:01Z", "nazwa": "Notatka z pytaniami: Wykład 2. Efekt oczekiwań interpersonalnych", "opis": "18 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w2.html"}, {"id": "edu-notatka-w3", "dodano": "2026-11-29T08:00:02Z", "nazwa": "Notatka z pytaniami: Wykład 3. Proces nauczania i uczenia się", "opis": "21 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w3.html"}, {"id": "edu-notatka-w4-6", "dodano": "2026-11-29T08:00:03Z", "nazwa": "Notatka z pytaniami: Wykłady 4–6. Różnice indywidualne, trudności, diagnoza", "opis": "40 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w4.html"}];
-state.terms = [{"id": "z7qxef40ouucp287hilu", "data": "2027-01-17", "godzina": "11:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-pracy-i-organizacji", "zastepuje": "s21"}, {"id": "dhjrdntqt9lbno4i9khs", "data": "2027-01-30", "godzina": "10:00", "nazwa": "Egzamin", "opis": "", "przedmiot": "psychologia-poznawcza", "zastepuje": ""}, {"id": "y264yow8g4e84os5ju1l", "data": "2027-01-31", "godzina": "10:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-edukacji", "zastepuje": "s24"}, {"id": "ow9ny68cu2jw38l3c3vx", "data": "2027-02-06", "godzina": "12:30", "nazwa": "Egzamin", "opis": "", "przedmiot": "metodologia-i-statystyka", "zastepuje": "s22"}];
-state.toolsLoaded = true;
+/* Wersja GitHub: narzędzia i terminy z Atlasu na stałe + zmiany zapisywane w tej przeglądarce */
+const BASE = { narzedzia: [{"id": "edu-notatki-przepisane", "dodano": "2026-11-26T22:15:00.000Z", "nazwa": "Notatki z wykładów (przepisane słowo w słowo)", "opis": "Odręczne notatki ze skanów, strony 1–10", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/przepisane.html"}, {"id": "givn116k7gux71i25mz1", "dodano": "2026-11-26T19:51:11.007Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-poznawcza", "url": "https://claude.ai/artifact/66gN1X9xToeiXm3BqJb1Uh"}, {"id": "or6ypfisl16oorsprbca", "dodano": "2026-11-26T19:54:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "metodologia-i-statystyka", "url": "https://claude.ai/artifact/GBR157EYeHiV5swVCz5vEZ"}, {"id": "oaup2mabbu4pko74lz85", "dodano": "2026-11-26T19:56:16Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-kliniczna-i-zdrowia", "url": "https://claude.ai/artifact/FoVR76cSfAiXzcVPtgK9j8"}, {"id": "vwqs3xr0caf0zopvqmrq", "dodano": "2026-11-26T19:57:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-edukacji", "url": "https://claude.ai/artifact/NfRG2zwESXUE5esnqA3sog"}, {"id": "rvist80qsl22bofdc4n9", "dodano": "2026-11-26T20:40:41Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-pracy-i-organizacji", "url": "https://claude.ai/artifact/D4YFQGLPoQtJSYq7SdqaZt"}, {"id": "edu-notatka-w1", "dodano": "2026-11-29T08:00:00Z", "nazwa": "Notatka z pytaniami: Wykład 1. Specyfika i obszary psychologii edukacji", "opis": "20 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w1.html"}, {"id": "edu-notatka-w2", "dodano": "2026-11-29T08:00:01Z", "nazwa": "Notatka z pytaniami: Wykład 2. Efekt oczekiwań interpersonalnych", "opis": "18 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w2.html"}, {"id": "edu-notatka-w3", "dodano": "2026-11-29T08:00:02Z", "nazwa": "Notatka z pytaniami: Wykład 3. Proces nauczania i uczenia się", "opis": "21 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w3.html"}, {"id": "edu-notatka-w4-6", "dodano": "2026-11-29T08:00:03Z", "nazwa": "Notatka z pytaniami: Wykłady 4–6. Różnice indywidualne, trudności, diagnoza", "opis": "40 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w4.html"}], terminy: [{"id": "z7qxef40ouucp287hilu", "data": "2027-01-17", "godzina": "11:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-pracy-i-organizacji", "zastepuje": "psychologia-pracy-i-organizacji|Egzamin"}, {"id": "dhjrdntqt9lbno4i9khs", "data": "2027-01-30", "godzina": "10:00", "nazwa": "Egzamin", "opis": "", "przedmiot": "psychologia-poznawcza", "zastepuje": "psychologia-poznawcza|Egzamin"}, {"id": "y264yow8g4e84os5ju1l", "data": "2027-01-31", "godzina": "10:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-edukacji", "zastepuje": "psychologia-edukacji|Egzamin"}, {"id": "kliniczna-projekt", "data": "2027-01-31", "godzina": "", "nazwa": "Projekt: interwencja zdrowotna", "opis": "", "przedmiot": "psychologia-kliniczna-i-zdrowia", "zastepuje": "psychologia-kliniczna-i-zdrowia|Projekt: interwencja zdrowotna"}, {"id": "ow9ny68cu2jw38l3c3vx", "data": "2027-02-06", "godzina": "12:30", "nazwa": "Egzamin", "opis": "", "przedmiot": "metodologia-i-statystyka", "zastepuje": "metodologia-i-statystyka|Egzamin"}] };
+const LS_KEY = "atlas-gh-zmiany";
+function lsLoad(){ try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function lsSave(d){ try { localStorage.setItem(LS_KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+function applyLocal(){
+  const d = lsLoad();
+  for (const c of ["terminy", "narzedzia"]) {
+    const x = d[c] || {}; const rm = new Set(x.rm || []);
+    state[c === "terminy" ? "terms" : "tools"] = [...BASE[c], ...(x.add || [])].filter(y => !rm.has(y.id));
+  }
+}
+function lsCol(c){ const d = lsLoad(); d[c] = d[c] || { add: [], rm: [] }; d[c].add = d[c].add || []; d[c].rm = d[c].rm || []; return d; }
+const localDb = { collection: c => ({
+  add: async rec => { const d = lsCol(c); d[c].add.push({ id: "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...rec }); if (!lsSave(d)) throw new Error("storage"); applyLocal(); render(); },
+  doc: id => ({ delete: async () => { const d = lsCol(c); d[c].rm.push(id); if (!lsSave(d)) throw new Error("storage"); applyLocal(); render(); } })
+}) };
+state.db = localDb; state.canWrite = true; state.toolsLoaded = true; applyLocal();
 
 render();
 
