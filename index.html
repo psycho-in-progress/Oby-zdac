@@ -1,78 +1,928 @@
 <!doctype html>
 <html lang="pl">
 <head>
+<title>Atlas studiów psychologii</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Notatki ze studiów</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#fafbf8;--sunk:#f0f2ed;--line:#e5e8e1;--ink:#121a2c;--muted:#3d4556;--link:#1f3a62}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141712;--sunk:#1b1f19;--line:#2c3129;--ink:#e8ebe4;--muted:#b4baae;--link:#9db8e0}}
-:root[data-theme="dark"]{--bg:#141712;--sunk:#1b1f19;--line:#2c3129;--ink:#e8ebe4;--muted:#b4baae;--link:#9db8e0}
+/* Układ: wąska kolumna nawigacji (semestry → przedmioty) + szeroka kolumna treści; na telefonie nawigacja nad treścią. */
+:root{
+  --bg:#fafbf8; --surface:#ffffff; --sunk:#f0f2ed; --ink:#121a2c; --muted:#3d4556; --line:#e5e8e1;
+  --accent:#1f3a62; --exam:#b3261e; --accent-soft:#eef1ea; --ok:#2f7a52; --ok-soft:#ddefe4; --warn:#9a5b12;
+  --h1:#2d5b8c; --h2:#7a4e9a; --h3:#2f7a6b; --h4:#a2582f; --h5:#5d6b1e; --h6:#8a3b62;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1a1c17; --surface:#22251f; --sunk:#2a2e26; --ink:#f0f2ec; --muted:#c2c7ba; --line:#383c33;
+  --accent:#b3c6e8; --exam:#ff8a80; --accent-soft:#2e3329; --ok:#7fcfa0; --ok-soft:#1d3528; --warn:#e2a865;
+  --h1:#8db6e6; --h2:#c3a0e0; --h3:#7fd0c0; --h4:#e8a47d; --h5:#bfcf72; --h6:#e79ac0; color-scheme:dark; }}
+:root[data-theme="dark"]{
+  --bg:#1a1c17; --surface:#22251f; --sunk:#2a2e26; --ink:#f0f2ec; --muted:#c2c7ba; --line:#383c33;
+  --accent:#b3c6e8; --exam:#ff8a80; --accent-soft:#2e3329; --ok:#7fcfa0; --ok-soft:#1d3528; --warn:#e2a865;
+  --h1:#8db6e6; --h2:#c3a0e0; --h3:#7fd0c0; --h4:#e8a47d; --h5:#bfcf72; --h6:#e79ac0; color-scheme:dark; }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
-h1{font-family:'Playfair Display',Georgia,serif;font-size:2.2rem;line-height:1.15;margin:0 0 8px}
-.lead{color:var(--muted);margin:0 0 32px}
-section{border-top:1px solid var(--line);padding:22px 0}
-h2{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;margin:0 0 12px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);text-decoration:none}
-li a:hover{border-color:var(--link)}
-li a b{font-weight:600}
-li a span{color:var(--muted);font-size:.88rem;white-space:nowrap}
-li a.ext span::after{content:" ↗"}
-.none{color:var(--muted);font-size:.95rem}
-footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
-footer a{color:var(--link)}
-@media (max-width:560px){li a{flex-direction:column;gap:2px}li a span{white-space:normal}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* Nawigacja */
+nav.side{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 20px);display:flex;flex-direction:column;gap:18px}
+@media (max-width:820px){nav.side{position:static}}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.15;text-decoration:none;color:var(--ink);text-wrap:balance}
+.brand small{display:block;font-family:var(--f-body);font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:.02em;margin-top:4px}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.navgroup{display:flex;flex-direction:column;gap:2px}
+.navgroup h3{margin:0 0 6px;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.navlink{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.navlink:hover{background:var(--sunk)}
+.navlink[aria-current="page"]{background:var(--accent-soft);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c)}
+.navlink .pct{margin-left:auto;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+@media (max-width:820px){.navgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}
+
+/* Ogólne */
+main{min-width:0;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+h2{font-size:1.25rem}
+.lede{color:var(--muted);max-width:65ch;margin:8px 0 0}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:var(--sunk);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.btn{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:.8rem}
+.btn.danger{border-color:var(--warn);color:var(--warn);background:transparent}
+
+/* Strona główna */
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px}
+.stat b{font-family:var(--f-display);font-size:1.5rem;display:block;line-height:1}
+.stat span{font-size:.8rem;color:var(--muted)}
+.term{display:flex;flex-direction:column;gap:14px}
+.term-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.block-label{font-size:.82rem;color:var(--muted);margin:6px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c);transition:transform .12s}
+.card:hover{transform:translateY(-2px)}
+.card h2{font-size:1.08rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.bar{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.card .foot{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.howto{background:var(--sunk);border-radius:var(--r);padding:14px 16px;font-size:.88rem;color:var(--muted);max-width:75ch}
+.howto b{color:var(--ink)}
+
+/* Wyniki wyszukiwania */
+.results{display:flex;flex-direction:column;gap:8px}
+.hit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);display:block}
+.hit small{color:var(--muted);display:block}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px}
+
+/* Przedmiot */
+.subj-head{border-left:5px solid var(--c);padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fact{background:var(--surface);padding:10px 14px}
+.fact span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fact b{font-weight:600}
+.exam{color:var(--exam)!important;font-weight:700!important}
+.chip.exam{background:transparent;border:1px solid var(--exam)}
+.fact small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:2px}
+section.panel{display:flex;flex-direction:column;gap:12px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.tabs{display:inline-flex;background:var(--sunk);border-radius:8px;padding:3px;gap:2px}
+.tabs button{font:inherit;font-size:.84rem;border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.topics{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.topic.done{background:var(--ok-soft);border-color:transparent}
+.topic .no{font-family:var(--f-mono);font-size:.78rem;color:var(--c);padding-top:2px;min-width:2.2em}
+.topic h4{margin:0;font-size:.98rem;font-weight:600;line-height:1.35}
+.topic p{margin:2px 0 0;color:var(--muted);font-size:.88rem;max-width:72ch}
+.mats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mat{font:inherit;border:0;cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:3px 10px 3px 4px;border-radius:7px;background:var(--accent-soft);color:var(--ink);text-decoration:none;line-height:1.3}
+.mat:hover{text-decoration:underline}
+.pdf{font-family:var(--f-mono);font-size:.62rem;font-weight:500;padding:2px 5px;border-radius:4px;background:var(--c, var(--accent));color:var(--surface)}
+.matlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.matitem{font:inherit;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink)}
+.matitem:hover{border-color:var(--c)}
+.matitem b{font-size:.9rem}
+.matitem small{color:var(--muted);font-size:.78rem}
+.topic .lit{margin:6px 0 0;padding-left:16px;font-size:.84rem}
+.topic .lit li{margin:2px 0}
+.topic .row{grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted);cursor:pointer}
+.check input{accent-color:var(--ok);width:16px;height:16px}
+.topic.done .check{color:var(--ok);font-weight:600}
+.litlist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+.litlist li::marker{color:var(--c)}
+.assess{width:100%;border-collapse:collapse;font-size:.88rem}
+.assess th,.assess td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.assess th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.assess td.num{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.note{font-size:.84rem;color:var(--muted);max-width:75ch}
+
+/* Narzędzia */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.tool a.t{font-weight:600;text-decoration:none}
+.tool a.t:hover{text-decoration:underline}
+.tool p{margin:0;font-size:.84rem;color:var(--muted)}
+.tool .acts{display:flex;gap:6px;margin-top:auto}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--muted);font-size:.9rem}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;background:var(--sunk);padding:12px;border-radius:var(--r);align-items:end}
+form.add label{display:flex;flex-direction:column;gap:3px;font-size:.76rem;color:var(--muted);font-weight:600}
+form.add input,form.add select{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);min-width:0}
+.msg{font-size:.82rem;color:var(--warn);grid-column:1/-1;margin:0}
+.msg:empty{display:none}
+/* Plan zajęć */
+.next{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.next-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.next-head b{font-family:var(--f-display);font-size:1.1rem}
+.zjazd{display:flex;flex-direction:column;gap:8px}
+.zjazd.past{opacity:.55}
+.zjazd h3{margin:0;font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.day{display:flex;flex-direction:column;gap:6px}
+.day h4{margin:4px 0 0;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.cls{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c, var(--line));text-decoration:none;color:var(--ink)}
+a.cls:hover{background:var(--sunk)}
+.cls .time{font-family:var(--f-mono);font-size:.82rem;font-variant-numeric:tabular-nums}
+.cls .what{font-weight:600;font-size:.92rem}
+.cls .who{grid-column:2/-1;font-size:.8rem;color:var(--muted)}
+.cls .where{font-size:.78rem;white-space:nowrap}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:1px}
+.tag.on{background:var(--accent-soft);color:var(--accent)}
+.tag.warn{color:var(--warn)}
+@media (max-width:520px){.cls{grid-template-columns:minmax(0,1fr) auto}.cls .time{grid-column:1/-1}}
+/* Czytnik PDF */
+.reader[hidden]{display:none}
+.reader{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.reader-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top, 0px) + 10px) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));border-bottom:1px solid var(--line);background:var(--surface)}
+.reader-bar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
+.reader-bar .pg{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.reader-body{flex:1;overflow:auto;padding:16px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.reader-body canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px}
+.reader-msg{color:var(--muted);font-size:.9rem;padding:40px 0;text-align:center;max-width:50ch}
+footer.scale{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer.scale .mono{font-size:.76rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cd-list{display:flex;flex-direction:column;gap:8px}
+.dl{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:9px 12px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface)}
+.dl .cnt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;line-height:1.1;text-align:center}
+.dl .cnt b{display:block;font-size:1.35rem;font-weight:700;color:var(--ink)}
+.dl .cnt small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dl.soon{background:var(--accent-soft)}
+.dl .what{font-weight:600;font-size:.93rem}
+.dl .sub{font-size:.8rem;color:var(--muted)}
+.dl .when{font-size:.8rem;white-space:nowrap;text-align:right;color:var(--muted)}
+.dl .acts{grid-column:2/-1}
+.dl.undated{grid-template-columns:minmax(0,1fr) auto}
+.dl.undated .acts{grid-column:auto}
+.tag{font-size:.7rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;font-weight:500;white-space:nowrap}
+@media (max-width:560px){.dl{grid-template-columns:4.2em minmax(0,1fr)}.dl .when{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
-<main>
-<h1>Notatki ze studiów</h1>
-<p class="lead">Psychologia, rok 2, semestr zimowy 2026/27. Moje notatki z pytaniami do powtórek.</p>
 
-<section>
-<h2>Psychologia edukacji</h2>
-<ul>
-<li><a href="notatki/edukacja/w1.html"><b>Wykład 1. Specyfika i obszary psychologii edukacji</b><span>20 pytań</span></a></li>
-<li><a href="notatki/edukacja/w2.html"><b>Wykład 2. Efekt oczekiwań interpersonalnych</b><span>18 pytań</span></a></li>
-<li><a href="notatki/edukacja/w3.html"><b>Wykład 3. Proces nauczania i uczenia się</b><span>21 pytań</span></a></li>
-<li><a href="notatki/edukacja/w4.html"><b>Wykłady 4–6. Różnice indywidualne, trudności, diagnoza</b><span>40 pytań</span></a></li>
-<li><a href="notatki/edukacja/przepisane.html"><b>Notatki z wykładów przepisane słowo w słowo</b><span>strony 1–10</span></a></li>
-<li><a class="ext" href="https://claude.ai/artifact/NfRG2zwESXUE5esnqA3sog" target="_blank" rel="noopener"><b>Test + fiszki</b><span>na Claude</span></a></li>
-</ul>
-</section>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div class="reader-bar"><b id="reader-title">Plik</b><span class="pg" id="reader-pg"></span>
+    <button class="btn small ghost" type="button" id="reader-dl" hidden>Pobierz</button>
+    <button class="btn small" type="button" id="reader-close">Zamknij</button></div>
+  <div class="reader-body" id="reader-body"></div>
+</div>
+<div class="wrap">
+  <nav class="side" aria-label="Przedmioty">
+    <a class="brand" href="#">Atlas studiów<small>Psychologia · SWPS Poznań · niestacjonarne</small></a>
+    <input class="search" id="q" type="search" placeholder="Szukaj tematu, autora, pojęcia…" aria-label="Szukaj w materiałach">
+    <div class="navgroups" id="nav"></div>
+  </nav>
+  <main id="main"></main>
+</div>
 
-<section>
-<h2>Psychologia poznawcza</h2>
-<ul><li><a class="ext" href="https://claude.ai/artifact/66gN1X9xToeiXm3BqJb1Uh" target="_blank" rel="noopener"><b>Test + fiszki</b><span>na Claude</span></a></li></ul>
-</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+/* ============================================================
+   DANE. Nowy przedmiot = nowy obiekt w SUBJECTS (i ewentualnie
+   nowy semestr w TERMS). Narzędzia (linki) dodaje się na stronie.
+   ============================================================ */
+const TERMS = [
+  { id: "r2-zima-2026", nazwa: "Rok 2 · semestr zimowy", rok: "2026/2027",
+    bloki: { P1: "Blok P1 · podstawy procesów i metod", P2: "Blok P2 · psychologia stosowana" } }
+];
 
-<section>
-<h2>Podstawy metodologii i statystyki</h2>
-<ul><li><a class="ext" href="https://claude.ai/artifact/GBR157EYeHiV5swVCz5vEZ" target="_blank" rel="noopener"><b>Test + fiszki</b><span>na Claude</span></a></li></ul>
-</section>
+const SUBJECTS = [
+{
+  id: "psychologia-poznawcza", nazwa: "Psychologia poznawcza", term: "r2-zima-2026", blok: "P1", kolor: "--h1",
+  ects: 6, godziny: "24 W + 18 Ć", naklad: 150, koordynator: "dr Anna Kamza",
+  opis: "Spostrzeganie, uwaga, pamięć, wyobraźnia, pojęcia i schematy, myślenie, rozwiązywanie problemów i decyzje. Do tego neurobiologiczne podłoże procesów, starzenie się poznawcze i wpływ emocji.",
+  ocenianie: [
+    ["Egzamin testowy", "Test jednokrotnego wyboru z wykładów, ćwiczeń i lektur (26 pyt. × 2 pkt + 4 pyt. × 1 pkt).", "29 / 56"],
+    ["Projekt zespołowy", "Eksperyment z wybranego zjawiska poznawczego (grupy 3–4 os.) i pisemny raport w ciągu tygodnia.", "12 / 24"],
+    ["Wyjściówki", "5 krótkich sprawdzianów na koniec ćwiczeń, po maks. 4 pkt.", "10 / 20"]
+  ],
+  uwaga: "Nie wszystko z literatury obowiązkowej jest omawiane na zajęciach, ale obowiązuje na egzaminie.",
+  tematy: [
+    { t:"W", n:"Czym zajmuje się psychologia poznawcza?", o:"Założenia paradygmatu poznawczego, narodziny i rozwój dyscypliny, kluczowe dylematy, pojęcie przetwarzania informacji.", l:["Maruszewski (2017), rozdz. 1"] },
+    { t:"W", n:"W jaki sposób spostrzegamy świat?", o:"Etapy spostrzegania, rozpoznawanie i kategoryzacja, procesy oddolne i odgórne, złudzenia, stałości percepcyjne, agnozje.", l:["Maruszewski (2017), rozdz. 2"] },
+    { t:"W", n:"Natura i funkcje uwagi", o:"Selekcja na różnych etapach przetwarzania, przetarg szybkość–poprawność, przeszukiwanie pola, czujność (detekcja sygnału), podzielność (podwójne zadanie), procesy automatyczne i kontrolowane, uwaga a świadomość.", l:["Maruszewski (2017), rozdz. 3"] },
+    { t:"W", n:"Rozumienie pamięci: zdolność czy proces?", o:"Typologie pamięci, model wielomagazynowy, badanie Sperlinga, pamięć operacyjna, poziomy przetwarzania, kodowanie–przechowywanie–wydobywanie, teorie zapominania (rozpad śladu, interferencja pro- i retroaktywna, utrata dostępu, wyparcie).", l:["Maruszewski (2017), rozdz. 4 i 5"] },
+    { t:"W", n:"Czym jest wyobraźnia?", o:"Reprezentacje umysłowe, spór o naturę wyobrażeń, rotacje mentalne i skanning umysłowy, teoria podwójnego kodowania Paivio.", l:["Maruszewski (2017), rozdz. 7"] },
+    { t:"W", n:"Czym są pojęcia, jak są tworzone?", o:"Pojęcie, kategoria, egzemplarz. Cechy definicyjne i charakterystyczne. Teorie klasyczne, prototypowe i egzemplarzowe.", l:["Maruszewski (2017), rozdz. 8"] },
+    { t:"W", n:"Czym jest myślenie?", o:"Typy myślenia, rozumowanie dedukcyjne i indukcyjne, błędy rozumowania, heurystyki: reprezentatywności, dostępności, zakotwiczenia, symulacji.", l:["Maruszewski (2017), rozdz. 9"] },
+    { t:"W", n:"Strategie rozwiązywania problemów", o:"Cykl rozwiązywania problemów, struktura problemu, przeszkody i ułatwienia, algorytmy a heurystyki, problemy decyzyjne.", l:["Maruszewski (2017), rozdz. 9"] },
+    { t:"C", n:"Psychologia poznawcza w relacji do innych dziedzin", o:"Metody badania zjawisk poznawczych. Eksperyment: mocne i słabe strony. Czas reakcji i liczba błędów jako wskaźniki sprawności przetwarzania.", l:["Nęcka i in. (2020), s. 33–36","Sternberg (2001), s. 23–31"] },
+    { t:"C", n:"Spostrzeganie", o:"Procesy oddolne i odgórne na przykładzie złudzeń. Rozpoznawanie twarzy i czytanie.", l:["Nęcka i in. (2020), s. 259–266, 269–279, 291–297"] },
+    { t:"C", n:"Uwaga", o:"Paradygmaty badania uwagi. Efekt Stroopa (klasyczny i zmodyfikowany), procesy automatyczne i kontrolowane, zależność od umiejętności czytania. Hamowanie jako mechanizm kontroli.", l:["Nęcka i in. (2020), s. 168–174, 223–225, 229–239, 243–246"] },
+    { t:"C", n:"Pamięć", o:"Pamięć krótkotrwała: pojemność, kody, zapominanie. Zadanie Sternberga (przeszukiwanie seryjne/równoległe, wyczerpujące/samokończące). Efekt pierwszeństwa i świeżości. Craik i Lockhart. Efekty podobieństwa fonologicznego i długości słowa.", l:["Nęcka i in. (2020), s. 266–268, 299–330, 341–349","Maruszewski (2016), rozdz. 5"] },
+    { t:"C", n:"Pojęcia i schematy poznawcze", o:"Ujęcie klasyczne, uczenie się pojęć metodą różnicową, pojęcia matrycowe Lewickiego, poziom podstawowy kategorii, prototypy wg Rosch, schemat jako relacja między pojęciami.", l:["Nęcka i in. (2020), s. 92–119"] },
+    { t:"C", n:"Myślenie, rozwiązywanie problemów i decyzje", o:"Zadanie selekcyjne Wasona, sylogizmy liniowe, problemy: świeca, Wieża Hanoi, promienie X, dwa sznurki.", l:["Nęcka i in. (2020), s. 398–407, 413–439, 448–457, 459–461, 477–485, 502–513, 542–551"] },
+    { t:"C", n:"Poznawcza psychologia starzenia się", o:"Wiek a pamięć, kontrola hamowania, uwaga i szybkość przetwarzania. Koncepcje wyjaśniające.", l:["Jagodzińska (2013), rozdz. 14, s. 445–468","Kennedy (2010), Psychiatria po Dyplomie, 7(5), 66–70"] },
+    { t:"C", n:"Rola emocji w procesach poznawczych", o:"Emocje a uwaga, kodowanie i wydobywanie wspomnień, pamięć świadków, nastrój a pamięć, afekt pozytywny a twórcze rozwiązywanie problemów.", l:["Maruszewski (2017), rozdz. 10"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Maruszewski, T. (2017). Psychologia poznania. Umysł i świat. GWP.",
+      "Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. (2020). Psychologia poznawcza. PWN.",
+      "Sternberg, R. (2001). Psychologia poznawcza. WSiP.",
+      "Jagodzińska, M. (2013). Psychologia pamięci. Badania, teorie, zastosowania. Helion (rozdz. 14).",
+      "Kennedy, G. J. (2010). W jaki sposób nauka wyjaśnia związane z wiekiem zmiany procesów poznawczych: przesłanki wczesnego rozpoznawania otępienia. Psychiatria po Dyplomie, 7(5), 66–70."
+    ],
+    dodatkowa: [
+      "Baddeley, A. (1998). Pamięć. Poradnik użytkownika. Prószyński i S-ka.",
+      "Falkowski, A., Zaleśkiewicz, T. (2012). Psychologia poznawcza w praktyce. Ekonomia, biznes, polityka. PWN.",
+      "Jaśkowski, P. (2009). Neuronauka poznawcza: Jak mózg tworzy umysł. Press & IT.",
+      "Kahneman, D. (2019). Pułapki myślenia: o myśleniu szybkim i wolnym. Media Rodzina.",
+      "Kahneman, D., Tversky, A. (1973/2007). O psychologii przewidywania. W: Z. Chlewiński (red.), Psychologia poznawcza w trzech ostatnich dekadach XX wieku. GWP.",
+      "Najder, K. (1997). Schematy poznawcze. W: M. Materska, T. Tyszka (red.), Psychologia i poznanie. PWN.",
+      "Shaw, J. (2018). Oszustwa pamięci. Amber.",
+      "Tyszka, T. (2002). Psychologiczne pułapki oceniania i podejmowania decyzji. GWP.",
+      "Zając-Lamparska, L. (2010). Możliwości wspomagania pamięci osób starszych poprzez trening. WSG Bydgoszcz."
+    ]
+  }
+},
+{
+  id: "metodologia-i-statystyka", nazwa: "Podstawy metodologii i statystyki", term: "r2-zima-2026", blok: "P1", kolor: "--h2",
+  ects: 8, godziny: "24 W + 18 Ć", naklad: 200, koordynator: "dr Elwira Brygoła",
+  opis: "Psychologia jako nauka empiryczna, zmienne i operacjonalizacja, statystyki opisowe, paradygmat korelacyjny i eksperymentalny, dobór próby, wnioskowanie statystyczne, testy różnic i etyka badań. Na ćwiczeniach praca w pakiecie statystycznym.",
+  ocenianie: [
+    ["Egzamin testowy", "Pytania jednokrotnego wyboru z wykładów, ćwiczeń i literatury obowiązkowej.", "21 / 40"],
+    ["Kolokwium praktyczne", "Analizy w pakiecie statystycznym i ich interpretacja, na ostatnich ćwiczeniach. Bez narzędzi AI.", "20 / 40"],
+    ["Dwa zadania domowe", "Nr 1: przekształcenia danych, opisowe, normalność, korelacje, kontyngencja. Nr 2: testy dla prób niezależnych, zależnych i jednej próby. Min. 5 pkt z każdego.", "10 / 20"]
+  ],
+  uwaga: "Punkty za zadania i kolokwium liczą się tylko z dołączonym raportem (outputem) z programu statystycznego.",
+  tematy: [
+    { t:"W", n:"Psychologia jako nauka empiryczna", o:"Wprowadzenie do metodologii badań psychologicznych.", l:["Józefacka i in. (2023), t. 1, s. 9–17"] },
+    { t:"W", n:"Zmienne, ich klasyfikacja i operacjonalizacja. Metody badań", o:"", l:["Babbie (2003), s. 139–171","Józefacka i in. (2023), t. 1, s. 64–72"] },
+    { t:"W", n:"Statystyki opisowe. Rozkład normalny", o:"", l:["Bedyńska, Cypryańska (2013), s. 84–111","Józefacka i in. (2023), t. 1, s. 148–156, 197–233"] },
+    { t:"W", n:"Paradygmat korelacyjny i regresyjny. Pytania i hipotezy", o:"", l:["Bedyńska, Cypryańska (2013), s. 198–221, 149–157, 160–192","Józefacka i in. (2023), t. 1, s. 37–63","Józefacka i in. (2026), t. 2, s. 5–70"] },
+    { t:"W", n:"Paradygmat eksperymentalny i quasi-eksperymentalny", o:"Sposób formułowania pytań i hipotez badawczych.", l:["jak temat 4"] },
+    { t:"W", n:"Próba i jej dobór", o:"", l:["Józefacka i in. (2023), t. 1, s. 80–85, 132–148"] },
+    { t:"W", n:"Podstawy wnioskowania statystycznego", o:"Istotność statystyczna, przedziały ufności.", l:["Bedyńska, Cypryańska (2013), s. 136–140","Józefacka i in. (2023), t. 1, s. 167–195","Józefacka i in. (2026), t. 2, s. 141–209"] },
+    { t:"W", n:"Testy statystyczne: założenia, moc, wielkość efektu", o:"", l:["jak temat 7"] },
+    { t:"W", n:"Etyka badań psychologicznych", o:"", l:["Brzeziński, Oleś (2021), s. 433–475","Shaughnessy i in. (2002), s. 59–100"] },
+    { t:"C", n:"Praca z pakietem statystycznym", o:"Interfejs, tworzenie bazy, podstawowe operacje na danych, tworzenie wskaźników zmiennych.", l:["Bedyńska, Cypryańska (2013), s. 48–71, 114–130","Józefacka i in. (2023), t. 1, s. 105–114"] },
+    { t:"C", n:"Statystyki opisowe i testy normalności", o:"", l:["Bedyńska, Cypryańska (2013), s. 84–111","Józefacka i in. (2023), t. 1, s. 148–156, 197–233"] },
+    { t:"C", n:"Analiza korelacji i kontyngencji", o:"Wybór współczynnika korelacji, współczynnik determinacji, analiza kontyngencji.", l:["Bedyńska, Cypryańska (2013), s. 198–221, 149–157","Józefacka i in. (2023), t. 1, s. 340–361, 241–245","Józefacka i in. (2026), t. 2, s. 163–166, 201–203"] },
+    { t:"C", n:"Testy różnic dla prób niezależnych", o:"Test t dla prób niezależnych, test U Manna-Whitneya.", l:["Bedyńska, Cypryańska (2013), s. 160–192","Józefacka i in. (2023), t. 1, s. 275–309","Józefacka i in. (2026), t. 2, s. 169–183, 195–200"] },
+    { t:"C", n:"Testy różnic dla prób zależnych i jednej próby", o:"Test t dla prób zależnych, test Wilcoxona, test t dla jednej próby.", l:["jak temat 4 ćwiczeń"] },
+    { t:"C", n:"Podsumowanie i kolokwium", o:"Powtórka wszystkich analiz z ćwiczeń.", l:[] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Józefacka, N. M., Kołek, M. F., Arciszewska-Leszczuk, A. (2023). Metodologia i statystyka. Tom 1. Przewodnik naukowego turysty. PWN.",
+      "Józefacka, N. M., Kołek, M. F., Arciszewska-Leszczuk, A. (2026). Metodologia i statystyka. Tom 2. Mapa statystycznych huncwotów. PWN.",
+      "Bedyńska, S., Cypryańska, M. (red.). (2013). Statystyczny drogowskaz 1. Praktyczne wprowadzenie do wnioskowania statystycznego. Sedno.",
+      "Babbie, E. (2003). Badania społeczne w praktyce. PWN.",
+      "Brzeziński, J. M., Oleś, P. K. (2021). O psychologii i psychologach. Między uniwersytetem a praktyką społeczną. PWN.",
+      "Shaughnessy, J., Zechmeister, E., Zechmeister, J. (2002). Metody badawcze w psychologii. GWP."
+    ],
+    dodatkowa: [
+      "Ferguson, G. A., Takane, Y. (2007). Analiza statystyczna w psychologii i pedagogice. PWN.",
+      "Francuz, P., Mackiewicz, R. (2005). Liczby nie wiedzą, skąd pochodzą. Wydawnictwo KUL.",
+      "Kline, R. B. (2020). Becoming a behavioral science researcher (wyd. 2). Guilford Press.",
+      "Wieczorkowska, G., Wierzbiński, J. (2007). Statystyka: Analiza badań społecznych. Scholar."
+    ]
+  }
+},
+{
+  id: "psychologia-kliniczna-i-zdrowia", nazwa: "Psychologia kliniczna i zdrowia", term: "r2-zima-2026", blok: "P2", kolor: "--h3",
+  ects: 6, godziny: "18 W + 12 Ć", naklad: 150, koordynator: "dr Agnieszka Mościcka-Teske",
+  opis: "Koncepcje zdrowia i choroby, modele w psychologii klinicznej i zdrowia, diagnoza, stres i jego moderatory, typy pomocy psychologicznej, promocja zdrowia i profilaktyka.",
+  ocenianie: [
+    ["Egzamin testowy", "Pytania zamknięte.", "31 / 60"],
+    ["Projekt", "Interwencja w zakresie świadomości społecznej wybranego problemu zdrowotnego (badanie świadomości, program profilaktyczny lub promocji zdrowia). AI tylko do szukania źródeł i obróbki formalnej.", "15 / 30"],
+    ["Kolokwium", "Treści z ćwiczeń.", "5 / 10"]
+  ],
+  uwaga: "Ćwiczenia omawiają każdy temat z trzech perspektyw: indywidualnej, społecznej i publicznej (instytucjonalnej).",
+  tematy: [
+    { t:"W", n:"Podstawy psychologii klinicznej i zdrowia. Zdrowie i choroba", o:"Praktyka oparta na dowodach. Koncepcje zdrowia i choroby w psychologii i naukach pokrewnych. Modele i podejścia.", l:["Cierpiałkowska, Sęk (2016), cz. 1 r. 2","Heszen-Celińska, Sęk (2020), r. 3, 4, 5"] },
+    { t:"W", n:"Dziedziny zastosowań psychologii klinicznej i zdrowia", o:"Rola diagnozy w psychologii klinicznej.", l:["Cierpiałkowska, Sęk (2016), cz. 3 r. 10, cz. 5","Heszen-Celińska, Sęk (2020), r. 2"] },
+    { t:"W", n:"Stres psychologiczny: teoria, badania i praktyka", o:"", l:["Heszen-Celińska, Sęk (2020), r. 9"] },
+    { t:"W", n:"Czynniki ryzyka i czynniki chroniące przed skutkami stresu", o:"", l:["Heszen-Celińska, Sęk (2020), r. 10, 13"] },
+    { t:"W", n:"Typy pomocy psychologicznej w problemach zdrowotnych", o:"", l:["Cierpiałkowska, Sęk (2016), cz. 6","Heszen-Celińska, Sęk (2020), r. 17"] },
+    { t:"W", n:"Promocja zdrowia i prewencja choroby", o:"Badania i praktyka.", l:["Cierpiałkowska, Sęk (2016), cz. 6 r. 30","Heszen-Celińska, Sęk (2020), r. 19"] },
+    { t:"C", n:"Zdrowie i choroba w świadomości społecznej", o:"Na przykładzie konkretnych zaburzeń.", l:[] },
+    { t:"C", n:"Dziedziny zastosowania psychologii zdrowia i klinicznej", o:"", l:[] },
+    { t:"C", n:"Czynniki ryzyka i chroniące przed rozwojem zaburzeń", o:"", l:[] },
+    { t:"C", n:"Interwencje środowiskowe i typy pomocy psychologicznej", o:"", l:[] },
+    { t:"C", n:"Promocja zdrowia i prewencja w zdrowiu publicznym", o:"Oddziaływania w zdrowiu publicznym i pomocy instytucjonalnej.", l:["Ćwiczenia: Cierpiałkowska, Sęk (2016), cz. 1 r. 2, cz. 3 r. 10, cz. 6; Heszen-Celińska, Sęk (2020), r. 2–5, 9, 10, 17, 19"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Cierpiałkowska, L., Sęk, H. (2016). Psychologia kliniczna. PWN (cz. 1 r. 2; cz. 3 r. 10; cz. 5; cz. 6).",
+      "Heszen-Celińska, I., Sęk, H. (2020). Psychologia zdrowia. Wydanie nowe. PWN (r. 2, 3, 4, 5, 9, 10, 13, 17, 19)."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "psychologia-edukacji", nazwa: "Psychologia edukacji", term: "r2-zima-2026", blok: "P2", kolor: "--h4",
+  ects: 4, godziny: "12 W + 12 Ć", naklad: 100, koordynator: "dr Anna Ziółkowska",
+  opis: "Przedmiot i metody psychologii edukacji, uczenie się i nauczanie, różnice indywidualne, efekt oczekiwań interpersonalnych, trudności edukacyjne (dysleksja, ADHD, spektrum autyzmu, potencjał intelektualny), SPE, diagnoza w edukacji, rola psychologa szkolnego, projektowanie warsztatów.",
+  ocenianie: [
+    ["Egzamin pisemny", "Lektury obowiązkowe oraz materiał z wykładów i ćwiczeń.", "31 / 60"],
+    ["Praca indywidualna", "Losowana trudność (dysleksja, potencjał intelektualny, ADHD, spektrum autyzmu): perspektywa specjalisty, perspektywa ucznia, eksperyment empatii. 3–5 stron.", "10 / 20"],
+    ["Projekt warsztatów", "W grupach 3–4 os.: warsztat zwiększający tolerancję wobec uczniów z daną trudnością (cel, metodyka, ewaluacja).", "10 / 20"]
+  ],
+  uwaga: "",
+  tematy: [
+    { t:"W", n:"Specyfika i główne obszary psychologii edukacji", o:"Przedmiot i metody badawcze.", l:["Bednarek (2023), rozdz. 1 i 5"] },
+    { t:"W", n:"Efekt oczekiwań interpersonalnych w edukacji", o:"Wpływ oczekiwań nauczycieli na osiągnięcia uczniów i jak zapobiegać jego negatywnym skutkom.", l:["Trusz (2011), Psychologia Rozwojowa, 16(2)"] },
+    { t:"W", n:"Proces nauczania i uczenia się", o:"Determinanty skutecznego uczenia się.", l:["Czerniawska, Ledzińska (2011), s. 189–224","Rydzewska i in. (2023), rozdz. 18"] },
+    { t:"W", n:"Różnice indywidualne w praktyce nauczania", o:"", l:["Budziszewska (2010), s. 205–217"] },
+    { t:"W", n:"Trudności edukacyjne i rozwojowe. Rola psychologa szkolnego", o:"Rola diagnozy psychologicznej w procesach edukacyjno-wychowawczych.", l:["Bednarek (2023), rozdz. 8 i 9","Sokołowska (2010), s. 45–58","Trzebińska, Kuźmicz (2023), rozdz. 7"] },
+    { t:"W", n:"Etyczne i prawne aspekty praktyki psychologicznej w edukacji", o:"", l:["Bednarek (2023), rozdz. 6"] },
+    { t:"C", n:"„Master-mind”, czyli psycholog w edukacji", o:"Rola i zadania psychologa szkolnego, psycholog jako współtwórca środowiska szkolnego, poznawcze i społeczno-emocjonalne aspekty uczenia się.", l:["Katra (2010), Model roli psychologa szkolnego","Elias (2009), s. 137–155"] },
+    { t:"C", n:"Uczenie się i nauczanie", o:"Rozwój kompetencji uczenia się, poznawcze mechanizmy uczenia się, organizacja skutecznego nauczania.", l:["Kruszewski (2017), s. 109–144","Dehaene (2022), cz. III, rozdz. 7–10","Brzezińska (red.) (2014), Niezbędnik dobrego nauczyciela"] },
+    { t:"C", n:"Rozpoznawanie trudności edukacyjnych i rozwojowych", o:"Dysleksja rozwojowa, ADHD, spektrum autyzmu, różnice potencjału intelektualnego. Funkcjonowanie i potrzeby uczniów w szkole.", l:["Bednarek, Bednarek (2023), cz. II","Olechowska (2016), rozdz. 7.1, 9–10","Bogdanowicz (2012), s. 348–368"] },
+    { t:"C", n:"Projektowanie warsztatów tolerancji różnorodności", o:"Potrzeby uczestników, cele, metody, ćwiczenia psychoedukacyjne, ewaluacja skuteczności.", l:["Sokołowska, Katra (2010), Praca z grupą na terenie szkoły"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Bednarek, D., Bednarek, H. (red.). (2023). Psychologia edukacyjna. PWN (rozdz. 1, 5, 6, 7, 8, 9, 18 oraz cz. II).",
+      "Budziszewska, M. (2010). Wspieranie rozwoju uczniów. W: G. Katra, E. Sokołowska (red.), Rola i zadania psychologa we współczesnej szkole (s. 205–217). Wolters Kluwer.",
+      "Czerniawska, E., Ledzińska, M. (2011). Psychologia nauczania. Ujęcie poznawcze. PWN (s. 189–224).",
+      "Sokołowska, E. (2010). Psycholog we współczesnej szkole polskiej. W: G. Katra, E. Sokołowska (red.), Rola i zadania psychologa we współczesnej szkole (s. 45–58). Wolters Kluwer.",
+      "Trusz, S. (2011). Rozwój poznawczo-społeczny dziecka w świetle oczekiwań interpersonalnych rodziców i nauczycieli. Psychologia Rozwojowa, 16(2), 21–33.",
+      "Katra, G. (2010). Model roli psychologa szkolnego – propozycja własna. W: E. Sokołowska, G. Katra (red.), Rola i zadania psychologa we współczesnej szkole. Wolters Kluwer.",
+      "Elias, M. J. (2009). Proces uczenia się – aspekty poznawcze oraz społeczno-emocjonalne. W: A. Janowski (red.), Nauczanie w praktyce (t. 1, s. 137–155). CODN.",
+      "Kruszewski, K. (2017). O nauczaniu i uczeniu się w szkole. W: K. Kruszewski (red.), Sztuka nauczania. Czynności nauczyciela (s. 109–144). PWN.",
+      "Dehaene, S. (2022). Jak się uczymy? (cz. III, rozdz. 7–10, s. 219–331). Copernicus Center Press.",
+      "Brzezińska, A. I. (red.). (2014). Niezbędnik dobrego nauczyciela. Seria I. Instytut Badań Edukacyjnych.",
+      "Olechowska, A. (2016). Specjalne potrzeby edukacyjne (rozdz. 7.1, 9–10). PWN.",
+      "Bogdanowicz, M. (2012). Niezwyczajni uczniowie. W: K. Kruszewski (red.), Sztuka nauczania (s. 348–368). PWN.",
+      "Sokołowska, E., Katra, G. (2010). Praca z grupą na terenie szkoły. W: Rola i zadania psychologa we współczesnej szkole. Wolters Kluwer."
+    ],
+    dodatkowa: [
+      "Baker, B. L., Brightman, A. J. (2008). Kroki ku samodzielności. MediPage (s. 191–236).",
+      "Gaś, Z. (2019). Profilaktyka zachowań ryzykownych w teorii i praktyce. WSEI.",
+      "Li, C., Cui, H., Hagedorn, L. S. (2026). The cognitive impact of ChatGPT in higher education: A systematic review. Computers and Education: Artificial Intelligence, 10, 100571.",
+      "Race, P. (2019). The lecturer's toolkit. Routledge (rozdz. 1, s. 1–36)."
+    ]
+  }
+},
+{
+  id: "psychologia-pracy-i-organizacji", nazwa: "Psychologia pracy i organizacji", term: "r2-zima-2026", blok: "P2", kolor: "--h5",
+  ects: 4, godziny: "12 W + 12 Ć", naklad: 100, koordynator: "dr Agnieszka Czerw",
+  opis: "Organizacja i jej kontekst, rola psychologa w organizacji, motywowanie, CSR, kultura i klimat organizacyjny, pozytywne i negatywne zjawiska w pracy, psychologia ekonomiczna i konsumencka, marka, marketing mix, postawy wobec pieniędzy.",
+  ocenianie: [
+    ["Egzamin testowy", "30 pytań po 2 pkt, z wykładu. Bez AI (poziom czerwony).", "32 / 60"],
+    ["Dwa kolokwia", "Na 2. i 4. spotkaniu ćwiczeń, min. 7 z 15 pkt z każdego. Bez AI.", "14 / 30"],
+    ["Zadania na zajęciach", "Np. prewencja stresu, pracoholizmu lub wypalenia; komunikat reklamowy uzasadniony teorią. AI wg instrukcji prowadzącego.", "5 / 10"]
+  ],
+  uwaga: "Poziomy AI w tym przedmiocie: czerwony = bez AI, żółty = AI jako asystent, zielony = AI pożądane.",
+  tematy: [
+    { t:"W", n:"Organizacja i kontekst jej funkcjonowania", o:"Kontekst kulturowy, polityczny i ekonomiczny. Historia i wyzwania psychologii pracy i organizacji. Metafory organizacji.", l:["Strelau (red.) (2000), t. 3, rozdz. 50–51","Rożnowski, Fortuna (2020), rozdz. 1 i 14"] },
+    { t:"W", n:"Rola psychologa w organizacji. Etyczny biznes (CSR)", o:"Motywowanie, organizacja pracy, efektywne środowisko pracy. CSR: pracownicy, klienci, otoczenie społeczne, środowisko.", l:["Adamiec, Kożusznik (2000), rozdz. 6","Chmiel (2007), rozdz. 8–9","Chudzicka-Czupała (2013), rozdz. 1 i 5","Rożnowski, Fortuna (2020), rozdz. 18","Kożusznik (2014), rozdz. 11"] },
+    { t:"W", n:"Zachowania konsumenckie i mechanizmy reklamy. Segmentacja", o:"Badania marketingowe, iluzja odporności na reklamę, skuteczność reklamy, influencerzy. Segmentacja demograficzna i psychograficzna, model VALS, mikrotargetowanie.", l:["Stasiuk, Maison (2014), rozdz. 1, 2, 7.4"] },
+    { t:"W", n:"Organizacja jako marka. Postawy wobec pieniędzy", o:"Piramida marki Kellera, skojarzeniowa struktura i osobowość marki, pozycjonowanie, pięć poziomów produktu. Psychologiczne i symboliczne znaczenie pieniędzy.", l:["Keller (2014)","Gąsiorowska (2014), rozdz. 2 i 3"] },
+    { t:"C", n:"Kultura i klimat organizacyjny", o:"Typy kultur organizacyjnych, zaufanie i relacje, kooperacja i rywalizacja.", l:["Hofstede i in. (2011), rozdz. 1, s. 19–25","Kożusznik (2014), rozdz. 10","Lipińska-Grobelny (2010), s. 15–40"] },
+    { t:"C", n:"Pozytywne i negatywne zjawiska w pracy", o:"Dopasowanie człowiek–praca i człowiek–organizacja. Satysfakcja i zaangażowanie, stres zawodowy, pracoholizm, wypalenie.", l:["Czerw, Czarnota-Bojarska (2016), Psychologia Społeczna, 11(36)","Maslach, Leiter (2011), rozdz. 1–2","Schultz, Schultz (2015), rozdz. 12","Czerw (2017), rozdz. 3"] },
+    { t:"C", n:"Psychologia a zachowania ekonomiczne", o:"Założenia psychologii ekonomicznej, decyzje finansowe.", l:["Zaleśkiewicz (2011), rozdz. 1.1–1.3, 2.5, 3.4–3.5"] },
+    { t:"C", n:"Psychologia a marketing", o:"Marketing mix: 4P, 4C, 5P, 7P. Segmentacja, strategia marketingowa, psychologia reklamy.", l:["Kotler i in. (2002), rozdz. 1.2","Doliński (2003), rozdz. 2","Maison, Noga-Bogomilski (2007), rozdz. 10","Michalski (2017), rozdz. 1.6"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Adamiec, M., Kożusznik, B. (2000). Zarządzanie zasobami ludzkimi. Aktor – Kreator – Inspirator. AKADE (rozdz. 6).",
+      "Chmiel, N. (2007). Psychologia pracy i organizacji. GWP (rozdz. 8–9).",
+      "Chudzicka-Czupała, A. (2013). Etyczne zachowanie się człowieka w organizacji. Wyd. UŚ (rozdz. 1, 5).",
+      "Gąsiorowska, A. (2014). Psychologiczne znaczenie pieniędzy. PWN (rozdz. 2–3).",
+      "Keller, K. L. (2014). Strategiczne zarządzanie marką. Wolters Kluwer.",
+      "Kożusznik, B. (2014). Zachowania człowieka w organizacji. PWE (rozdz. 10, 11).",
+      "Rożnowski, B., Fortuna, P. (2020). Psychologia biznesu. PWN (rozdz. 1, 14, 18).",
+      "Stasiuk, K., Maison, D. (2014). Psychologia konsumenta. PWN (rozdz. 1, 2, 7.4).",
+      "Strelau, J. (red.). (2000). Psychologia. Podręcznik akademicki, t. 3. GWP (rozdz. 50–51).",
+      "Hofstede, G. H., Hofstede, G. J., Minkov, M. (2011). Kultury i organizacje. PWE (rozdz. 1).",
+      "Lipińska-Grobelny, A. (2010). Kształtowanie marki organizacji przez kulturę organizacyjną firmy. W: A. M. Zawadzka (red.), Psychologia zarządzania w organizacji. PWN.",
+      "Czerw, A., Czarnota-Bojarska, J. (2016). Dopasowanie człowiek–środowisko i postawa wobec pracy jako motywatory zachowań organizacyjnych. Psychologia Społeczna, 11(36).",
+      "Maslach, C., Leiter, M. P. (2011). Prawda o wypaleniu zawodowym. PWN (rozdz. 1–2).",
+      "Schultz, D., Schultz, S. E. (2015). Psychologia a wyzwania dzisiejszej pracy. PWN (rozdz. 12).",
+      "Czerw, A. (2017). Psychologiczny model dobrostanu w pracy. PWN (rozdz. 3).",
+      "Zaleśkiewicz, T. (2011). Psychologia ekonomiczna. PWN (rozdz. 1–3, wybrane).",
+      "Kotler, P., Armstrong, G., Saunders, J. (2002). Marketing. Podręcznik europejski. PWE (rozdz. 1).",
+      "Doliński, D. (2003). Psychologiczne mechanizmy reklamy. GWP (rozdz. 2).",
+      "Maison, D., Noga-Bogomilski, A. (2007). Badania marketingowe. Od teorii do praktyki. GWP (rozdz. 10).",
+      "Michalski, E. (2017). Marketing. PWN (rozdz. 1.6)."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "rozmowa-psychologiczna", nazwa: "Rozmowa psychologiczna: projekt indywidualny", term: "r2-zima-2026", blok: "P2", kolor: "--h6",
+  ects: 6, godziny: "18 Ć + 10 projekt", naklad: 150, koordynator: "dr Elwira Brygoła",
+  opis: "Przygotowanie, przeprowadzenie i analiza własnej rozmowy psychologicznej: kontrakt i etyka, budowanie relacji i praca z oporem, techniki konwersacyjne, operacjonalizacja celu rozmowy, interpretacja danych i informacje zwrotne. Ćwiczenia prowadzi dr Justyna Bucknall-Hołyńska (grupa C1).",
+  ocenianie: [
+    ["Wejściówki", "5 wejściówek z literatury obowiązkowej, po 0–6 pkt. Próg liczy się łącznie; można poprawić jedną.", "15 / 30"],
+    ["Projekt: rozmowa", "20–30-minutowa rozmowa: nagranie, transkrypt i raport. Kryteria: struktura, etyka, trafność operacjonalizacji, techniki konwersacyjne, dynamika i asymetria kontaktu, transkrypt i raport (po 0–11 pkt), strona formalna (0–4 pkt). Spóźnienie: −2 pkt za dzień.", "36 / 70"]
+  ],
+  uwaga: "Przy każdym temacie prowadząca omawia kryteria oceny projektu, które z niego wynikają. Dozwolona 1 nieobecność.",
+  tematy: [
+    { t:"C", n:"Wybór rozmówcy. Świadoma zgoda. Kontrakt. Etyka rozmowy", o:"Kogo wybrać, jak uzyskać świadomą zgodę (także na nagrywanie), poufność i dobrowolność, zawarcie kontraktu.", l:["Geller, Król (1991/2005), s. 7–24","Zalewski (2005), Kontrakt, t. 2, s. 102–115"] },
+    { t:"C", n:"Budowanie relacji. Trudne sytuacje i silne emocje w rozmowie", o:"Specyfika kontaktu w wywiadzie, opór i praca z oporem.", l:["Engel-Bernatowicz (2005), t. 2, s. 54–79","Romanowska (2005), Opór i praca z oporem, t. 2, s. 188–214"] },
+    { t:"C", n:"Techniki prowadzenia rozmowy", o:"Pogłębione aktywne słuchanie, zaawansowane typy pytań, parafraza, klaryfikacja, odzwierciedlanie uczuć, prośby o przykład.", l:["Ustjan (2005), Narzędzia konwersacyjne, t. 2, s. 131–151","Ustjan (2005), Pytania i inne instrumenty konwersacyjne, t. 2, s. 152–187"] },
+    { t:"C", n:"Planowanie rozmowy: moc danych i operacjonalizacja", o:"Ustalenie celu rozmowy w projekcie grupy, wskaźniki wyprowadzone z wybranej teorii psychologicznej.", l:["Stemplewska-Żakowicz (2005), Jak zrobić dobry wywiad, t. 1, s. 90–116","literatura wskazana przez prowadzącą do tematu grupy"] },
+    { t:"C", n:"Interpretacja rozmowy: analiza mocy uzyskanych danych", o:"", l:["Grzesiak-Feldman (2005), Kilka słów o sztuce interpretacji, t. 1, s. 117–128"] },
+    { t:"C", n:"Informacje zwrotne po rozmowie", o:"Kiedy i jak udzielać informacji zwrotnej.", l:["Zalewski (2005), Informacje zwrotne, t. 2, s. 215–239"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Stemplewska-Żakowicz, K., Krejtz, K. (red.). (2005). Wywiad psychologiczny, t. 1 i 2. Pracownia Testów Psychologicznych PTP. Rozdziały: Geller i Król (t. 1, s. 7–24), Stemplewska-Żakowicz (t. 1, s. 90–116), Grzesiak-Feldman (t. 1, s. 117–128), Engel-Bernatowicz (t. 2, s. 54–79), Zalewski: Kontrakt (t. 2, s. 102–115), Ustjan (t. 2, s. 131–151 i 152–187), Romanowska (t. 2, s. 188–214), Zalewski: Informacje zwrotne (t. 2, s. 215–239).",
+      "Literatura wskazana przez prowadzącą, dopasowana do tematu rozmów w grupie."
+    ],
+    dodatkowa: [
+      "Suchańska, A. (2007). Rozmowa i obserwacja w diagnozie psychologicznej. Wydawnictwa Akademickie i Profesjonalne."
+    ]
+  }
+}
+];
 
-<section>
-<h2>Psychologia kliniczna i zdrowia</h2>
-<ul><li><a class="ext" href="https://claude.ai/artifact/FoVR76cSfAiXzcVPtgK9j8" target="_blank" rel="noopener"><b>Test + fiszki</b><span>na Claude</span></a></li></ul>
-</section>
+const SCALE = [["5,0","bardzo dobry","≥ 90,5%"],["4,5","dobry plus","80,5–90,49%"],["4,0","dobry","70,5–80,49%"],["3,5","dostateczny plus","60,5–70,49%"],["3,0","dostateczny","50,5–60,49%"],["2,0","niedostateczny","< 50,5%"]];
 
-<section>
-<h2>Psychologia pracy i organizacji</h2>
-<ul><li><a class="ext" href="https://claude.ai/artifact/D4YFQGLPoQtJSYq7SdqaZt" target="_blank" rel="noopener"><b>Test + fiszki</b><span>na Claude</span></a></li></ul>
-</section>
+/* PLAN ZAJĘĆ: [data, od, do, id przedmiotu, nazwa (gdy brak przedmiotu), W/Ć, grupa, sala, prowadzący, uwaga] */
+const ADRES = "ul. gen. Tadeusza Kutrzeby 10, Poznań";
+const PLAN = [["2026-09-26","11:30","14:00","psychologia-poznawcza","","W","W1","online","dr Anna Kamza",""],["2026-09-26","14:30","17:00","psychologia-pracy-i-organizacji","","W","W1","online","dr Agnieszka Czerw",""],["2026-09-27","08:00","10:30","psychologia-edukacji","","W","W1","online","dr Anna Ziółkowska",""],["2026-09-27","10:45","13:15","psychologia-kliniczna-i-zdrowia","","W","W1","online","dr Agnieszka Mościcka-Teske",""],["2026-09-27","13:45","16:15","psychologia-poznawcza","","W","W1","online","dr Anna Kamza",""],["2026-10-03","08:00","10:30","psychologia-edukacji","","W","W1","A.002","dr Anna Ziółkowska",""],["2026-10-03","10:45","13:15","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-10-03","13:45","16:15","psychologia-edukacji","","Ć","C3","A.302","mgr Michalina Mruczyk",""],["2026-10-04","08:00","10:30","psychologia-pracy-i-organizacji","","W","W1","N.304","dr Agnieszka Czerw",""],["2026-10-04","10:45","13:15","psychologia-edukacji","","W","W1","A.001","dr Anna Ziółkowska",""],["2026-10-04","13:45","16:15","rozmowa-psychologiczna","","Ć","C1","A.314","dr Justyna Bucknall-Hołyńska",""],["2026-10-17","11:30","14:00","psychologia-kliniczna-i-zdrowia","","W","W1","A.001","dr Agnieszka Mościcka-Teske",""],["2026-10-17","14:30","17:00","metodologia-i-statystyka","","Ć","C5","A.318","mgr Tomasz Godlewski",""],["2026-10-18","08:00","10:30","psychologia-poznawcza","","W","W1","A.001","dr Anna Kamza",""],["2026-10-18","10:45","13:15","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-10-24","11:30","14:00","psychologia-kliniczna-i-zdrowia","","W","W1","online","dr Agnieszka Mościcka-Teske",""],["2026-10-24","14:30","17:00","metodologia-i-statystyka","","W","W1","online","dr Elwira Brygoła",""],["2026-10-25","08:00","10:30","psychologia-pracy-i-organizacji","","W","W1","online","dr hab. Alicja Grochowska",""],["2026-10-25","10:45","13:15","rozmowa-psychologiczna","","Ć","C1","online","dr Justyna Bucknall-Hołyńska",""],["2026-10-25","13:45","16:15","psychologia-poznawcza","","W","W1","online","dr Anna Kamza",""],["2026-11-07","08:00","10:30","psychologia-edukacji","","W","W1","A.201","dr Anna Ziółkowska",""],["2026-11-07","10:45","13:15","psychologia-pracy-i-organizacji","","Ć","C3","A.312","mgr Małgorzata Witowska",""],["2026-11-07","13:45","16:15","metodologia-i-statystyka","","Ć","C5","A.310","mgr Tomasz Godlewski",""],["2026-11-08","08:00","10:30","psychologia-poznawcza","","W","W1","A.001","dr Anna Kamza",""],["2026-11-08","10:45","13:15","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-11-08","13:45","16:15","rozmowa-psychologiczna","","Ć","C1","A.314","dr Justyna Bucknall-Hołyńska",""],["2026-11-21","11:30","14:00","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-11-21","14:30","17:00","psychologia-edukacji","","Ć","C3","A.301","mgr Michalina Mruczyk",""],["2026-11-22","08:00","10:30","psychologia-kliniczna-i-zdrowia","","W","W1","A.001","dr Agnieszka Mościcka-Teske",""],["2026-11-22","10:45","13:15","metodologia-i-statystyka","","Ć","C5","A.318","mgr Tomasz Godlewski",""],["2026-11-22","13:45","16:15","psychologia-poznawcza","","Ć","C5","A.310","dr Ewa Wiwatowska",""],["2026-11-28","08:00","10:30","psychologia-kliniczna-i-zdrowia","","W","W1","online","dr Agnieszka Mościcka-Teske",""],["2026-11-28","10:45","13:15","metodologia-i-statystyka","","W","W1","online","dr Elwira Brygoła",""],["2026-11-28","13:45","16:15","psychologia-pracy-i-organizacji","","Ć","C3","online","mgr Małgorzata Witowska",""],["2026-11-29","09:00","11:30","psychologia-poznawcza","","W","W1","online","dr Anna Kamza",""],["2026-11-29","11:45","14:15","psychologia-pracy-i-organizacji","","W","W1","online","dr hab. Alicja Grochowska",""],["2026-11-29","14:45","17:15","psychologia-kliniczna-i-zdrowia","","Ć","C3","online","dr Katarzyna Wiecheć",""],["2026-12-12","11:30","14:00","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-12-12","14:30","17:00","psychologia-pracy-i-organizacji","","Ć","C3","A.314","mgr Małgorzata Witowska",""],["2026-12-13","08:00","10:30","psychologia-poznawcza","","Ć","C5","A.318","dr Ewa Wiwatowska",""],["2026-12-13","10:45","13:15","metodologia-i-statystyka","","Ć","C5","A.319","mgr Tomasz Godlewski",""],["2026-12-13","13:45","16:15","rozmowa-psychologiczna","","Ć","C1","N.304","dr Justyna Bucknall-Hołyńska",""],["2026-12-19","08:00","10:30","psychologia-poznawcza","","W","W1","A.001","dr Anna Kamza",""],["2026-12-19","10:45","13:15","metodologia-i-statystyka","","W","W1","A.001","dr Elwira Brygoła",""],["2026-12-19","13:45","16:15","psychologia-kliniczna-i-zdrowia","","Ć","C3","A.206","dr Katarzyna Wiecheć",""],["2026-12-19","16:30","19:00","psychologia-poznawcza","","Ć","C5","A.319","dr Ewa Wiwatowska",""],["2026-12-20","08:00","10:30","metodologia-i-statystyka","","Ć","C5","A.318","mgr Tomasz Godlewski",""],["2026-12-20","10:45","13:15","psychologia-edukacji","","Ć","C3","A.311","mgr Michalina Mruczyk",""],["2026-12-20","14:15","16:45","rozmowa-psychologiczna","","Ć","C1","A.311","dr Justyna Bucknall-Hołyńska",""],["2027-01-09","08:00","10:30","psychologia-poznawcza","","W","W1","A.001","dr Anna Kamza",""],["2027-01-09","10:45","13:15","psychologia-kliniczna-i-zdrowia","","W","W1","A.001","dr Agnieszka Mościcka-Teske",""],["2027-01-09","13:45","16:15","metodologia-i-statystyka","","Ć","C5","A.318","mgr Tomasz Godlewski",""],["2027-01-09","16:30","19:00","psychologia-poznawcza","","Ć","C5","A.310","dr Ewa Wiwatowska","zajęcia odrabiane"],["2027-01-10","08:00","10:30","rozmowa-psychologiczna","","Ć","C1","A.301","dr Justyna Bucknall-Hołyńska",""],["2027-01-10","10:45","13:15","psychologia-kliniczna-i-zdrowia","","Ć","C3","A.206","dr Katarzyna Wiecheć",""],["2027-01-10","13:45","16:15","psychologia-poznawcza","","Ć","C5","A.318","dr Ewa Wiwatowska",""],["2027-01-23","11:30","14:00","psychologia-kliniczna-i-zdrowia","","Ć","C3","A.312","dr Katarzyna Wiecheć",""],["2027-01-23","14:30","17:00","psychologia-pracy-i-organizacji","","Ć","C3","A.312","mgr Małgorzata Witowska",""],["2027-01-24","08:00","10:30","psychologia-edukacji","","Ć","C3","A.311","mgr Michalina Mruczyk",""],["2027-01-24","10:45","13:15","psychologia-poznawcza","","Ć","C5","A.318","dr Ewa Wiwatowska",""],["2027-02-27","17:30","18:30","","Spotkanie organizacyjne – 2 IOS","","","A.005","",""],["2027-02-28","13:45","15:15","","Spotkanie w sprawie specjalności IOS","","","A.001","",""]];
+const DNI = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+const MIES = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+function dObj(iso){ const [y,m,d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+function dLabel(iso){ const d = dObj(iso); return DNI[d.getDay()] + ", " + d.getDate() + " " + MIES[d.getMonth()]; }
+function todayIso(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function zjazdy(){ /* grupuje dni w zjazdy (weekendy): kolejne dni różniące się o 1 */
+  const out = []; let cur = null, last = null;
+  PLAN.forEach(e => { const t = dObj(e[0]).getTime();
+    if (!cur || (t - last) > 86400000 * 1.5) { cur = { dni: {}, od: e[0], do: e[0] }; out.push(cur); }
+    (cur.dni[e[0]] = cur.dni[e[0]] || []).push(e); cur.do = e[0]; last = t; });
+  return out;
+}
+function nextZjazd(){ const t = todayIso(); return zjazdy().find(z => z.do >= t); }
+function clsRow(e, showSubj){
+  const s = SUBJECTS.find(x => x.id === e[3]);
+  const name = s ? s.nazwa : e[4];
+  const forma = e[5] === "W" ? "wykład" : e[5] === "Ć" ? "ćwiczenia" : "";
+  const where = e[7] === "online" ? `<span class="tag on">online</span>` : `<span class="mono">sala ${esc(e[7])}</span>`;
+  const inner = `<span class="time">${e[1]}–${e[2]}</span><span class="what">${esc(showSubj ? name : (forma || name))}${showSubj && forma ? ` <span class="tag">${forma}${e[6] ? " " + esc(e[6]) : ""}</span>` : (!showSubj && e[6] ? ` <span class="tag">${esc(e[6])}</span>` : "")}${e[9] ? ` <span class="tag warn">${esc(e[9])}</span>` : ""}</span><span class="where">${where}</span>${e[8] ? `<span class="who">${esc(e[8])}</span>` : ""}`;
+  return s && showSubj ? `<a class="cls" href="#${s.id}" style="--c:var(${s.kolor})">${inner}</a>` : `<div class="cls" style="--c:var(${s ? s.kolor : "--line"})">${inner}</div>`;
+}
+function zjazdLabel(z){ const a = dObj(z.od), b = dObj(z.do); return a.getTime() === b.getTime() ? dLabel(z.od) : (a.getMonth() === b.getMonth() ? a.getDate() + "–" + b.getDate() + " " + MIES[b.getMonth()] : a.getDate() + " " + MIES[a.getMonth()] + " – " + b.getDate() + " " + MIES[b.getMonth()]); }
+function renderZjazd(z, past){
+  return `<div class="zjazd ${past ? "past" : ""}"><h3>${zjazdLabel(z)} <span class="mono" style="color:var(--muted);font-weight:500">${dObj(z.od).getFullYear()}</span></h3>` +
+    Object.entries(z.dni).map(([d, evs]) => `<div class="day"><h4>${dLabel(d)}</h4>${evs.map(e => clsRow(e, true)).join("")}</div>`).join("") + `</div>`;
+}
+function renderPlan(){
+  const t = todayIso(); const zs = zjazdy();
+  const fut = zs.filter(z => z.do >= t), past = zs.filter(z => z.do < t);
+  return `<header><div class="eyebrow">Semestr zimowy 2026/2027</div><h1>Plan zajęć</h1>
+    <p class="lede">${PLAN.length} spotkań na ${zs.length} zjazdach. Zajęcia stacjonarne odbywają się przy ${ADRES}. Kliknij zajęcia, żeby przejść do przedmiotu.</p></header>
+    ${fut.length ? `<section class="panel"><h2>Nadchodzące zjazdy</h2>${fut.map(z => renderZjazd(z, false)).join("")}</section>` : `<p class="note">Wszystkie zjazdy z tego planu już się odbyły.</p>`}
+    ${past.length ? `<section class="panel"><h2>Za Tobą</h2>${past.reverse().map(z => renderZjazd(z, true)).join("")}</section>` : ""}`;
+}
 
-<section>
-<h2>Rozmowa psychologiczna</h2>
-<p class="none">Na razie brak notatek z pytaniami.</p>
-</section>
+/* MATERIAŁY (opracowania PDF w magazynie plików atlasu). tematy = indeksy w SUBJECTS[].tematy */
+const MATERIALY = [
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 1. Problemy podstawowe", o:"s. 12–42, opracowanie", u:"materialy/0a9d7734e7d3a8ef8c27b077ca1b8f7c.pdf", t:[0] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 2. Spostrzeganie", o:"s. 43–83, notatki", u:"materialy/4325680451db0120af92ff022d38a799.pdf", t:[1] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 3. Uwaga", o:"s. 85–131, opracowanie", u:"materialy/3d45731ffd0d3d71879624a05cddee5b.pdf", t:[2] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 4. Pamięć", o:"s. 133–175, opracowanie", u:"materialy/78332d2a0a342aca36bca90dd924c73d.pdf", t:[3] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 5. Procesy pamięciowe", o:"s. 177–221, opracowanie", u:"materialy/2b304740460c87caff2cb071fb458176.pdf", t:[3, 11] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 7. Wyobraźnia", o:"s. 268–313, opracowanie", u:"materialy/6064b599ca6e84e34a28263e8a7416e1.pdf", t:[4] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 8. Pojęcia", o:"s. 315–356, opracowanie", u:"materialy/9fd39930d5db634d6587c8a1da2ba92e.pdf", t:[5] },
+  { p:"psychologia-poznawcza", z:"Maruszewski", n:"Rozdz. 9. Myślenie i rozwiązywanie problemów", o:"s. 357–399, opracowanie", u:"materialy/b7cd292f7a60d6ebcba72bfe9a67e8e1.pdf", t:[6, 7] },
+  { p:"psychologia-poznawcza", z:"Sternberg", n:"Rozdz. 1. Czym jest psychologia poznawcza?", o:"s. 22–31, notatki", u:"materialy/6b48e83aa9f706a3412cbb03e2f1d544.pdf", t:[8] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Rozdz. 1. Umysł i poznanie", o:"s. 34–39, notatki", u:"materialy/bd2e95b0fc7bffd36868347100106272.pdf", t:[8] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Percepcja (rozdz. 7) i pamięć trwała (rozdz. 8)", o:"s. 278–299, 362–371, notatki", u:"materialy/e61697b12d8bdbb56d7ab4916cd19044.pdf", t:[9, 11] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Uwaga, kontrola poznawcza, percepcja w praktyce", o:"s. 178–189, 240–259, 312–319, notatki", u:"materialy/f7683d85b5187cc17c20a29a1099d618.pdf", t:[10, 9] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Natura pamięci i pamięć przemijająca (rozdz. 8)", o:"s. 284–287, 320–355, 362–371, notatki", u:"materialy/79fc0273ccbf7ab1e0b53df18e7771aa.pdf", t:[11] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Pojęcia i schematy (rozdz. 3), notatki", o:"s. 98–127", u:"materialy/6624a0051ed70067a30ba957e2c582fc.pdf", t:[12] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Pojęcia i schematy (rozdz. 3), opracowanie", o:"s. 98–127, strona po stronie", u:"materialy/ca76eabba45fed49bf7f03ba11929460.pdf", t:[12] },
+  { p:"psychologia-poznawcza", z:"Nęcka i in.", n:"Myślenie, rozumowanie, problemy i decyzje (rozdz. 10–12)", o:"s. 420–431, 436–463, 472–…, notatki", u:"materialy/45af77fda3d18b3303968b93256a668b.pdf", t:[13] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 2. Psychologia zdrowia jako dziedzina stosowana", o:"s. 68–88, notatki", u:"materialy/97f237810d5b1b40bd4440dbfeabdd71.pdf", t:[1, 7] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 3. Koncepcje i pojęcie zdrowia", o:"s. 89–132, notatki", u:"materialy/9a8c89d729ea6838ab3f5df96a2af120.pdf", t:[0, 6] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 4. Modele i podejścia w psychologii zdrowia", o:"s. 132–155, notatki", u:"materialy/cf9617f77218481f3c51e66c7256e32e.pdf", t:[0] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 5. Podejście salutogenetyczne", o:"s. 153–183, notatki", u:"materialy/32ee348f9d8aa261814cd087711edef7.pdf", t:[0] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 9. Zdrowie i choroba w paradygmacie stresu", o:"s. 303–345, notatki", u:"materialy/a6fc8931077cad5cad1c73ace4e8ec74.pdf", t:[2] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Heszen, Sęk", n:"Rozdz. 10. Zasoby i czynniki ryzyka", o:"s. 346–385, notatki", u:"materialy/075d4a8bda2d8d6e243866ea8862ef13.pdf", t:[3, 8] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 2. Teoretyczne podstawy psychologii klinicznej", o:"s. 74–103, opracowanie", u:"materialy/1ac0c6516e5579e2da8f788b9d242c2e.pdf", t:[0] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 10. Modele diagnozy klinicznej", o:"s. 415–454, opracowanie", u:"materialy/fe8b015f32ccb321474eb0a576aef5ae.pdf", t:[1, 7] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 28. Psychoterapia indywidualna i grupowa", o:"s. 1302–1381, opracowanie", u:"materialy/d84154a614c9acf901ec8c9d7f584ab1.pdf", t:[4, 9] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 29. Poradnictwo psychologiczno-zdrowotne", o:"s. 1382–1420, opracowanie", u:"materialy/3e750620668f80384d015578a795dc58.pdf", t:[4, 9] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 30. Promocja zdrowia i prewencja zaburzeń", o:"s. 1421–1455, opracowanie", u:"materialy/3c202cb1de1733fafbf944e91be2177a.pdf", t:[5, 10] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 31. Pomoc psychologiczna w kryzysie", o:"s. 1456–1506, opracowanie", u:"materialy/a827c2d900961b8b73c0540182e8e541.pdf", t:[4, 9] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 32. Społeczna rehabilitacja zaburzeń psychicznych", o:"s. 1507–1541, opracowanie", u:"materialy/d2c0c623b3cfcc20bff606b767c01fbf.pdf", t:[4, 9] },
+  { p:"psychologia-kliniczna-i-zdrowia", z:"Cierpiałkowska, Sęk", n:"Rozdz. 33. Grupy samopomocowe a społeczność terapeutyczna", o:"s. 1542–1574, notatki", u:"materialy/d06a61df09aa158bc142f5c3df8a2d04.pdf", t:[4, 9] },
+  { p:"psychologia-poznawcza", z:"Notatki własne", n:"Notatki na egzamin (wszystkie wykłady i tematy)", o:"151 s., wykłady 1–7, starzenie się, emocje", u:"materialy/770637dacea5175590e713353d6fec10.pdf", t:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] },
+  { p:"rozmowa-psychologiczna", z:"Romanowska", n:"Opór i praca z oporem", o:"s. 188–214, notatki do kolokwium (na końcu: Zalewski, Informacje zwrotne)", u:"materialy/4e077a564071a4a58dad4edc9f991812.pdf", t:[1,5] },
+  { p:"rozmowa-psychologiczna", z:"Engel-Bernatowicz", n:"Specyfika kontaktu w wywiadzie psychologicznym", o:"s. 54–80, notatki do kolokwium", u:"materialy/5d200a5a51a0a9bdc520e431e0c59e66.pdf", t:[1] },
+  { p:"psychologia-edukacji", z:"Notatki własne", n:"Notatki z wykładów przepisane słowo w słowo", o:"20 s., strony 1–10 odręcznych notatek w wersji drukowanej", u:"materialy/60fa4f83de2cfd3483b803ac6fdc14e3.pdf", t:[0,1,2,3,4,5] },
+  { p:"psychologia-edukacji", z:"Notatki odręczne", n:"Część 1: definicje, badania, oczekiwania, uczenie się", o:"skan, s. 1–5: pionierzy, metody badań, efekt Pigmaliona, style i strategie uczenia się", u:"materialy/d244535ddef9f61c50bea8b26e68abc7.pdf", t:[0,1,2] },
+  { p:"psychologia-edukacji", z:"Notatki odręczne", n:"Część 2: wyniki w nauce, rozwój, trudności, diagnoza", o:"skan, s. 6–10: styl poznawczy, osobowość, rysunek dziecka, 3D, psycholog szkolny, ocena funkcjonalna", u:"materialy/7b1d6683b9c25509f9a65316f10ec7e5.pdf", t:[2,3,4,5] }
+];
+const matFor = (sid, i) => MATERIALY.filter(m => m.p === sid && m.t.includes(i));
+const matLink = m => `<button type="button" class="mat" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><span class="pdf">PDF</span>${esc(m.z)}: ${esc(m.n)}</button>`;
 
-<footer>Testy i fiszki oraz materiały do zajęć są w moim prywatnym <a href="https://claude.ai/artifact/5s3qe6T51Hhp5EfVELh7wR" target="_blank" rel="noopener">Atlasie studiów</a> na Claude.</footer>
-</main>
+/* ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const topicKey = (s, i) => s.id + ":" + i;
+
+/* Terminy zaliczeń: z sylabusów i planu (c = wyliczone z planu), resztę dopisuje Klaudia (kolekcja db "terminy") */
+const EGZAMIN = {
+  "psychologia-poznawcza": { k:"Wykłady + ćwiczenia", d:"oraz cała literatura obowiązkowa, także ta nieomawiana na zajęciach" },
+  "metodologia-i-statystyka": { k:"Wykłady + ćwiczenia", d:"oraz literatura obowiązkowa" },
+  "psychologia-edukacji": { k:"Wykłady + ćwiczenia", d:"oraz lektury obowiązkowe" },
+  "psychologia-pracy-i-organizacji": { k:"Tylko wykład", d:"ćwiczenia zaliczasz kolokwiami" },
+  "rozmowa-psychologiczna": { k:"Brak egzaminu", d:"zaliczenie: wejściówki i projekt" }
+};
+const TERMINY = [
+  { p:"psychologia-pracy-i-organizacji", n:"Kolokwium 1", d:"2026-11-28", g:"13:45", o:"2. spotkanie ćwiczeń, online. Min. 7 z 15 pkt, bez AI.", c:1 },
+  { p:"psychologia-edukacji", n:"Praca indywidualna (oddanie)", d:"2026-12-20", o:"Najpóźniej na 3. ćwiczeniach; dokładny termin poda prowadząca. 3–5 stron.", c:1, max:1 },
+  { p:"metodologia-i-statystyka", n:"Kolokwium praktyczne", d:"2027-01-09", g:"13:45", o:"Ostatnie ćwiczenia, sala A.318. Analizy w pakiecie statystycznym, bez AI.", c:1 },
+  { p:"psychologia-pracy-i-organizacji", n:"Projekt zespołowy (TechPol)", d:"2026-12-31", o:"Program ograniczania stresu i zwiększania dobrostanu. Cele profilaktyczne i rozwojowe, działania, organizacja, narzędzia, pomiar efektywności, każda część uzasadniona; bibliografia APA7 (min. 2–3). Prezentacja lub dokument.", c:1, own:1 },
+  { p:"psychologia-pracy-i-organizacji", n:"Kolokwium 2", d:"2027-01-23", g:"14:30", o:"4. spotkanie ćwiczeń, sala A.312. Min. 7 z 15 pkt, bez AI.", c:1 },
+  { p:"psychologia-poznawcza", n:"Wyjściówka 1", d:"2026-12-13", g:"08:00–10:30", o:"Na koniec ćwiczeń, sala A.318. Maks. 4 pkt; łącznie min. 10 z 20.", c:1 },
+  { p:"psychologia-poznawcza", n:"Wyjściówka 2", d:"2026-12-19", g:"16:30–19:00", o:"Na koniec ćwiczeń, sala A.319. Maks. 4 pkt; łącznie min. 10 z 20.", c:1 },
+  { p:"psychologia-poznawcza", n:"Wyjściówka 3", d:"2027-01-09", g:"16:30–19:00", o:"Na koniec ćwiczeń, sala A.310, zajęcia odrabiane. Maks. 4 pkt; łącznie min. 10 z 20.", c:1 },
+  { p:"psychologia-poznawcza", n:"Wyjściówka 4", d:"2027-01-10", g:"13:45–16:15", o:"Na koniec ćwiczeń, sala A.318. Maks. 4 pkt; łącznie min. 10 z 20.", c:1 },
+  { p:"psychologia-poznawcza", n:"Wyjściówka 5", d:"2027-01-24", g:"10:45–13:15", o:"Na koniec ćwiczeń, sala A.318. Maks. 4 pkt; łącznie min. 10 z 20.", c:1 },
+  { p:"psychologia-poznawcza", n:"Raport z eksperymentu", d:"2026-12-19", o:"Przez Classroom. Spóźnienie −2 pkt za dzień.", c:1, own:1 },
+  { p:"rozmowa-psychologiczna", n:"Wejściówka 1", d:"2026-10-25", g:"10:45", o:"Na początku ćwiczeń, online. Z literatury obowiązkowej, 0–6 pkt; łącznie min. 15 z 30.", c:1 },
+  { p:"rozmowa-psychologiczna", n:"Wejściówka 2", d:"2026-11-08", g:"13:45", o:"Na początku ćwiczeń, sala A.314. Z literatury obowiązkowej, 0–6 pkt; łącznie min. 15 z 30.", c:1 },
+  { p:"rozmowa-psychologiczna", n:"Wejściówka 3", d:"2026-12-13", g:"13:45", o:"Na początku ćwiczeń, sala N.304. Z literatury obowiązkowej, 0–6 pkt; łącznie min. 15 z 30.", c:1 },
+  { p:"rozmowa-psychologiczna", n:"Wejściówka 4", d:"2026-12-20", g:"14:15", o:"Na początku ćwiczeń, sala A.311. Z literatury obowiązkowej, 0–6 pkt; łącznie min. 15 z 30.", c:1 },
+  { p:"rozmowa-psychologiczna", n:"Wejściówka 5", d:"2027-01-10", g:"08:00", o:"Na początku ćwiczeń, sala A.301. Z literatury obowiązkowej, 0–6 pkt; łącznie min. 15 z 30.", c:1 },
+  { p:"rozmowa-psychologiczna", n:"Projekt: nagranie, transkrypt, raport", o:"Termin poda prowadząca. Spóźnienie −2 pkt za dzień, po tygodniu praca nieprzyjęta." },
+  { p:"metodologia-i-statystyka", n:"Zadanie domowe 1", o:"2 tygodnie od udostępnienia, −1 pkt za dzień spóźnienia." },
+  { p:"metodologia-i-statystyka", n:"Zadanie domowe 2", o:"2 tygodnie od udostępnienia, −1 pkt za dzień spóźnienia." },
+  { p:"psychologia-kliniczna-i-zdrowia", n:"Kolokwium z ćwiczeń", o:"Ćwiczenia: 29.11, 19.12, 10.01, 23.01." },
+  { p:"psychologia-kliniczna-i-zdrowia", n:"Projekt: interwencja zdrowotna", o:"" },
+  { p:"psychologia-edukacji", n:"Projekt warsztatów (grupa)", o:"" },
+  ...["psychologia-poznawcza","metodologia-i-statystyka","psychologia-kliniczna-i-zdrowia","psychologia-edukacji","psychologia-pracy-i-organizacji"].map(p => ({ p, n:"Egzamin", o:(EGZAMIN[p] ? "Zakres: " + EGZAMIN[p].k.toLowerCase() + ". " : "") + "Sesja zimowa; daty nie ma w planie zajęć.", ex:1 }))
+];
+function daysTo(iso){ return Math.round((dObj(iso) - dObj(todayIso())) / 864e5); }
+function cntLabel(n){ return n === 0 ? ["dziś",""] : n === 1 ? ["jutro",""] : [String(n), n < 5 ? "dni" : "dni"]; }
+function allDeadlines(){
+  const mine = state.terms.map(x => ({ p:x.przedmiot, n:x.nazwa, d:x.data, g:x.godzina || "", o:x.opis || "", id:x.id, zast:x.zastepuje || "" }));
+  const replaced = new Set(mine.map(x => x.zast).filter(Boolean));
+  const base = TERMINY.map((x, i) => ({ ...x, key:"s" + i })).filter(x => !replaced.has(x.key));
+  return [...base, ...mine];
+}
+function dlRow(x, opts){
+  const s = SUBJECTS.find(y => y.id === x.p); const col = s ? `var(${s.kolor})` : "var(--accent)";
+  const subj = opts.subj && s ? `<span class="sub">${esc(s.nazwa)}</span> ` : "";
+  const tag = x.id ? `<span class="tag">dopisane</span>` : (x.c && !x.own ? `<span class="tag">${x.max ? "najpóźniej" : "z planu"}</span>` : "");
+  const del = x.id && state.canWrite ? `<button class="btn small danger" data-tdel="${esc(x.id)}">Usuń</button>` : "";
+  if (!x.d) return `<div class="dl undated" style="--c:${col}"><div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
+    ${state.canWrite && state.db ? `<div class="acts"><button class="btn small ghost" data-tset="${x.key}">Dopisz datę</button></div>` : ""}</div>`;
+  const n = daysTo(x.d); const [a, b] = cntLabel(n);
+  return `<div class="dl${n <= 7 ? " soon" : ""}" style="--c:${col}"><div class="cnt"><b>${a}</b><small>${b}</small></div>
+    <div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}${tag}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
+    <div class="when">${dLabel(x.d)}${x.g ? "<br>" + esc(x.g) : ""}</div>${del ? `<div class="acts">${del}</div>` : ""}</div>`;
+}
+function upcoming(p){ const t = todayIso(); return allDeadlines().filter(x => x.d && x.d >= t && (!p || x.p === p)).sort((a, b) => (a.d + (a.g || "")).localeCompare(b.d + (b.g || ""))); }
+function termForm(pre){
+  if (!(state.canWrite && state.db)) return "";
+  const s = pre && SUBJECTS.find(y => y.id === pre.p);
+  return `<form class="add" id="termform"${pre ? ` data-zast="${pre.key}"` : ""}>
+    <label>Przedmiot<select id="tf-p">${SUBJECTS.map(y => `<option value="${y.id}"${pre && pre.p === y.id ? " selected" : ""}>${esc(y.nazwa)}</option>`).join("")}</select></label>
+    <label>Co<input id="tf-n" required maxlength="120" value="${pre ? esc(pre.n) : ""}" placeholder="np. Wejściówka 3"></label>
+    <label>Data<input id="tf-d" required type="date"></label>
+    <label>Godzina (opcjonalnie)<input id="tf-g" type="time"></label>
+    <label>Notatka (opcjonalnie)<input id="tf-o" maxlength="200" value="${pre ? esc(pre.o) : ""}"></label>
+    <button class="btn" type="submit">Zapisz termin</button><p class="msg" id="tf-msg"></p></form>`;
+}
+function renderTerms(){
+  const up = upcoming(); const und = allDeadlines().filter(x => !x.d);
+  const pre = state.termPre ? allDeadlines().find(x => x.key === state.termPre) : null;
+  return `<header><div class="eyebrow">Odliczanie</div><h1>Terminy zaliczeń</h1>
+    <p class="lede">Kolokwia, wejściówki, wyjściówki i oddanie prac. Część terminów wynika z sylabusów i planu zajęć. Pozostałe dopisujesz sama, gdy prowadzący je poda.</p></header>
+    <section class="panel"><div class="panel-head"><h2>Nadchodzące</h2><span class="chip">${up.length}</span></div>
+    <div class="cd-list">${up.length ? up.map(x => dlRow(x, { subj:true })).join("") : `<div class="empty">Brak nadchodzących terminów z datą.</div>`}</div></section>
+    <section class="panel" id="dopisz"><div class="panel-head"><h2>${pre ? "Dopisz datę: " + esc(pre.n) : "Dodaj termin"}</h2></div>${termForm(pre) || `<p class="note">Terminy dopisuje właścicielka atlasu.</p>`}</section>
+    <section class="panel"><div class="panel-head"><h2>Bez daty</h2><span class="chip">${und.length}</span></div>
+    <p class="note">Wiadomo z sylabusów, że będą, ale daty jeszcze nie znamy.</p>
+    <div class="cd-list">${und.map(x => dlRow(x, { subj:true })).join("")}</div></section>` + scaleFooter();
+}
+const state = { terms: [], termPre: "", tools: [], toolsLoaded: false, done: {}, canWrite: false, db: null, progressRef: null, tab: {}, q: "" };
+
+function subjProgress(s){ const n = s.tematy.length; let d = 0; s.tematy.forEach((_, i) => { if (state.done[topicKey(s,i)]) d++; }); return { d, n, pct: n ? Math.round(d / n * 100) : 0 }; }
+
+function renderNav(){
+  const cur = location.hash.slice(1);
+  $("#nav").innerHTML = `<div class="navgroup"><a class="navlink" href="#plan" ${cur === "plan" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Plan zajęć</a><a class="navlink" href="#terminy" ${cur === "terminy" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Terminy zaliczeń</a></div>` + TERMS.map(t => {
+    const subs = SUBJECTS.filter(s => s.term === t.id);
+    return `<div class="navgroup"><h3>${esc(t.nazwa)} ${esc(t.rok)}</h3>` + subs.map(s =>
+      `<a class="navlink" href="#${s.id}" style="--c:var(${s.kolor})" ${cur === s.id ? 'aria-current="page"' : ""}><span class="dot"></span>${esc(s.nazwa)}<span class="pct">${subjProgress(s).pct}%</span></a>`).join("") + `</div>`;
+  }).join("");
+}
+
+function renderHome(){
+  const topics = SUBJECTS.reduce((a, s) => a + s.tematy.length, 0);
+  const done = Object.values(state.done).filter(Boolean).length;
+  const ects = SUBJECTS.reduce((a, s) => a + (s.ects || 0), 0); const nz = nextZjazd();
+  let h = `<header><div class="eyebrow">Przygotowanie do egzaminu magisterskiego</div>
+    <h1>Wszystkie przedmioty w jednym miejscu</h1>
+    <p class="lede">Tematy, literatura i zasady zaliczenia z sylabusów, pogrupowane według semestrów. Zaznaczaj opanowane tematy, a przy każdym przedmiocie zbieraj własne narzędzia do nauki.</p>
+    <div class="stats">
+      <div class="stat"><b class="mono">${SUBJECTS.length}</b><span>przedmiotów</span></div>
+      <div class="stat"><b class="mono">${topics}</b><span>tematów</span></div>
+      <div class="stat"><b class="mono">${done}/${topics}</b><span>opanowanych</span></div>
+      <div class="stat"><b class="mono">${ects}</b><span>ECTS</span></div>
+      <div class="stat"><b class="mono">${state.toolsLoaded ? state.tools.length : "…"}</b><span>narzędzi</span></div>
+    </div></header>` + (() => { const up = upcoming().slice(0, 4); return `<section class="cd"><div class="next-head"><b>Odliczanie</b><a href="#terminy">Wszystkie terminy →</a></div><div class="cd-list">${up.length ? up.map(x => dlRow(x, { subj:true })).join("") : `<div class="empty">Brak nadchodzących terminów.</div>`}</div></section>`; })() + (nz ? `<section class="next"><div class="next-head"><b>Najbliższy zjazd: ${zjazdLabel(nz)}</b><a href="#plan">Cały plan zajęć →</a></div>` +
+      Object.entries(nz.dni).map(([d, evs]) => `<div class="day"><h4>${dLabel(d)}</h4>${evs.map(e => clsRow(e, true)).join("")}</div>`).join("") + `</section>` : "");
+  TERMS.forEach(t => {
+    h += `<section class="term"><div class="term-head"><h2>${esc(t.nazwa)}</h2><span class="chip mono">${esc(t.rok)}</span></div>`;
+    Object.entries(t.bloki).forEach(([k, label]) => {
+      const subs = SUBJECTS.filter(s => s.term === t.id && s.blok === k);
+      if (!subs.length) return;
+      h += `<div class="block-label">${esc(label)}</div><div class="grid">` + subs.map(s => {
+        const p = subjProgress(s); const nt = state.tools.filter(x => x.przedmiot === s.id).length; const nm = MATERIALY.filter(m => m.p === s.id).length;
+        return `<a class="card" href="#${s.id}" style="--c:var(${s.kolor})"><h2>${esc(s.nazwa)}</h2>
+          <div class="meta">${s.ects ? `<span class="chip mono">${s.ects} ECTS</span>` : `<span class="chip">brak sylabusa</span>`}<span class="chip">${esc(s.godziny)}</span>${EGZAMIN[s.id] ? `<span class="chip exam">egzamin: ${esc(EGZAMIN[s.id].k.toLowerCase())}</span>` : ""}</div>
+          <div class="bar" aria-hidden="true"><i style="width:${p.pct}%"></i></div>
+          <div class="foot"><span>${p.d} z ${p.n} tematów</span><span>${nm ? nm + " PDF · " : ""}${nt} ${nt === 1 ? "narzędzie" : (nt >= 2 && nt <= 4 ? "narzędzia" : "narzędzi")}</span></div></a>`;
+      }).join("") + `</div>`;
+    });
+    h += `</section>`;
+  });
+  h += `<div class="howto"><b>Jak rozbudowywać atlas.</b> Linki do narzędzi z innych projektów dodajesz sama, w sekcji „Narzędzia do nauki” na stronie przedmiotu. Nowy semestr albo przedmiot: wrzuć sylabus do projektu i poproś Claude o dopisanie go tutaj.</div>`;
+  h += scaleFooter();
+  return h;
+}
+
+function scaleFooter(){
+  return `<footer class="scale">Skala ocen wspólna dla wszystkich przedmiotów (procent sumy punktów): ` +
+    SCALE.map(r => `<span class="mono">${r[0]}</span> ${r[1]} ${r[2]}`).join(" · ") + `</footer>`;
+}
+
+function renderSubject(s){
+  const t = TERMS.find(x => x.id === s.term);
+  const tab = state.tab[s.id] || (s.tematy.some(x => x.t === "W") ? "W" : "C");
+  const p = subjProgress(s);
+  const list = s.tematy.map((x, i) => ({...x, i})).filter(x => x.t === tab);
+  const nW = s.tematy.filter(x => x.t === "W").length, nC = s.tematy.length - nW;
+  let h = `<header class="subj-head" style="--c:var(${s.kolor})">
+    <div class="eyebrow">${esc(t.nazwa)} ${esc(t.rok)} · ${esc(t.bloki[s.blok] || s.blok)}</div>
+    <h1>${esc(s.nazwa)}</h1><p class="lede">${esc(s.opis)}</p></header>
+  <div class="facts">
+    <div class="fact"><span>ECTS</span><b class="mono">${s.ects ?? "–"}</b></div>
+    <div class="fact"><span>Zajęcia</span><b>${esc(s.godziny)}</b></div>
+    <div class="fact"><span>Nakład pracy</span><b class="mono">${s.naklad ? s.naklad + " h" : "–"}</b></div>
+    <div class="fact"><span>Koordynator</span><b>${esc(s.koordynator)}</b></div>
+    ${EGZAMIN[s.id] ? `<div class="fact"><span>Egzamin z</span><b class="exam">${esc(EGZAMIN[s.id].k)}</b>${EGZAMIN[s.id].d ? `<small>${esc(EGZAMIN[s.id].d)}</small>` : ""}</div>` : ""}
+    <div class="fact"><span>Opanowane</span><b class="mono">${p.d}/${p.n}</b></div>
+  </div>
+
+  <section class="panel" style="--c:var(${s.kolor})">
+    <div class="panel-head"><h2>Narzędzia do nauki</h2></div>
+    <div id="tools"></div>
+  </section>
+${(() => { const ms = MATERIALY.filter(m => m.p === s.id); return ms.length ? `
+  <section class="panel" style="--c:var(${s.kolor})">
+    <div class="panel-head"><h2>Materiały</h2><span class="chip">${ms.length} plików PDF</span></div>
+    <div class="matlist">${ms.map(m => `<button type="button" class="matitem" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><small>${esc(m.z)}</small><b>${esc(m.n)}</b><small>${esc(m.o)}</small></button>`).join("")}</div>
+  </section>` : ""; })()}
+
+  ${terminy(s)}
+${s.brakSylabusa ? `<div class="howto"><b>Brak sylabusa.</b> Wrzuć sylabus tego przedmiotu do projektu, a dopiszę tematy, literaturę i zasady zaliczenia.</div>` : `
+  <section class="panel" style="--c:var(${s.kolor})">
+    <div class="panel-head"><h2>Tematy</h2>
+      <div class="tabs" role="tablist">
+        ${nW ? `<button role="tab" id="tab-W" aria-selected="${tab === "W"}" data-tab="W">Wykłady (${nW})</button>` : ""}
+        ${nC ? `<button role="tab" id="tab-C" aria-selected="${tab === "C"}" data-tab="C">Ćwiczenia (${nC})</button>` : ""}
+      </div></div>
+    <ol class="topics">` + list.map((x, k) => {
+      const key = topicKey(s, x.i); const d = !!state.done[key];
+      return `<li class="topic ${d ? "done" : ""}"><span class="no">${x.t}${k + 1}</span><div><h4>${esc(x.n)}</h4>${x.o ? `<p>${esc(x.o)}</p>` : ""}
+        ${x.l.length ? `<ul class="lit">${x.l.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+        ${matFor(s.id, x.i).length ? `<div class="mats">${matFor(s.id, x.i).map(matLink).join("")}</div>` : ""}</div>
+        <div class="row"><label class="check"><input type="checkbox" id="chk-${esc(key)}" data-key="${esc(key)}" ${d ? "checked" : ""}> ${d ? "Opanowane" : "Oznacz jako opanowane"}</label></div></li>`;
+    }).join("") + `</ol>
+    ${s.uwaga ? `<p class="note">${esc(s.uwaga)}</p>` : ""}
+  </section>
+
+  <section class="panel" style="--c:var(${s.kolor})">
+    <h2>Zaliczenie</h2>
+    <div class="scroll"><table class="assess"><thead><tr><th>Forma</th><th>Na czym polega</th><th>Min / maks</th></tr></thead><tbody>` +
+      s.ocenianie.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td></tr>`).join("") +
+    `</tbody></table></div>
+  </section>
+
+  <section class="panel" style="--c:var(${s.kolor})">
+    <h2>Literatura obowiązkowa</h2>
+    <ol class="litlist">${s.lit.obowiazkowa.map(l => `<li>${esc(l)}</li>`).join("")}</ol>
+    ${s.lit.dodatkowa.length ? `<h2>Literatura dodatkowa</h2><ol class="litlist">${s.lit.dodatkowa.map(l => `<li>${esc(l)}</li>`).join("")}</ol>` : ""}
+  </section>`}` + scaleFooter();
+  return h;
+}
+
+function terminy(s){
+  const up = upcoming(s.id), und = allDeadlines().filter(x => !x.d && x.p === s.id);
+  const zal = (up.length || und.length) ? `<section class="panel" style="--c:var(${s.kolor})"><div class="panel-head"><h2>Terminy zaliczeń</h2><a href="#terminy">Wszystkie →</a></div><div class="cd-list">${up.map(x => dlRow(x, {})).join("")}${und.map(x => dlRow(x, {})).join("")}</div></section>` : "";
+  return zal + terminyZajec(s);
+}
+function terminyZajec(s){
+  const evs = PLAN.filter(e => e[3] === s.id); if (!evs.length) return "";
+  const t = todayIso(); const fut = evs.filter(e => e[0] >= t), past = evs.filter(e => e[0] < t);
+  const row = e => `<div class="day"><h4>${dLabel(e[0])}</h4>${clsRow(e, false)}</div>`;
+  return `<section class="panel" style="--c:var(${s.kolor})"><div class="panel-head"><h2>Terminy zajęć</h2><span class="chip">${past.length} z ${evs.length} za Tobą</span></div>
+    ${fut.length ? fut.map(row).join("") : `<p class="note">Wszystkie zajęcia z tego przedmiotu już się odbyły.</p>`}</section>`;
+}
+
+function renderTools(s){
+  const box = document.getElementById("tools"); if (!box) return;
+  const mine = state.tools.filter(x => x.przedmiot === s.id);
+  let h = "";
+  if (!state.toolsLoaded) h = `<div class="empty">Wczytuję narzędzia…</div>`;
+  else if (!mine.length) h = `<div class="empty">Nie ma tu jeszcze narzędzi. ${state.canWrite ? "Wklej poniżej link do artefaktu z innego projektu (fiszki, quiz, ściąga), a pojawi się w tym miejscu." : "Narzędzia dodaje właścicielka atlasu."}</div>`;
+  else h = `<div class="tools">` + mine.map(x => `<div class="tool"><a class="t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nazwa)} ↗</a>${x.opis ? `<p>${esc(x.opis)}</p>` : ""}
+      ${state.canWrite ? `<div class="acts"><button class="btn small danger" data-del="${esc(x.id)}">Usuń</button></div>` : ""}</div>`).join("") + `</div>`;
+  if (state.canWrite && state.db) h += `<form class="add" id="addform">
+      <label>Nazwa<input id="t-nazwa" required maxlength="120" placeholder="np. Fiszki: pamięć"></label>
+      <label>Link<input id="t-url" required type="url" placeholder="https://claude.ai/…"></label>
+      <label>Opis (opcjonalnie)<input id="t-opis" maxlength="200" placeholder="np. 40 pytań do egzaminu"></label>
+      <button class="btn" type="submit">Dodaj narzędzie</button><p class="msg" id="t-msg"></p></form>`;
+  box.innerHTML = h;
+}
+
+function renderSearch(q){
+  const ql = q.toLowerCase(); const hits = [];
+  SUBJECTS.forEach(s => {
+    s.tematy.forEach((x, i) => { const txt = [x.n, x.o, ...x.l].join(" "); if (txt.toLowerCase().includes(ql)) hits.push({ s, title: x.n, sub: (x.t === "W" ? "Wykład" : "Ćwiczenia") + (x.o ? " · " + x.o : ""), tab: x.t }); });
+    [...s.lit.obowiazkowa, ...s.lit.dodatkowa].forEach(l => { if (l.toLowerCase().includes(ql)) hits.push({ s, title: l, sub: "Literatura" }); });
+    MATERIALY.filter(m => m.p === s.id).forEach(m => { if ((m.z + " " + m.n + " " + m.o).toLowerCase().includes(ql)) hits.push({ s, title: m.z + ": " + m.n, sub: "Opracowanie PDF" }); });
+    state.tools.filter(x => x.przedmiot === s.id).forEach(x => { if ((x.nazwa + " " + (x.opis || "")).toLowerCase().includes(ql)) hits.push({ s, title: x.nazwa, sub: "Narzędzie" }); });
+  });
+  const mk = t => { const e = esc(t); const qe = esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return e.replace(new RegExp(qe, "gi"), m => `<mark>${m}</mark>`); };
+  return `<header><div class="eyebrow">Wyszukiwanie</div><h1>„${esc(q)}”</h1><p class="lede">${hits.length ? `Znaleziono ${hits.length} ${hits.length === 1 ? "wynik" : "wyników"} we wszystkich przedmiotach.` : "Brak wyników. Spróbuj krótszego słowa, np. nazwiska autora."}</p></header>
+    <div class="results">` + hits.slice(0, 80).map(h => `<a class="hit" href="#${h.s.id}" data-tab="${h.tab || ""}" style="--c:var(${h.s.kolor})"><small>${esc(h.s.nazwa)} · ${esc(h.sub.length > 140 ? h.sub.slice(0, 140) + "…" : h.sub)}</small>${mk(h.title)}</a>`).join("") + `</div>`;
+}
+
+function render(){
+  renderNav();
+  const id = location.hash.slice(1);
+  const s = SUBJECTS.find(x => x.id === id);
+  const main = $("#main");
+  if (state.q.trim().length >= 2) main.innerHTML = renderSearch(state.q.trim());
+  else if (id === "plan") main.innerHTML = renderPlan();
+  else if (id === "terminy") main.innerHTML = renderTerms();
+  else if (s) { main.innerHTML = renderSubject(s); renderTools(s); }
+  else main.innerHTML = renderHome();
+}
+
+/* Czytnik PDF na stronie (linki w nowej karcie nie działają w podglądzie artefaktu) */
+const reader = { token: 0, url: "", title: "", bytes: null };
+async function openPdf(url, title){
+  const tok = ++reader.token; reader.url = url; reader.title = title; reader.bytes = null;
+  const body = $("#reader-body"); $("#reader-title").textContent = title; $("#reader-pg").textContent = "";
+  body.innerHTML = '<p class="reader-msg">Wczytuję plik…</p>'; $("#reader").hidden = false; document.body.style.overflow = "hidden";
+  $("#reader-close").focus();
+  try {
+    const res = await fetch(url); if (!res.ok) throw new Error("http " + res.status);
+    const buf = await res.arrayBuffer(); if (tok !== reader.token) return;
+    reader.bytes = new Uint8Array(buf.slice(0));
+    $("#reader-dl").hidden = false;
+    if (!window.pdfjsLib) { body.innerHTML = '<iframe title="PDF" src="' + url + '" style="width:100%;height:100%;min-height:80vh;border:0;background:#fff"></iframe>'; return; }
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise; if (tok !== reader.token) return;
+    body.innerHTML = ""; $("#reader-pg").textContent = pdf.numPages + " str.";
+    const w = Math.min(body.clientWidth - 32, 980), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let i = 1; i <= pdf.numPages; i++) {
+      if (tok !== reader.token) return;
+      const page = await pdf.getPage(i); const v1 = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: (w / v1.width) * dpr });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; c.style.width = Math.round(vp.width / dpr) + "px";
+      c.setAttribute("aria-label", "Strona " + i); body.appendChild(c);
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    }
+  } catch (err) {
+    if (tok !== reader.token) return;
+    body.innerHTML = '<p class="reader-msg">Nie udało się wyświetlić pliku. ' + (reader.bytes ? "Możesz go pobrać przyciskiem u góry." : "Odśwież stronę i spróbuj ponownie.") + '</p>';
+  }
+}
+function closePdf(){ reader.token++; $("#reader").hidden = true; $("#reader-body").innerHTML = ""; document.body.style.overflow = ""; }
+$("#reader-close").addEventListener("click", closePdf);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#reader").hidden) closePdf(); });
+$("#reader-dl").addEventListener("click", async () => {
+  if (!reader.bytes) return;
+  const name = reader.title.replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80) + ".pdf";
+  if (!state.downloads) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([reader.bytes], { type: "application/pdf" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }
+  try { await state.downloads.save({ filename: name, data: new Blob([reader.bytes], { type: "application/pdf" }) }); } catch (e) {}
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-pdf]"); if (b) { e.preventDefault(); openPdf(b.dataset.pdf, b.dataset.title || "Plik PDF"); } });
+
+/* Zdarzenia */
+window.addEventListener("hashchange", () => { if (state.q) { state.q = ""; $("#q").value = ""; } render(); window.scrollTo(0, 0); });
+$("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+document.addEventListener("click", async e => {
+  const tb = e.target.closest("[data-tab]");
+  if (tb && tb.closest(".tabs")) { const s = SUBJECTS.find(x => x.id === location.hash.slice(1)); if (s) { state.tab[s.id] = tb.dataset.tab; render(); } return; }
+  const hit = e.target.closest("a.hit");
+  if (hit && hit.dataset.tab) { state.tab[hit.getAttribute("href").slice(1)] = hit.dataset.tab; }
+  const ts = e.target.closest("[data-tset]");
+  if (ts) { state.termPre = ts.dataset.tset; if (location.hash !== "#terminy") location.hash = "terminy"; else render(); setTimeout(() => { const el = document.getElementById("dopisz"); if (el) el.scrollIntoView(); const d = document.getElementById("tf-d"); if (d) d.focus(); }, 50); return; }
+  const td = e.target.closest("[data-tdel]");
+  if (td) {
+    if (td.dataset.armed !== "1") { td.dataset.armed = "1"; td.textContent = "Na pewno usunąć?"; setTimeout(() => { if (td.isConnected) { td.dataset.armed = ""; td.textContent = "Usuń"; } }, 4000); return; }
+    try { await state.db.collection("terminy").doc(td.dataset.tdel).delete(); } catch (err) { td.textContent = "Nie udało się usunąć"; }
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Na pewno usunąć?"; setTimeout(() => { if (del.isConnected) { del.dataset.armed = ""; del.textContent = "Usuń"; } }, 4000); return; }
+    try { await state.db.collection("narzedzia").doc(del.dataset.del).delete(); } catch (err) { del.textContent = "Nie udało się usunąć"; }
+  }
+});
+document.addEventListener("change", async e => {
+  const c = e.target.closest("input[data-key]"); if (!c) return;
+  state.done[c.dataset.key] = c.checked; if (!c.checked) delete state.done[c.dataset.key];
+  saveLocal(); render();
+  if (state.progressRef) { try { await state.progressRef.set({ done: state.done, zmieniono: new Date().toISOString() }); } catch (err) {} }
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "termform") return; e.preventDefault();
+  const msg = $("#tf-msg"); const rec = { przedmiot: $("#tf-p").value, nazwa: $("#tf-n").value.trim(), data: $("#tf-d").value, godzina: $("#tf-g").value, opis: $("#tf-o").value.trim(), zastepuje: e.target.dataset.zast || "", dodano: new Date().toISOString() };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.data)) { msg.textContent = "Podaj datę."; return; }
+  try { await state.db.collection("terminy").add(rec); state.termPre = ""; render(); }
+  catch (err) { msg.textContent = "Nie udało się zapisać. Spróbuj ponownie za chwilę."; }
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "addform") return; e.preventDefault();
+  const s = SUBJECTS.find(x => x.id === location.hash.slice(1)); const msg = $("#t-msg");
+  const nazwa = $("#t-nazwa").value.trim(), url = $("#t-url").value.trim(), opis = $("#t-opis").value.trim();
+  if (!/^https:\/\//.test(url)) { msg.textContent = "Link musi zaczynać się od https://"; return; }
+  try { await state.db.collection("narzedzia").add({ przedmiot: s.id, nazwa, url, opis, dodano: new Date().toISOString() }); }
+  catch (err) { msg.textContent = err && err.code === "quota_exceeded" ? "Brak miejsca w bazie. Usuń nieużywane narzędzia." : "Nie udało się zapisać. Spróbuj ponownie za chwilę."; }
+});
+
+/* Postęp: lokalnie od razu, z bazy gdy dostępna */
+function saveLocal(){ try { localStorage.setItem("atlas-postep", JSON.stringify(state.done)); } catch (e) {} }
+try { state.done = JSON.parse(localStorage.getItem("atlas-postep") || "{}") || {}; } catch (e) { state.done = {}; }
+
+/* Wersja GitHub: narzędzia i dopisane terminy zapisane na stałe */
+state.tools = [{"id": "edu-notatki-przepisane", "dodano": "2026-11-26T22:15:00.000Z", "nazwa": "Notatki z wykładów (przepisane słowo w słowo)", "opis": "Odręczne notatki ze skanów, strony 1–10", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/przepisane.html"}, {"id": "givn116k7gux71i25mz1", "dodano": "2026-11-26T19:51:11.007Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-poznawcza", "url": "https://claude.ai/artifact/66gN1X9xToeiXm3BqJb1Uh"}, {"id": "or6ypfisl16oorsprbca", "dodano": "2026-11-26T19:54:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "metodologia-i-statystyka", "url": "https://claude.ai/artifact/GBR157EYeHiV5swVCz5vEZ"}, {"id": "oaup2mabbu4pko74lz85", "dodano": "2026-11-26T19:56:16Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-kliniczna-i-zdrowia", "url": "https://claude.ai/artifact/FoVR76cSfAiXzcVPtgK9j8"}, {"id": "vwqs3xr0caf0zopvqmrq", "dodano": "2026-11-26T19:57:08Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-edukacji", "url": "https://claude.ai/artifact/NfRG2zwESXUE5esnqA3sog"}, {"id": "rvist80qsl22bofdc4n9", "dodano": "2026-11-26T20:40:41Z", "nazwa": "Test + fiszki", "opis": "Otwiera się na Claude", "przedmiot": "psychologia-pracy-i-organizacji", "url": "https://claude.ai/artifact/D4YFQGLPoQtJSYq7SdqaZt"}, {"id": "edu-notatka-w1", "dodano": "2026-11-29T08:00:00Z", "nazwa": "Notatka z pytaniami: Wykład 1. Specyfika i obszary psychologii edukacji", "opis": "20 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w1.html"}, {"id": "edu-notatka-w2", "dodano": "2026-11-29T08:00:01Z", "nazwa": "Notatka z pytaniami: Wykład 2. Efekt oczekiwań interpersonalnych", "opis": "18 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w2.html"}, {"id": "edu-notatka-w3", "dodano": "2026-11-29T08:00:02Z", "nazwa": "Notatka z pytaniami: Wykład 3. Proces nauczania i uczenia się", "opis": "21 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w3.html"}, {"id": "edu-notatka-w4-6", "dodano": "2026-11-29T08:00:03Z", "nazwa": "Notatka z pytaniami: Wykłady 4–6. Różnice indywidualne, trudności, diagnoza", "opis": "40 pytań, test i tryb sesji", "przedmiot": "psychologia-edukacji", "url": "notatki/edukacja/w4.html"}];
+state.terms = [{"id": "z7qxef40ouucp287hilu", "data": "2027-01-17", "godzina": "11:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-pracy-i-organizacji", "zastepuje": "s21"}, {"id": "dhjrdntqt9lbno4i9khs", "data": "2027-01-30", "godzina": "10:00", "nazwa": "Egzamin", "opis": "", "przedmiot": "psychologia-poznawcza", "zastepuje": ""}, {"id": "y264yow8g4e84os5ju1l", "data": "2027-01-31", "godzina": "10:00", "nazwa": "Egzamin", "opis": "Sesja zimowa; daty nie ma w planie zajęć.", "przedmiot": "psychologia-edukacji", "zastepuje": "s24"}, {"id": "ow9ny68cu2jw38l3c3vx", "data": "2027-02-06", "godzina": "12:30", "nazwa": "Egzamin", "opis": "", "przedmiot": "metodologia-i-statystyka", "zastepuje": "s22"}];
+state.toolsLoaded = true;
+
+render();
+
+(async () => {
+  const C = window.claude; const [db, user, dl] = C ? await Promise.all([C.use("db"), C.use("user"), C.use("downloads")]) : [null, null, null]; state.downloads = dl;
+  if (!db) { state.toolsLoaded = true; render(); return; }
+  state.db = db;
+  if (user) {
+    const w = await user.can("data.write"); const ed = await user.canEdit();
+    state.canWrite = ed === true || (ed == null && w !== false);
+    const uid = await user.id();
+    if (uid) {
+      state.progressRef = db.doc("data/users/" + uid + "/postep");
+      try { const snap = await state.progressRef.get(); if (snap.exists) { state.done = { ...state.done, ...(snap.data().done || {}) }; saveLocal(); render(); } } catch (e) {}
+    }
+  }
+  db.collection("terminy").orderBy("data").onSnapshot(snap => {
+    state.terms = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const active = document.activeElement && document.activeElement.closest && document.activeElement.closest("#termform");
+    if (active && !snap.metadata.hasPendingWrites) return;
+    render();
+  }, () => {});
+  const timer = setTimeout(() => { if (!state.toolsLoaded) { state.toolsLoaded = true; render(); } }, 10000);
+  db.collection("narzedzia").orderBy("dodano").onSnapshot(snap => {
+    state.tools = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) { state.toolsLoaded = true; clearTimeout(timer); }
+    const active = document.activeElement && document.activeElement.closest && document.activeElement.closest("#addform");
+    if (active && !snap.metadata.hasPendingWrites) return; // nie przerywaj pisania
+    render();
+  }, () => { state.toolsLoaded = true; clearTimeout(timer); render(); });
+})();
+</script>
+
 </body>
 </html>
