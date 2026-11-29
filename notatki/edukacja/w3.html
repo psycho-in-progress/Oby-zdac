@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proces nauczania i uczenia się</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="wroc" href="../../index.html" style="display:inline-block;margin:14px 16px 0;font:500 14px Inter,system-ui,sans-serif;color:inherit;opacity:.75;text-decoration:none">← Wszystkie notatki</a>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Proces nauczania i uczenia się",
+eyebrow: "Psychologia edukacji · Wykład 3",
+meta: ["Notatki z wykładu dr Anny Ziółkowskiej (s. 4–6)", "4.10.2026", "egzamin", "lektury: Czerniawska, Ledzińska (2011); Rydzewska i in. (2023)"],
+notes: ["Tę notatkę zrobiłam z moich odręcznych notatek z wykładu, a nie z lektur. Czerniawska i Ledzińska (2011, s. 189–224) oraz rozdz. 18 z podręcznika Bednarków obowiązują na egzaminie i trzeba je przeczytać osobno.", "Główna myśl wykładu: **nie ma jednego „stylu” ucznia**. Skuteczność zależy od głębokości przetwarzania, strategii i samoregulacji, a szkoła uczy tego głównie pośrednio."],
+terms: [
+  ["Uczenie się", "Proces prowadzący do względnie trwałych zmian w potencjale zachowaniowym: nowa wiedza, umiejętności, postawy (Anderson)."],
+  ["Styl uczenia się", "Preferowany kanał odbioru informacji i aktywność w trakcie nauki. Preferencje istnieją, ale wybór tylko jednego kanału to mit."],
+  ["Podwójne kodowanie", "Werbalizowanie informacji wzrokowych i wizualizowanie werbalnych. Łączenie zmysłów działa lepiej."],
+  ["Poziomy przetwarzania", "Craik i Lockhart: fizyczny → fonetyczny → semantyczny. Im głębiej, tym lepiej zapamiętujemy."],
+  ["Strategie uczenia się", "Zachowania podejmowane po to, żeby intencjonalnie zapamiętać materiał: poznawcze i metapoznawcze."],
+  ["Nauczanie", "Organizowanie uczenia się i pomoc w kształtowaniu aktywnej postawy poznawczej (ciekawości)."]
+],
+sections: [
+{ t: "Czym jest uczenie się", short: "Uczenie się to **względnie trwała zmiana** w zachowaniu lub potencjale zachowaniowym, która powstaje na podłożu **indywidualnego doświadczenia**. Definicje dzielą się na **empiryczne** (obserwowalne wydarzenia) i **teoretyczne** (mechanizmy: fizjologiczne, poznawcze, modyfikacja zachowania).",
+  cards: [
+    { t: "Definicje autorów", src: "notatki, s. 4", b: [{ table: [["Autor", "Uczenie się to…"],
+      ["Hilgard, Marquis", "stosunkowo trwała zmiana w zachowaniu w rezultacie **wzmacnianego ćwiczenia**"],
+      ["Włodarski", "proces zmiany w zachowaniu, niezależny wyłącznie od receptorów i efektorów, oparty na indywidualnym doświadczeniu; nawet nietrwały, zawsze wnosi **elementy nowe**"],
+      ["Woodworth", "zdobywanie **nowej wiedzy i nowych sposobów reagowania**"],
+      ["Anderson", "względnie trwałe zmiany w **potencjale zachowaniowym**: wiedza, umiejętności, postawy"]
+    ] }] },
+    { t: "Rozwój uczenia się u ludzi", src: "notatki, s. 4a", b: [{ ol: [
+      "uczenie się przez **warunkowanie**;",
+      "uczenie się przez **naśladowanie**;",
+      "„**szkolne**” uczenie się;",
+      "**samodzielne** uczenie się i samokształcenie."
+    ] }] }
+  ],
+  q: [
+    { p: "Kto zdefiniował uczenie się jako względnie trwałe zmiany w potencjale zachowaniowym (wiedza, umiejętności, postawy)?", o: ["Woodworth", "Hilgard i Marquis", "Anderson", "Włodarski"], a: 2, e: "Anderson mówi o potencjale zachowaniowym i trzech rodzajach zmian." },
+    { p: "Definicja Hilgarda i Marquisa podkreśla, że zmiana jest rezultatem:", o: ["dojrzewania układu nerwowego", "wzmacnianego ćwiczenia", "naśladowania modelu", "pracy receptorów"], a: 1, e: "Stosunkowo trwała zmiana w zachowaniu w rezultacie wzmacnianego ćwiczenia." },
+    { p: "Która forma uczenia się pojawia się w rozwoju człowieka najpóźniej?", o: ["warunkowanie", "naśladowanie", "„szkolne” uczenie się", "samodzielne uczenie się i samokształcenie"], a: 3, e: "Kolejność: warunkowanie → naśladowanie → szkolne → samokształcenie." }
+  ] },
+{ t: "Warunki skutecznego uczenia się", short: "Żeby się skutecznie uczyć, trzeba **chcieć** (motywacja), **potrafić** (strategie) i **się wysilić** (przetworzenie informacji). Skuteczność oznacza dokładne zapamiętanie, trwałe przechowanie i **szybkie przypomnienie w niezmienionej postaci**, co jest kluczowe.",
+  cards: [
+    { t: "Trzy warunki", src: "notatki, s. 4a", b: [{ table: [["Warunek", "Co za nim stoi"],
+      ["Chcieć się nauczyć", "motywacja"],
+      ["Potrafić się nauczyć", "strategie"],
+      ["Wysilić się podczas nauki", "przetworzenie informacji"]
+    ] }] },
+    { t: "Co znaczy „skutecznie”", src: "notatki, s. 4a", b: [{ ul: [
+      "dokładnie (prawidłowo) **zapamiętać**;",
+      "trwale **przechować** w pamięci;",
+      "szybko i łatwo **przypomnieć sobie** w niezmienionej postaci (kluczowe)."
+    ] }] }
+  ],
+  q: [
+    { p: "Warunek „potrafić się nauczyć” odpowiada:", o: ["motywacji", "strategiom", "przetwarzaniu informacji", "inteligencji"], a: 1, e: "Chcieć = motywacja, potrafić = strategie, wysilić się = przetworzenie informacji." },
+    { p: "Który element skutecznego uczenia się wykład wskazał jako kluczowy?", o: ["dokładne zapamiętanie", "trwałe przechowanie", "szybkie i łatwe przypomnienie w niezmienionej postaci", "liczba powtórek"], a: 2, e: "Przypominanie w niezmienionej postaci jest kluczowe." }
+  ] },
+{ t: "Style uczenia się: fakt i mit", short: "Różnice w preferowanym kanale (wzrok, słuch, dotyk) są **faktem**, ale przypisywanie uczniowi **tylko jednego** stylu to **mit**. Podstawy teoretyczne stylów są mało przekonujące, wpływ na wyniki niewiarygodny, a narzędzia (samoopis) nierzetelne. Lepiej działa **łączenie kanałów** i **głębokie przetwarzanie**.",
+  cards: [
+    { t: "Czym jest styl uczenia się", src: "notatki, s. 4a", b: [{ ul: [
+      "preferowany sensoryczny **kanał odbioru** (słuch, wzrok, dotyk);",
+      "**aktywność** podejmowana w trakcie uczenia się;",
+      "**przekonanie** o preferowanym zmyśle i jego roli w uczeniu się i nauczaniu."
+    ] }, "Wzrokowiec, słuchowiec, dotykowiec: różnice indywidualne to fakt, ale wybór tylko jednego to mit."] },
+    { t: "Cykl uczenia się Kolba", src: "notatki, s. 4a", b: ["Doświadczenie → refleksja → wiedza → zastosowanie → doświadczenie.", { note: "Kolejność etapów jest nieistotna. Ważne, żeby wszystkie wystąpiły." }] },
+    { t: "Diagnozowanie stylów: krytyka", src: "notatki, s. 4a–5", b: [{ ul: [
+      "Rzekome podstawy: dominacja półkulowa, typologia Junga, rodzaje inteligencji Sternberga → **brak podstaw teoretycznych**.",
+      "Sposób diagnozy: **samoopis**.",
+      "Podstawy wyodrębniania stylów: **mało przekonujące**; wpływ na wyniki: **niewiarygodny**; narzędzia: **nierzetelne**.",
+      "Wniosek: **nie wybieramy tylko jednego kanału**."
+    ] }] },
+    { t: "Podwójne kodowanie i poziomy przetwarzania", src: "notatki, s. 5", b: [
+      "**Podwójne kodowanie**: werbalizacja informacji wzrokowych i wizualizacja werbalnych. Łączenie zmysłów jest skuteczniejsze.",
+      "**Craik i Lockhart**: poziom fizyczny (najpłytszy) → fonetyczny → semantyczny (najgłębszy).",
+      { note: "Zrozumienie jest kluczem do zapamiętywania." }
+    ] }
+  ],
+  q: [
+    { p: "Co wykład mówi o stylach uczenia się (wzrokowiec, słuchowiec, dotykowiec)?", o: ["każdy uczeń ma jeden dominujący styl i tak należy go uczyć", "preferencje istnieją, ale wybór tylko jednego kanału to mit", "style mają mocne podstawy w dominacji półkulowej", "style najlepiej diagnozują testy obiektywne"], a: 1, e: "Różnice w preferencjach są faktem, a ograniczanie się do jednego kanału to mit." },
+    { p: "W cyklu Kolba najważniejsze jest to, żeby:", o: ["zaczynać zawsze od doświadczenia", "zachować ściśle kolejność etapów", "wszystkie etapy wystąpiły, niezależnie od kolejności", "pominąć refleksję przy prostym materiale"], a: 2, e: "Kolejność jest nieistotna, ważne, żeby etapy wystąpiły." },
+    { p: "Który poziom przetwarzania jest według Craika i Lockharta najgłębszy?", o: ["fizyczny", "fonetyczny", "semantyczny", "sensoryczny"], a: 2, e: "Fizyczny → fonetyczny → semantyczny. Znaczenie to najgłębszy poziom." },
+    { p: "Uczeń rysuje schemat do tekstu i opisuje słowami wykres. Korzysta z:", o: ["podwójnego kodowania", "stylu słuchowca", "strategii powtarzania", "efektu Galatei"], a: 0, e: "Podwójne kodowanie to łączenie kodu werbalnego i wizualnego." },
+    { p: "Jakim sposobem zwykle diagnozuje się style uczenia się i jak oceniono te narzędzia?", o: ["obserwacją; są trafne", "samoopisem; są nierzetelne", "testem wiedzy; są rzetelne", "EEG; są niewiarygodne"], a: 1, e: "Diagnoza opiera się na samoopisie, a narzędzia są nierzetelne." }
+  ] },
+{ t: "Strategie uczenia się", short: "Strategie to zachowania podejmowane po to, żeby **intencjonalnie zapamiętać** materiał. **Poznawcze**: powtarzanie, elaboracja, organizowanie. **Metapoznawcze**: planowanie, zarządzanie uczeniem się, monitorowanie i ewaluacja. Strategie bada się m.in. kwestionariuszem **MSLQ**.",
+  cards: [
+    { t: "Strategie poznawcze i metapoznawcze", src: "notatki, s. 5", b: [{ table: [["Rodzaj", "Przykłady"],
+      ["Poznawcze: **powtarzanie**", "przepisywanie, notatki, podkreślanie, recytowanie"],
+      ["Poznawcze: **elaboracja**", "parafraza, streszczenia, mnemotechniki"],
+      ["Poznawcze: **organizowanie**", "plany, mapy pojęciowe, grupowanie, klasyfikacja materiału"],
+      ["**Metapoznawcze**", "samoregulacja uczenia się; zarządzanie czasem i miejscem; zarządzanie wysiłkiem"]
+    ] }] },
+    { t: "Kryteria opisu strategii poznawczych", src: "notatki, s. 5", b: [{ table: [["Kryterium", "Bieguny"],
+      ["faza procesu pamięciowego", "zapamiętywanie / przechowywanie / odpamiętywanie"],
+      ["stopień aktywności poznawczej", "aktywne / bierne; głębokie / powierzchowne"],
+      ["zakres stosowalności", "specyficzne / ogólne"],
+      ["ukierunkowanie działań", "wewnętrzne / zewnętrzne"],
+      ["rodzaj działań", "werbalne / niewerbalne"],
+      ["poziom złożoności", "proste / złożone"],
+      ["stopień naturalności", "naturalne / sztuczne"],
+      ["poziom racjonalności", "racjonalne / magiczne"]
+    ] }] },
+    { t: "Strategie metapoznawcze krok po kroku", src: "notatki, s. 5", b: [{ ol: [
+      "**planowanie**: plan, cele, sposób sprawdzenia, czy cel osiągnięto;",
+      "**zarządzanie uczeniem się**: sposoby nauki, warunki, koncentracja uwagi, możliwość przećwiczenia wiedzy;",
+      "**monitorowanie**: sprawdzanie postępów i zrozumienia;",
+      "**ewaluacja**: ocena metod i planu."
+    ] }] },
+    { t: "Diagnoza strategii: MSLQ", src: "notatki, s. 5a", b: [{ ul: [
+      "**Kwestionariusz Motywacyjnych Strategii Uczenia się (MSLQ)**: wersja pełna dla studentów, skrócona dla uczniów do 12. roku życia.",
+      "**Skale motywacyjne**: wartość wewnętrzna, oczekiwania, afekt.",
+      "**Skale poznawcze**: strategie poznawcze, metapoznawcze, zarządzanie zasobami.",
+      "W skali oczekiwań bardzo ważne są **poczucie kontroli** przekonań o uczeniu się i **poczucie skuteczności**: wpływają na motywację."
+    ] }] }
+  ],
+  q: [
+    { p: "Tworzenie mapy pojęciowej to strategia poznawcza typu:", o: ["powtarzanie", "elaboracja", "organizowanie", "metapoznawcza"], a: 2, e: "Organizowanie: plany, mapy pojęciowe, grupowanie, klasyfikacja." },
+    { p: "Parafrazowanie i mnemotechniki należą do:", o: ["powtarzania", "elaboracji", "organizowania", "ewaluacji"], a: 1, e: "Elaboracja: parafraza, streszczenia, mnemotechniki." },
+    { p: "Sprawdzanie w trakcie nauki, czy rozumiem materiał, to strategia metapoznawcza:", o: ["planowania", "monitorowania", "ewaluacji", "organizowania"], a: 1, e: "Monitorowanie to sprawdzanie postępów i zrozumienia." },
+    { p: "Kryterium „racjonalne / magiczne” opisuje strategie ze względu na:", o: ["poziom racjonalności", "stopień naturalności", "zakres stosowalności", "rodzaj działań"], a: 0, e: "To osobne kryterium: poziom racjonalności." },
+    { p: "Do skal motywacyjnych MSLQ należą:", o: ["wartość wewnętrzna, oczekiwania, afekt", "strategie poznawcze i metapoznawcze", "zarządzanie zasobami i czasem", "planowanie i ewaluacja"], a: 0, e: "Skale poznawcze to strategie i zarządzanie zasobami; motywacyjne to wartość, oczekiwania, afekt." }
+  ] },
+{ t: "Nauczanie: jak szkoła uczy uczenia się", short: "Nauczanie to **organizowanie uczenia się** i rozwijanie ciekawości poznawczej. Szkoła uczy uczenia się głównie **pośrednio** (sposób nauczania i sprawdzania, program, plan lekcji, atmosfera). Bezpośrednie lekcje o strategiach zdarzają się rzadko i **punktowo**, a nie systematycznie.",
+  cards: [
+    { t: "Wpływ pośredni", src: "notatki, s. 5a", b: [{ ul: [
+      "sposób nauczania (jak nauczyciel przekazuje wiedzę) i sposób sprawdzania wyników;",
+      "programy nauczania;",
+      "**wielozmianowość**: popołudniowe zmiany = zmęczone dzieci;",
+      "**rozkład zajęć**: np. dwa języki obce obok siebie w planie = **interferencja**;",
+      "ogólna atmosfera szkoły;",
+      "zewnętrzne testy rozpoznawczo-reprodukcyjne."
+    ] }] },
+    { t: "Wpływ bezpośredni", src: "notatki, s. 5a", b: ["Odrębne lekcje o uczeniu się albo „przemycanie” strategii przy treściach programowych. Dzieje się to w mniejszym stopniu, niż powinno, i **punktowo, a nie systematycznie**."] },
+    { t: "Sposób nauczania i sprawdzania", src: "notatki, s. 5a", b: [{ ul: [
+      "poglądy i postawy nauczycieli;",
+      "sposób prowadzenia lekcji;",
+      "sposób sprawdzania wiedzy;",
+      "sposoby uczenia się wybierane i ćwiczone przez uczniów."
+    ] }, { note: "Np. nauczyciel dyrektywny egzekwuje wiedzę z podyktowanej notatki, więc uczeń wie, czego konkretnie ma się nauczyć." }] }
+  ],
+  q: [
+    { p: "Dwa języki obce ułożone jedna lekcja po drugiej to przykład pośredniego wpływu szkoły przez:", o: ["wielozmianowość", "rozkład zajęć (interferencja)", "testy zewnętrzne", "atmosferę szkoły"], a: 1, e: "Rozkład zajęć: sąsiadujące podobne treści sprzyjają interferencji." },
+    { p: "Jak wykład opisał bezpośrednie uczenie strategii w szkole?", o: ["systematyczne i zorganizowane", "punktowe i rzadsze, niż powinno być", "obowiązkowe w podstawie programowej", "prowadzone tylko przez psychologa"], a: 1, e: "Nauczyciele „przemycają” strategie punktowo, a nie systematycznie." },
+    { p: "Nauczanie zdefiniowano jako:", o: ["przekazywanie gotowej wiedzy", "organizowanie uczenia się i rozwijanie aktywnej postawy poznawczej", "sprawdzanie wyników", "warunkowanie zachowań"], a: 1, e: "Organizowanie uczenia się i pomoc w kształtowaniu ciekawości poznawczej." }
+  ] },
+{ t: "Styl nauczania i badania", short: "Styl **skoncentrowany na uczniu** zwiększa **zainteresowanie** nauką, a styl **skoncentrowany na nauczycielu** sprzyjał **wynikom** (Lee i Boo). Niewielu uczniów zna strategie ze szkoły: **18%** (Ledzińska, szkoły średnie), a w podstawówkach **20%** myśli i tylko **4%** działa strategicznie (Czerniawska).",
+  cards: [
+    { t: "Dwa style nauczania", src: "notatki, s. 5a", b: [{ table: [["Styl", "Na czym polega"],
+      ["Skoncentrowany na **uczniu**", "zachęcanie do kierowania własną nauką; uczenie się przez działanie i pracę z innymi"],
+      ["Skoncentrowany na **nauczycielu**", "kierowanie przez nauczyciela; dostarczanie treści"]
+    ] }] },
+    { t: "Badania", src: "notatki, s. 6", b: [{ table: [["Badanie", "Wynik"],
+      ["Lee, Boo", "styl na uczniu → większe **zainteresowanie** językiem obcym; styl na nauczycielu → lepsze **wyniki**"],
+      ["Ledzińska", "szkoły średnie: **18%** uczniów zna strategie uczenia się ze szkoły"],
+      ["Czerniawska", "szkoły podstawowe: **20%** myśli strategicznie, **4%** działa strategicznie"]
+    ] }, { note: "Wniosek: oddziaływania nauczycieli mają charakter pośredni i mogą być nieskuteczne." }] }
+  ],
+  q: [
+    { p: "W badaniu Lee i Boo nauczanie skoncentrowane na nauczycielu:", o: ["obniżyło wyniki", "zwiększyło zainteresowanie", "pozytywnie wpłynęło na wyniki w nauce", "nie miało żadnego efektu"], a: 2, e: "Na uczniu → zainteresowanie; na nauczycielu → wyniki." },
+    { p: "Jaki odsetek uczniów szkół średnich zna strategie uczenia się ze szkoły (Ledzińska)?", o: ["4%", "18%", "20%", "48%"], a: 1, e: "18% według Ledzińskiej." },
+    { p: "Według Czerniawskiej strategicznie działa tylko:", o: ["4% uczniów", "18% uczniów", "20% uczniów", "połowa uczniów"], a: 0, e: "20% myśli strategicznie, ale tylko 4% działa strategicznie." }
+  ] }
+],
+bib: [
+  "Ziółkowska, A. (2026). *Proces nauczania i uczenia się* [wykład, notatki własne, s. 4–6]. Uniwersytet SWPS, Poznań.",
+  "Czerniawska, E., Ledzińska, M. (2011). *Psychologia nauczania. Ujęcie poznawcze* (s. 189–224). PWN. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]",
+  "Rydzewska i in. (2023). Rozdz. 18. W: D. Bednarek, H. Bednarek (red.), *Psychologia edukacyjna*. PWN. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]"
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

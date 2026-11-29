@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Różnice indywidualne, trudności edukacyjne i rola psychologa szkolnego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="wroc" href="../../index.html" style="display:inline-block;margin:14px 16px 0;font:500 14px Inter,system-ui,sans-serif;color:inherit;opacity:.75;text-decoration:none">← Wszystkie notatki</a>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Różnice indywidualne, trudności edukacyjne i rola psychologa szkolnego",
+eyebrow: "Psychologia edukacji · Wykłady 4–6",
+meta: ["Notatki z wykładu dr Anny Ziółkowskiej (s. 6–10)", "7.11.2026", "egzamin", "lektury: Budziszewska (2010); Sokołowska (2010); Bednarek (2023)"],
+notes: ["Tę notatkę zrobiłam z moich odręcznych notatek z wykładu, a nie z lektur. Lektury z sylabusa (Budziszewska; Sokołowska; Bednarek, rozdz. 6, 8 i 9; Trzebińska, Kuźmicz, rozdz. 7) obowiązują na egzaminie i trzeba je przeczytać osobno.", "To jedna strona na trzy tematy z sylabusa z ostatniego spotkania wykładowego: **różnice indywidualne** (sekcje 1–3), **trudności i rola psychologa szkolnego** (sekcje 4–9) oraz **edukacja przyszłości** (sekcja 10). W notatkach odręcznych nie znalazłam osobnej części o etyce i prawie (wykład 6).", "Miejsca, których nie odczytałam pewnie w odręcznych notatkach, oznaczam [?]."],
+terms: [
+  ["Analiza profilu ukrytego (LPA)", "Wyodrębnia typy uczniów na podstawie wzorców osiągnięć, a nie jednego wyniku."],
+  ["Refleksyjność ≠ impulsywność", "Styl poznawczy Kagana: tempo i trafność rozwiązywania zadań, gdy jest kilka możliwych odpowiedzi."],
+  ["Style Vermunta", "Ukierunkowanie na znaczenie, reprodukcję, zastosowania albo brak ukierunkowania."],
+  ["3D", "Dysleksja, dysgrafia, dyskalkulia: specyficzne trudności w uczeniu się."],
+  ["Paradoks Rumpelstilzchena", "„Magiczna” wiara, że sama diagnoza zmienia sytuację, więc przestaje się pracować z dzieckiem."],
+  ["Efekt Barnuma (Forera)", "Uznawanie ogólnych opisów osobowości za trafne wobec siebie."],
+  ["ABC zachowania", "A: bodziec poprzedzający, B: zachowanie, C: konsekwencja."],
+  ["Ocena funkcjonalna", "Analiza A i C, żeby poznać funkcję zachowania trudnego; jest aktywną częścią terapii."]
+],
+sections: [
+{ t: "Inteligencja, strategie i wyniki w nauce", short: "IQ **słabo koreluje** z ocenami, więc wyniki w nauce opisuje się **wieloczynnikowo**: przez wskaźniki osiągnięć (progi albo **LPA**) i przez **cechy motywacyjno-afektywne**. W zdalnym nauczaniu najsilniejszym predyktorem wyników było **zarządzanie czasem, miejscem i wysiłkiem**.",
+  cards: [
+    { t: "Dwa sposoby opisu wysokich wyników", src: "notatki, s. 6", b: [{ table: [["Sposób", "Na czym polega"],
+      ["1. Wskaźniki osiągnięć", "**punkty odcięcia** (progi: średnia, liczba punktów) albo **analiza profilu ukrytego (LPA)**: typy uczniów według wzorców osiągnięć"],
+      ["2. Cechy motywacyjno-afektywne", "**wytrwałość**, **poczucie własnej skuteczności**, **zainteresowanie**, **motywacja instrumentalna** (zewnętrzna): łatwiejsze sukcesy w szkole"]
+    ] }] },
+    { t: "Strategie, które łączą się z wynikami", src: "notatki, s. 6", b: [{ ul: [
+      "**kontakty z innymi** w trakcie nauki: wspólna nauka, szukanie pomocy;",
+      "**myślenie akademickie**: krytyczne myślenie;",
+      "**motywacja**: wartość wewnętrzna przypisywana nauce lub zadaniu."
+    ] }] },
+    { t: "Badanie w pandemii: nauka zdalna", src: "notatki, s. 6", b: [{ table: [["Związek z wynikami", "Strategia", "Płeć"],
+      ["najsilniejszy predyktor", "zarządzanie czasem, miejscem, wysiłkiem", "K > M"],
+      ["silny predyktor", "złożone strategie poznawcze", "M = K"],
+      ["brak związku", "pojedyncze strategie poznawcze", "K > M"],
+      ["**negatywny** związek", "kontakty z innymi w trakcie nauki", "K > M"],
+      ["brak związku", "myślenie akademickie", "M > K"]
+    ] }, { note: "K i M odczytuję jako kobiety i mężczyźni (kto częściej stosował daną strategię)." }] }
+  ],
+  q: [
+    { p: "Jaki jest związek IQ z ocenami szkolnymi według wykładu?", o: ["silna korelacja dodatnia", "słaba korelacja", "korelacja ujemna", "IQ w pełni wyjaśnia oceny"], a: 1, e: "Słaba korelacja, dlatego wyniki opisuje się wieloczynnikowo." },
+    { p: "Analiza profilu ukrytego (LPA) pozwala:", o: ["ustalić jeden próg zaliczenia", "wyodrębnić typy uczniów na podstawie wzorców osiągnięć", "zmierzyć IQ", "ocenić styl nauczania"], a: 1, e: "LPA szuka typów uczniów po wzorcach, a nie po jednym wyniku." },
+    { p: "Co było najsilniejszym predyktorem wyników w nauce zdalnej?", o: ["kontakty z innymi w trakcie nauki", "myślenie akademickie", "zarządzanie czasem, miejscem i wysiłkiem", "pojedyncze strategie poznawcze"], a: 2, e: "Zarządzanie zasobami (strategia metapoznawcza) było najsilniejsze." },
+    { p: "Kontakty z innymi w trakcie nauki zdalnej miały z wynikami związek:", o: ["silnie dodatni", "negatywny", "żaden", "tylko u mężczyzn dodatni"], a: 1, e: "W pandemii ten związek był negatywny." },
+    { p: "Która cecha nie należy do cech motywacyjno-afektywnych wspierających sukces w nauce?", o: ["wytrwałość", "poczucie własnej skuteczności", "zainteresowanie", "punkty odcięcia"], a: 3, e: "Punkty odcięcia to wskaźnik osiągnięć, nie cecha ucznia." }
+  ] },
+{ t: "Styl poznawczy: refleksyjność i impulsywność", short: "Styl poznawczy **Jerome'a Kagana** to tendencja do określonego sposobu rozwiązywania problemów, gdy jest **kilka rozwiązań** i **niepewność**, które jest dobre. **Refleksyjni** pracują wolniej i robią mniej błędów, **impulsywni** odpowiadają szybko i robią więcej błędów.",
+  cards: [
+    { t: "Porównanie", src: "notatki, s. 6", b: [{ table: [["Refleksyjni", "Impulsywni"],
+      ["długi czas zastanawiania, wolniejsza praca", "krótki czas reakcji"],
+      ["mniej błędów", "więcej błędów, podatność na dystraktory"],
+      ["lepiej odraczają gratyfikację", "presja czasu ich nie stresuje, więc lepiej wypadają w testach"],
+      ["skuteczniej zapamiętują informacje **zamierzone**", "skuteczniej zapamiętują informacje **niezamierzone**"]
+    ] }] }
+  ],
+  q: [
+    { p: "Uczeń szybko odpowiada, łatwo rozprasza się bodźcami i lepiej pamięta informacje niezamierzone. Według Kagana jest:", o: ["refleksyjny", "impulsywny", "ukierunkowany na reprodukcję", "sumienny"], a: 1, e: "To profil impulsywny." },
+    { p: "Styl poznawczy Kagana ujawnia się zwłaszcza wtedy, gdy:", o: ["zadanie ma jedno oczywiste rozwiązanie", "jest kilka rozwiązań i niepewność, które jest prawidłowe", "nie ma presji czasu", "uczeń pracuje w grupie"], a: 1, e: "Tak brzmi definicja z wykładu." }
+  ] },
+{ t: "Osobowość i style uczenia się Vermunta", short: "**Sumienność** wiąże się z osiągnięciami na każdym poziomie i kierunku, bo poprawia **zarządzanie czasem i wysiłkiem**. Neurotyczność szkodzi na studiach, a ekstrawersja pomaga u dzieci, później już nie. **Vermunt** wyróżnia style ukierunkowane na znaczenie, reprodukcję, zastosowania i styl nieukierunkowany.",
+  cards: [
+    { t: "Wielka Piątka a osiągnięcia", src: "notatki, s. 6a", b: [{ table: [["Cecha", "Związek z osiągnięciami"],
+      ["Sumienność", "dodatni, bez względu na poziom kształcenia i formę sprawdzania"],
+      ["Ugodowość", "niska ugodowość = niższe wyniki"],
+      ["Neurotyczność", "ujemny na poziomie akademickim"],
+      ["Otwartość", "rola rośnie z poziomem edukacji"],
+      ["Ekstrawersja", "dodatni u dzieci, ujemny później"]
+    ] }] },
+    { t: "Badanie: osobowość a kierunek studiów", src: "notatki, s. 6a", b: [{ ul: [
+      "**Wysoka sumienność**: prawo, ekonomia, zarządzanie, nauki społeczne i ścisłe; najniższa: humanistyka i sztuka.",
+      "**Wysoka otwartość**: humanistyka i sztuka.",
+      "Sumienność koreluje z osiągnięciami **na każdym kierunku**; otwartość **nie ma związku** z wynikami.",
+      "Działa nie sama cecha, tylko to, że sumienność daje **lepsze zarządzanie czasem i wysiłkiem**."
+    ] }] },
+    { t: "Style Vermunta i ich korelaty", src: "notatki, s. 6a", b: [{ ol: [
+      "ukierunkowany na **znaczenie**: zrozumienie materiału;",
+      "ukierunkowany na **reprodukcję**: zapamiętanie;",
+      "ukierunkowany na **zastosowania**: praktyczne wykorzystanie;",
+      "**nieukierunkowany**: mieszanka bez wyraźnego kierunku."
+    ] }, { table: [["Cecha", "Związek ze stylami 1–4"],
+      ["ekstrawersja", "+ z 1, 2, 3; brak z 4"],
+      ["sumienność", "+ z 1, 2, 3; − z 4"],
+      ["ugodowość", "+ z 2, 3; brak z 1 i 4"],
+      ["neurotyzm", "+ z 4; − z 1 i 2"],
+      ["otwartość", "+ z 1 i 3; − z 4; brak z 2"]
+    ] }, { note: "Wnioski: efekty uczenia się zależą od cech indywidualnych, a o efektywności decyduje głównie **własna aktywność** uczącego się. Brak strategii i **sztywność strategiczna** obniżają osiągnięcia." }] }
+  ],
+  q: [
+    { p: "Która cecha wiąże się dodatnio z osiągnięciami bez względu na poziom kształcenia?", o: ["otwartość", "ekstrawersja", "sumienność", "neurotyczność"], a: 2, e: "Sumienność, przez lepsze zarządzanie czasem i wysiłkiem." },
+    { p: "Ekstrawersja a osiągnięcia edukacyjne:", o: ["zawsze związek ujemny", "dodatni u dzieci, ujemny później", "brak związku", "dodatni tylko na studiach"], a: 1, e: "U dzieci pomaga, później przestaje." },
+    { p: "Dlaczego sumienność sprzyja wynikom na studiach według badania?", o: ["sama cecha podnosi oceny", "daje lepsze zarządzanie czasem i wysiłkiem", "wiąże się z wyższym IQ", "zwiększa otwartość"], a: 1, e: "Wpływ idzie przez zarządzanie czasem i wysiłkiem." },
+    { p: "Neurotyzm koreluje dodatnio ze stylem Vermunta:", o: ["ukierunkowanym na znaczenie", "ukierunkowanym na reprodukcję", "ukierunkowanym na zastosowania", "nieukierunkowanym"], a: 3, e: "Neurotyzm: + ze stylem 4, − z 1 i 2." },
+    { p: "Student uczy się głównie po to, żeby wykorzystać wiedzę w praktyce. To styl Vermunta:", o: ["na znaczenie", "na reprodukcję", "na zastosowania", "nieukierunkowany"], a: 2, e: "Styl 3: ukierunkowany na zastosowania." }
+  ] },
+{ t: "Dziecko w wieku przedszkolnym: myślenie i mowa", short: "Największe wyzwania przedszkolaka to **rozwój poznawczy**, **mowa**, **uspołecznienie** i **zachowania trudne**. Około 2. roku życia pojawia się **reprezentacja**, widoczna w naśladownictwie odroczonym, zabawie symbolicznej, rysunku, obrazie umysłowym i mowie. Rozwój wspiera **rozmowa**, **modelowanie**, **rysowanie** i **czytanie**.",
+  cards: [
+    { t: "Wyzwania i reprezentacja", src: "notatki, s. 7", b: [{ ul: [
+      "Wyzwania: rozwój poznawczy; opanowanie mowy; uspołecznienie (rozłąka z rodzicami, rówieśnicy, kontrola emocji); zachowania trudne.",
+      "**Reprezentacja (ok. 2 r.ż.)** widoczna w: **naśladownictwie odroczonym** (zapamiętało i odtwarza), **zabawie symbolicznej**, **rysunku**, **obrazie umysłowym** (statycznym), **mowie**."
+    ] }] },
+    { t: "Jak stymulować rozwój poznawczy", src: "notatki, s. 7", b: [{ ul: [
+      "**rozmowa o przeszłych doświadczeniach**: poczucie czasu i odróżnianie faktów od wyobrażeń;",
+      "**modelowanie zachowań**: naśladować jest dziecku łatwiej niż wykonać polecenie ustne; mów, jakiego zachowania oczekujesz;",
+      "**rysowanie, a nie kolorowanie**;",
+      "**czytanie książek, a nie odtwarzanie bajek**: koncentracja, wyobraźnia, późniejsze czytanie ze zrozumieniem;",
+      "zabawy w… [?] (role): wiedza o kompetencjach i rolach społecznych."
+    ] }] },
+    { t: "Mowa (ok. 2 r.ż. ± 5 miesięcy)", src: "notatki, s. 7", b: [{ table: [["Skutek dla rozwoju poznawczego", "Co się dzieje"],
+      ["symbol", "dźwięk reprezentuje przedmiot"],
+      ["uspołecznienie", "słowna wymiana z innymi"],
+      ["myślenie", "uwewnętrznienie słów"],
+      ["działanie intuicyjne", "uwewnętrznienie działania"]
+    ] }, "Stymulowanie mowy: zachęcanie do mówienia, powtarzanie, korygowanie błędów, wzmacnianie, ćwiczenia językowe (świadoma kontrola ruchów języka)."] }
+  ],
+  q: [
+    { p: "Dziecko odtwarza zachowanie, które widziało dzień wcześniej. To przejaw:", o: ["zabawy symbolicznej", "naśladownictwa odroczonego", "obrazu umysłowego", "efektu rentgenowskiego"], a: 1, e: "Naśladownictwo odroczone: zapamiętało i odtwarza później." },
+    { p: "Dlaczego modelowanie zachowań jest tak ważne u przedszkolaka?", o: ["dzieci lepiej rozumieją długie instrukcje", "naśladowanie jest dla dziecka łatwiejsze niż wykonanie polecenia ustnego", "zastępuje rozwój mowy", "uczy kolorowania"], a: 1, e: "Naśladowanie jest prostsze niż instrukcja słowna." },
+    { p: "Które działanie wykład zalecił zamiast kolorowania?", o: ["oglądanie bajek", "rysowanie", "wypełnianie szablonów", "czytanie na głos przez dziecko"], a: 1, e: "Rysowanie, a nie kolorowanie." },
+    { p: "Uwewnętrznienie słów w rozwoju mowy prowadzi do:", o: ["myślenia", "uspołecznienia", "działania intuicyjnego", "naśladownictwa"], a: 0, e: "Słowa uwewnętrznione = myślenie; działanie uwewnętrznione = działanie intuicyjne." }
+  ] },
+{ t: "Rysunek dziecka", short: "Rysunek to **symboliczna reprezentacja świata** i **forma ekspresji**. Rozwija się od **bazgrot** (2–3 r.ż.), przez **okres schematyczny** (głowonogi, głowotułowia, schemat), do **okresu poschematycznego** z realizmem wzrokowym i intelektualnym. Małe dziecko **rysuje to, co wie**, a nie to, co widzi.",
+  cards: [
+    { t: "Etapy", src: "notatki, s. 7", b: [{ table: [["Okres", "Co widać"],
+      ["Bazgroty bezładne (2–3 r.ż.)", "brak koordynacji, ruch całą ręką, łokieć nie zgięty, dziecko nie nazywa rysunku"],
+      ["Bazgroty kontrolowane", "związek ruchu i śladu, pracuje łokieć, potem nadgarstek"],
+      ["Bazgroty nazywane", "mówi o rysunku; apogeum, gdy zamknie figurę (koło); może zmienić temat w trakcie"],
+      ["Głowonogi (3–4 r.ż.)", "postać w powietrzu, frontalnie, stopy z profilu, kolory dowolne"],
+      ["Głowotułowia (4–5 r.ż.)", "dochodzi tułów"],
+      ["Schemat (5–7 r.ż.)", "trawa, niebo, słońce, postaci stoją, szczegóły; dziecko rysuje swoją **wiedzę** o świecie"],
+      ["Dalsza faza schematu (7–12 r.ż.) [?]", "nazwy tych faz odczytałam niepewnie"],
+      ["Realizm wzrokowy (12–13 r.ż.)", "rysuje to, co widzi"],
+      ["Realizm intelektualny (13–15 r.ż.)", "wymyślone postaci; potem zahamowanie albo dalszy rozwój („umiem / lubię rysować”)"]
+    ] }] },
+    { t: "Cechy rysunku we wczesnym dzieciństwie", src: "notatki, s. 7–8", b: [{ ul: [
+      "zmiana tematu w trakcie rysowania;",
+      "rysuje to, **co wie** i chce narysować, a nie to, co widzi; kolorystyka ma jednak odpowiadać realiom;",
+      "**efekt rentgenowski**: „prześwitywanie”;",
+      "**dysproporcja emocjonalna**: to, co lubię, jest duże i najbardziej dopracowane;",
+      "umiejscowienie na pierwszym planie [?]."
+    ] }] }
+  ],
+  q: [
+    { p: "Dziecko rysuje dom, w którym widać ludzi w środku, jakby ściany były przezroczyste. To:", o: ["dysproporcja emocjonalna", "efekt rentgenowski", "realizm wzrokowy", "bazgrota kontrolowana"], a: 1, e: "Efekt rentgenowski to „prześwitywanie”." },
+    { p: "W jakim wieku typowo pojawiają się głowonogi?", o: ["2–3 r.ż.", "3–4 r.ż.", "5–7 r.ż.", "12–13 r.ż."], a: 1, e: "Głowonogi: 3–4 r.ż.; głowotułowia: 4–5 r.ż." },
+    { p: "Kiedy bazgroty nazywane osiągają apogeum?", o: ["gdy dziecko zgina łokieć", "gdy potrafi zamknąć figurę (koło)", "gdy rysuje postać z tułowiem", "gdy dobiera realistyczne kolory"], a: 1, e: "Apogeum to zamknięcie figury." },
+    { p: "Mama na rysunku jest dużo większa od domu i bardzo dopracowana. To przykład:", o: ["efektu rentgenowskiego", "dysproporcji emocjonalnej", "realizmu intelektualnego", "schematu"], a: 1, e: "To, co ważne emocjonalnie, jest większe i dopracowane." }
+  ] },
+{ t: "Trudności rozwojowe i edukacyjne", short: "Do trudności w wieku szkolnym należą m.in. **specyficzne trudności w uczeniu się**, **ADHD**, niepełnosprawność, zaburzenia sensoryczne, emocjonalne, behawioralne i **spektrum autyzmu**. Trudność nie może wynikać z problemów ze **wzrokiem ani słuchem**. Przy **3D** pomagają zadania **fonologiczne, ortograficzne i morfologiczne**, a nie wkuwanie zasad.",
+  cards: [
+    { t: "Rodzaje trudności", src: "notatki, s. 8", b: [{ ul: [
+      "trudności w uczeniu się (słuchanie, czytanie, pisanie);",
+      "ADHD;",
+      "niepełnosprawność intelektualna lub ruchowa;",
+      "zaburzenia sensoryczne;",
+      "zaburzenia emocjonalne i behawioralne;",
+      "zaburzenia ze spektrum autyzmu."
+    ] }, { note: "Żeby uznać coś za trudność w uczeniu się, nie może to wynikać z niedowidzenia ani złego słuchu." }] },
+    { t: "3D", src: "notatki, s. 8", b: [{ table: [["Trudność", "Na czym polega"],
+      ["Dysleksja", "zaburzenia płynnego czytania i pisania; trudność ze zrozumieniem czytanego tekstu"],
+      ["Dysgrafia", "zaburzenia pisania odręcznego; trudność z ortografią"],
+      ["Dyskalkulia", "zaburzenie zdolności matematycznych"]
+    ] }] },
+    { t: "Jak pracować", src: "notatki, s. 8", b: [{ ul: [
+      "Dysleksji nie „leczy się”, ale warto ćwiczyć: czytanie pojedynczych słów, płynność na słowach o **wysokiej częstotliwości**, czytanie słów w **znanym kontekście**.",
+      "Czytanie zależy od **świadomości fonologicznej i fonemowej** oraz wiedzy **ortograficznej i morfologicznej**.",
+      "Najbardziej poprawiają pisownię zadania **fonologiczne, ortograficzne i morfologiczne**.",
+      "**Zapamiętywanie zasad ortograficznych nie poprawia pisowni.**"
+    ] }] }
+  ],
+  q: [
+    { p: "Co według wykładu nie poprawia poprawności pisowni?", o: ["zadania fonologiczne", "zadania morfologiczne", "zapamiętywanie zasad ortograficznych", "zadania ortograficzne"], a: 2, e: "Wkuwanie zasad nie działa; działają zadania fonologiczne, ortograficzne i morfologiczne." },
+    { p: "Dysgrafia to przede wszystkim:", o: ["zaburzenie zdolności matematycznych", "zaburzenie pisania odręcznego i trudność z ortografią", "trudność ze zrozumieniem czytanego tekstu", "zaburzenie słuchu"], a: 1, e: "Dysgrafia dotyczy pisma odręcznego." },
+    { p: "Uczeń słabo czyta, bo ma nieskorygowaną wadę wzroku. Czy to specyficzna trudność w uczeniu się?", o: ["tak, to dysleksja", "nie, trudność nie może wynikać z problemów ze wzrokiem lub słuchem", "tak, jeśli trwa 6 miesięcy", "tak, to dysgrafia"], a: 1, e: "Trzeba wykluczyć problemy sensoryczne." }
+  ] },
+{ t: "Psycholog szkolny", short: "Psycholog szkolny działa w czterech obszarach: **uczeń**, **nauczyciel i rodzic**, **instytucja** i **samorozwój**. Wspiera kompetencje emocjonalno-społeczne, rozwój i naukę uczniów; z nauczycielami zajmuje się diagnozą, prewencją i interwencją; dba o klimat szkoły. Musi stale **aktualizować wiedzę**, np. o bullyingu, orientacji seksualnej i tożsamości płciowej.",
+  cards: [
+    { t: "Obszar: uczeń", src: "notatki, s. 8", b: [{ ul: [
+      "**Kompetencje emocjonalne i społeczne**: treningi grupowe (komunikacja, radzenie sobie ze stresem, elementy treningu interpersonalnego), grupy wsparcia i rozwojowe, modelowanie postaw (szacunek, tolerancja, stawianie granic, radzenie sobie z konfliktem).",
+      "**Rozwój indywidualny**: budowanie na mocnych stronach uczniów [?], wiedza o rozwoju w ciągu życia, wzorce i modele (metody narracyjne).",
+      "**Proces edukacyjny**: pomoc w trudnościach w uczeniu się, warsztaty skutecznego uczenia się."
+    ] }] },
+    { t: "Obszar: nauczyciel, instytucja, samorozwój", src: "notatki, s. 8–8a", b: [{ table: [["Obszar", "Zadania"],
+      ["Nauczyciel / rodzic", "środowisko wspierające rozwój (modelowanie postaw, warsztaty); **diagnoza, prewencja, interwencja**"],
+      ["Instytucja", "klimat szkoły; optymalne plany zajęć; działania dopasowane do wieku i etapu rozwoju uczniów"],
+      ["Samorozwój", "konieczność aktualizowania wiedzy i kompetencji"]
+    ] }] },
+    { t: "Bullying i aktualizacja wiedzy", src: "notatki, s. 8a", b: [{ ul: [
+      "Bullying to przemoc **celowa**, **powtarzalna**, przy **nierównowadze sił**.",
+      "Psycholodzy, którzy lepiej odróżniali bullying od konfliktu, oceniali bullying jako poważniejszy, a sytuacje niezwiązane jako mniej dotkliwe.",
+      "Rodzaje znęcania (Cole i in.): **werbalne, fizyczne, relacyjne, cyberznęcanie**. Skutków doświadczają **ofiary i sprawcy**.",
+      "Zmiany w wiedzy: orientacja seksualna (patologia → norma; „wybór/moda” → uwarunkowania biologiczne); tożsamość płciowa (kiedy się kształtuje, ile rodzajów, od czego zależy, czy jest stabilna)."
+    ] }] }
+  ],
+  q: [
+    { p: "Które trzy cechy definiują bullying?", o: ["celowość, powtarzalność, nierównowaga sił", "agresja, gniew, przypadkowość", "jednorazowość, celowość, przemoc fizyczna", "konflikt, równowaga sił, powtarzalność"], a: 0, e: "Celowość, powtarzalność i nierównowaga sił odróżniają bullying od konfliktu." },
+    { p: "Dbanie o optymalny plan zajęć uczniów to zadanie psychologa w obszarze:", o: ["uczeń", "nauczyciel", "instytucja", "samorozwój"], a: 2, e: "Instytucja: klimat, plany zajęć, dopasowanie do etapu rozwoju." },
+    { p: "Skutków bullyingu doświadczają według badań:", o: ["tylko ofiary", "tylko sprawcy", "ofiary i sprawcy", "tylko świadkowie"], a: 2, e: "Zarówno ofiary, jak i sprawcy." },
+    { p: "Diagnoza, prewencja i interwencja to zadania psychologa szkolnego wobec:", o: ["ucznia", "nauczyciela (i rodzica)", "instytucji", "samego siebie"], a: 1, e: "Tak przypisano je w notatkach do obszaru nauczyciel." }
+  ] },
+{ t: "Diagnoza w szkole", short: "Diagnoza bywa **psychologiczna** (narzędzia psychometryczne) albo **pedagogiczna** (gotowość szkolna, kompetencje), indywidualna lub grupowa. Ma cztery funkcje: **deskryptywno-ewaluacyjną, eksplanacyjną, predykcyjną i korekcyjną**. Uwaga na **paradoks Rumpelstilzchena** i **efekt Barnuma**.",
+  cards: [
+    { t: "Rodzaje i zakres", src: "notatki, s. 9", b: [{ ul: [
+      "**Psychologiczna**: narzędzia psychometryczne używane przez psychologów.",
+      "**Pedagogiczna**: gotowość szkolna, kompetencje poznawcze; pozytywna albo negatywna.",
+      "Poziom **indywidualny lub grupowy**: trudności w uczeniu się, zaburzenia emocjonalne i behawioralne, potencjalne i realne problemy środowiskowe (prewencja, interwencja, czynniki chroniące).",
+      "Metody: **obserwacja, wywiad, narzędzia psychometryczne**."
+    ] }] },
+    { t: "Funkcje diagnozowania", src: "notatki, s. 9", b: [{ table: [["Funkcja", "Pytanie"],
+      ["deskryptywno-ewaluacyjna", "Jak jest? (bez przyczyn)"],
+      ["eksplanacyjna", "Dlaczego tak jest?"],
+      ["predykcyjna", "Jak będzie?"],
+      ["korekcyjna", "Co zrobić, żeby uzyskać stan pożądany?"]
+    ] }] },
+    { t: "Pułapki", src: "notatki, s. 9", b: [
+      "**Paradoks zasady Rumpelstilzchena**: wiara, że sama diagnoza czyni cud. Diagnoza przynosi ulgę i przestaje się pracować z dzieckiem; „magiczna” wiara w słowo z diagnozy.",
+      "**Efekt Barnuma (Forera)**: uznawanie ogólnych opisów osobowości za trafne wobec siebie; niedocenianie, jak powszechne są nieobserwowalne cechy (myśli, lęki, pragnienia).",
+      { note: "Postrzegana trafność diagnozy nie jest dowodem jej trafności." }
+    ] }
+  ],
+  q: [
+    { p: "Pytanie „dlaczego tak jest?” odpowiada funkcji diagnozy:", o: ["deskryptywno-ewaluacyjnej", "eksplanacyjnej", "predykcyjnej", "korekcyjnej"], a: 1, e: "Eksplanacyjna wyjaśnia przyczyny." },
+    { p: "Rodzice po otrzymaniu diagnozy czują ulgę i przestają ćwiczyć z dzieckiem. To:", o: ["efekt Barnuma", "paradoks Rumpelstilzchena", "efekt Golema", "funkcja korekcyjna"], a: 1, e: "„Magiczna” wiara, że sama nazwa problemu go rozwiązuje." },
+    { p: "Osoba uznaje ogólnikowy opis osobowości za idealnie do niej pasujący. To:", o: ["efekt Barnuma (Forera)", "paradoks Rumpelstilzchena", "efekt halo", "efekt rentgenowski"], a: 0, e: "Efekt Barnuma; postrzegana trafność nie dowodzi trafności." },
+    { p: "Gotowość szkolna jest typowym przedmiotem diagnozy:", o: ["psychologicznej", "pedagogicznej", "behawioralnej", "predykcyjnej"], a: 1, e: "Diagnoza pedagogiczna: gotowość szkolna, kompetencje poznawcze." }
+  ] },
+{ t: "Zachowania trudne i ocena funkcjonalna", short: "Zachowania trudne leżą **pomiędzy** typowymi dla wieku a zaburzeniami. Opisujemy je **dokładnie** (bije, kopie, jak często), bo „nie słucha” to brak zachowania, a nie zachowanie. Zachowania **utrzymują się przez konsekwencje** i są **wyuczone**, więc można się ich oduczyć. Ocena funkcjonalna analizuje **A i C** w modelu **ABC**.",
+  cards: [
+    { t: "Czym są zachowania trudne", src: "notatki, s. 9", b: [{ table: [["Kategoria", "Cechy"],
+      ["Zachowania typowe", "charakterystyczne dla danej grupy wiekowej"],
+      ["**Zachowania trudne**", "pośrodku; pracujemy z nimi, bo mogą przejść w zaburzenia i utrudniają życie dziecku i otoczeniu"],
+      ["Zaburzenia", "niecharakterystyczne dla wieku, utrzymują się 6 miesięcy"]
+    ] }, { note: "„Zachowuje się agresywnie” → opis: bije, kopie, jak często. „Nie słucha” to brak pożądanego zachowania, a nie zachowanie." }] },
+    { t: "Przyczyny, ABC i bodźce kontrolujące", src: "notatki, s. 9a", b: [{ ul: [
+      "Przyczyną zachowań są ich **konsekwencje**: dziecko robi to, co skuteczne. Zachowań się **uczymy**, więc można się ich **oduczyć**.",
+      "**ABC**: A = bodziec poprzedzający, B = zachowanie, C = konsekwencja.",
+      "**Bodźce kontrolujące** to warunki środowiska, które zmieniają prawdopodobieństwo zachowania.",
+      "**Bodziec różnicujący** zapowiada dostępność wzmocnienia → zachowanie częstsze. **Bodziec wygaszeniowy** zapowiada brak wzmocnienia → zachowanie rzadsze.",
+      "Trzeba wzmacniać zachowania pozytywne, bo inaczej uczymy, że zachowania niepożądane dają korzyści i uwagę [?]."
+    ] }] },
+    { t: "Ocena funkcjonalna", src: "notatki, s. 9a", b: [{ ul: [
+      "Nacisk na **konkretne zachowania**, a nie tylko na sygnały procesów wewnętrznych.",
+      "Analiza funkcjonalna pozwala poznać przyczyny i uwarunkowania (chcemy poznać **A i C**).",
+      "Jest **aktywną fazą terapii**, a nie tylko etapem wstępnym i końcowym."
+    ] }, { ol: [
+      "opis zachowania trudnego;",
+      "informacje o okolicznościach jego pojawiania się;",
+      "obserwacja, kiedy się pojawia i kiedy nie;",
+      "**hipotezy** o funkcji zachowania;",
+      "**testowanie** hipotez."
+    ] }, "Cel: rozwijać zachowania pożądane, redukować trudne, **utrzymać i generalizować** efekt (wzmocnienia naturalne; oduczamy złego zachowania, ucząc pożądanego)."] }
+  ],
+  q: [
+    { p: "Które sformułowanie jest poprawnym behawioralnym opisem zachowania?", o: ["„nie słucha”", "„jest agresywny”", "„kopie kolegów na przerwie, ok. 3 razy dziennie”", "„ma zły charakter”"], a: 2, e: "Opis ma być konkretny i mierzalny; „nie słucha” to brak zachowania." },
+    { p: "Co w modelu ABC oznacza C?", o: ["bodziec poprzedzający", "zachowanie", "konsekwencję", "kontrolę"], a: 2, e: "A: bodziec poprzedzający, B: zachowanie, C: konsekwencja." },
+    { p: "Bodziec różnicujący:", o: ["zapowiada brak wzmocnienia i zmniejsza prawdopodobieństwo zachowania", "zapowiada dostępność wzmocnienia i zwiększa prawdopodobieństwo zachowania", "jest karą", "występuje po zachowaniu"], a: 1, e: "Różnicujący zapowiada wzmocnienie; wygaszeniowy zapowiada jego brak." },
+    { p: "Jaki jest czwarty etap oceny funkcjonalnej?", o: ["opis zachowania", "obserwacja uwarunkowań", "stawianie hipotez o funkcji", "testowanie hipotez"], a: 2, e: "Opis → informacje → obserwacja → hipotezy → testowanie." },
+    { p: "Kiedy zachowanie uznaje się za zaburzenie, a nie zachowanie trudne?", o: ["gdy jest typowe dla wieku", "gdy jest nietypowe dla wieku i utrzymuje się 6 miesięcy", "gdy zdarzyło się raz", "gdy przeszkadza nauczycielowi"], a: 1, e: "Zaburzenia: niecharakterystyczne dla wieku, utrzymują się 6 miesięcy." }
+  ] },
+{ t: "Interwencja behawioralna i edukacja przyszłości", short: "Model interwencji to **ocena → planowanie → interwencja → ewaluacja**. Zachowanie definiujemy **obiektywnie, przejrzyście i całościowo**. Pracujemy **w A** (zapobieganie, wywoływanie pożądanych zachowań) i **w C** (wygaszanie, karanie, wzmacnianie). Edukacja przyszłości stawia na **inkluzywność** i **kompetencje przyszłości**.",
+  cards: [
+    { t: "Model i definicja zachowania", src: "notatki, s. 10", b: [{ ol: ["ocena behawioralna;", "planowanie;", "interwencja;", "ewaluacja."] }, "Przed terapią trzeba zdefiniować zachowanie, żeby rzetelnie je obserwować i mierzyć. Definicja ma być **obiektywna, przejrzysta, całościowa**."] },
+    { t: "Metody: praca w A i w C", src: "notatki, s. 10", b: [{ table: [["Gdzie", "Co robimy", "Techniki"],
+      ["**A** (bodźce poprzedzające)", "nie dopuszczamy do zachowań trudnych; wywołujemy pożądane", "zmiana środowiska, polecenia, wprowadzanie zasad, przypominanie zasad (wyliczanie)"],
+      ["**C** (konsekwencje)", "przestajemy wzmacniać lub karzemy zachowania trudne; wzmacniamy pożądane", "wygaszanie, ignorowanie zachowań niepożądanych, niedopuszczanie do uniknięcia wymagań, wzmacnianie zachowań niekompatybilnych"]
+    ] }] },
+    { t: "Edukacja przyszłości", src: "notatki, s. 10", b: [{ ul: [
+      "**Jak uczyć?** Inkluzywność a integracja [?].",
+      "**Czego uczyć?** Kompetencje przyszłości: umiejętność uczenia się; krytyczne i kreatywne myślenie; komunikacja i współpraca; nowe technologie; etyczne postępowanie, także wobec środowiska."
+    ] }] }
+  ],
+  q: [
+    { p: "Jaka jest kolejność etapów modelu interwencji behawioralnej?", o: ["planowanie → ocena → interwencja → ewaluacja", "ocena → planowanie → interwencja → ewaluacja", "interwencja → ocena → ewaluacja → planowanie", "ocena → interwencja → planowanie → ewaluacja"], a: 1, e: "Ocena, planowanie, interwencja, ewaluacja." },
+    { p: "Nauczyciel przypomina zasady przed wyjściem na przerwę. To praca:", o: ["w A", "w B", "w C", "w ewaluacji"], a: 0, e: "Manipulowanie bodźcami poprzedzającymi: przypominanie zasad." },
+    { p: "Dziecko krzyczy, żeby nie robić zadania, a nauczyciel i tak wymaga jego wykonania. Którą technikę stosuje?", o: ["zmianę środowiska", "niedopuszczanie do uniknięcia wymagań", "wprowadzanie zasad", "karanie"], a: 1, e: "To manipulowanie konsekwencjami: zachowanie przestaje dawać ucieczkę od zadania." },
+    { p: "Jakie trzy cechy powinna mieć behawioralna definicja zachowania?", o: ["obiektywna, przejrzysta, całościowa", "krótka, ogólna, ocenna", "subiektywna, szczegółowa, stała", "teoretyczna, ukryta, wewnętrzna"], a: 0, e: "Obiektywna, przejrzysta i całościowa." }
+  ] }
+],
+bib: [
+  "Ziółkowska, A. (2026). *Różnice indywidualne, trudności edukacyjne i rola psychologa szkolnego* [wykład, notatki własne, s. 6–10]. Uniwersytet SWPS, Poznań.",
+  "Budziszewska, M. (2010). Wspieranie rozwoju uczniów. W: G. Katra, E. Sokołowska (red.), *Rola i zadania psychologa we współczesnej szkole* (s. 205–217). Wolters Kluwer. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]",
+  "Sokołowska, E. (2010). Psycholog we współczesnej szkole polskiej. W: G. Katra, E. Sokołowska (red.), *Rola i zadania psychologa we współczesnej szkole* (s. 45–58). Wolters Kluwer. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]",
+  "Bednarek, D., Bednarek, H. (red.). (2023). *Psychologia edukacyjna* (rozdz. 6, 8 i 9). PWN. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]",
+  "Trzebińska, Kuźmicz (2023). Rozdz. 7. W: D. Bednarek, H. Bednarek (red.), *Psychologia edukacyjna*. PWN. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]"
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

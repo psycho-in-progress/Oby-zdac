@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efekt oczekiwań interpersonalnych w edukacji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="wroc" href="../../index.html" style="display:inline-block;margin:14px 16px 0;font:500 14px Inter,system-ui,sans-serif;color:inherit;opacity:.75;text-decoration:none">← Wszystkie notatki</a>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Efekt oczekiwań interpersonalnych w edukacji",
+eyebrow: "Psychologia edukacji · Wykład 2",
+meta: ["Notatki z wykładu dr Anny Ziółkowskiej (s. 2a–4)", "3.10.2026", "egzamin", "lektura: Trusz (2011)"],
+notes: ["Tę notatkę zrobiłam z moich odręcznych notatek z wykładu, a nie z lektury. Artykuł z sylabusa (Trusz, 2011) obowiązuje na egzaminie i trzeba go przeczytać osobno."],
+terms: [
+  ["Efekt oczekiwań interpersonalnych", "Oczekiwania jednej osoby wobec drugiej sprawiają, że ta druga zaczyna przejawiać oczekiwane zachowania."],
+  ["Samospełniające się proroctwo", "Oczekiwanie, które przechodzi przez etap indukcji, komunikacji i behawioralnego potwierdzenia, i w ten sposób się sprawdza."],
+  ["Efekt Pigmaliona", "Wpływ nietrafnych oczekiwań nauczycieli na poziom inteligencji uczniów (Rosenthal i Jacobson)."],
+  ["Efekt Galatei ≠ efekt Golema", "Galatea: wysokie oczekiwania → wzrost kompetencji i motywacji ucznia. Golem: niskie oczekiwania → ich obniżenie."],
+  ["Moderatory samospełniającego się proroctwa", "Czynniki decydujące o kierunku i sile wpływu oczekiwań nauczycieli na zachowania i osiągnięcia uczniów."]
+],
+sections: [
+{ t: "Efekt autooczekiwań", short: "Oczekiwania wobec **samego siebie** mogą utrudniać albo ułatwiać działanie. Utrudnia je **mechanizm samoutrudniania**, a działanie oczekiwań widać też w **efekcie placebo** i jego odwrotności, **efekcie nocebo**.",
+  cards: [
+    { t: "Przejawy", src: "notatki, s. 2a", b: [{ ul: [
+      "**Mechanizm samoutrudniania**: np. impreza przed egzaminem.",
+      "**Efekt placebo**: wiara, że coś się wydarzy; coś, co nie działa, pomaga.",
+      "**Efekt nocebo**: coś, co nie powinno szkodzić, szkodzi."
+    ] }] }
+  ],
+  q: [
+    { p: "Student idzie na imprezę noc przed egzaminem. To przykład:", o: ["efektu placebo", "mechanizmu samoutrudniania", "efektu Golema", "efektu Galatei"], a: 1, e: "Samoutrudnianie to przejaw autooczekiwań: tworzymy sobie przeszkodę." }
+  ] },
+{ t: "Samospełniające się proroctwo", short: "**Efekt oczekiwań interpersonalnych** zachodzi, gdy oczekiwania jednej osoby wywołują u drugiej oczekiwane zachowania. Żeby proroctwo się spełniło, potrzebne są trzy etapy: **indukcja**, **mediacja (komunikacja)** i **behawioralne potwierdzenie** oczekiwań, które bywa rzeczywiste albo tylko percepcyjne.",
+  cards: [
+    { t: "Warunki wystąpienia", src: "notatki, s. 2a", b: [{ ol: [
+      "etap **indukcji** oczekiwań;",
+      "etap **mediacji lub komunikacji** oczekiwań;",
+      "etap **behawioralnego potwierdzenia** oczekiwań: **rzeczywiste** albo **percepcyjne** (uczeń zachowuje się sprzecznie z oczekiwaniami, a nauczyciel i tak „wie swoje”)."
+    ] }] },
+    { t: "Przykład", src: "notatki, s. 2a", b: ["Przekonanie nauczyciela o braku zdolności ucznia → sposób komunikowania tego przekonania uczniowi → rzeczywisty brak wyników i motywacji ucznia."] }
+  ],
+  q: [
+    { p: "Uczeń zachowuje się wbrew oczekiwaniom nauczyciela, a nauczyciel i tak widzi w nim potwierdzenie swojego zdania. Jaki to rodzaj potwierdzenia?", o: ["rzeczywiste", "percepcyjne", "indukcyjne", "mediacyjne"], a: 1, e: "Potwierdzenie percepcyjne: zmienia się spostrzeganie nauczyciela, nie zachowanie ucznia." },
+    { p: "Jaka jest kolejność etapów samospełniającego się proroctwa?", o: ["komunikacja → indukcja → potwierdzenie", "indukcja → komunikacja → potwierdzenie", "potwierdzenie → indukcja → komunikacja", "indukcja → potwierdzenie → komunikacja"], a: 1, e: "Najpierw powstaje oczekiwanie (indukcja), potem jest komunikowane, na końcu potwierdzane w zachowaniu." }
+  ] },
+{ t: "Efekt Pigmaliona", short: "W eksperymencie **Rosenthala i Jacobsona** przyrost IQ w grupie eksperymentalnej był o **3,8 pkt** wyższy niż w kontrolnej; efekt był silny w młodszych klasach, a w starszych go nie było. Wniosek: **oczekiwania nauczyciela wpływają na rzeczywiste wyniki uczniów**. Wersja pozytywna to **efekt Galatei**, negatywna **efekt Golema**.",
+  cards: [
+    { t: "Eksperyment Pigmaliona", src: "notatki, s. 2a", b: [{ ul: [
+      "autorzy: **Rosenthal i Jacobson**;",
+      "przyrost IQ w grupie eksperymentalnej wyższy o **3,8** niż w kontrolnej;",
+      "efekt silniejszy w **młodszych klasach**, brak różnic w starszych;",
+      "wniosek: oczekiwania nauczyciela mają wpływ na rzeczywiste wyniki uczniów."
+    ] }] },
+    { t: "Galatea i Golem", src: "notatki, s. 3", b: ["**Efekt Pigmaliona**: wpływ nietrafnych oczekiwań nauczycieli na poziom inteligencji uczniów.", { table: [["Wersja", "Nazwa", "Mechanizm"],
+      ["pozytywna", "efekt Galatei", "wysokie oczekiwania → wzrost kompetencji i motywacji uczniów"],
+      ["negatywna", "efekt Golema", "niskie oczekiwania nauczycieli → obniżenie kompetencji i motywacji uczniów"]] }] }
+  ],
+  q: [
+    { p: "O ile wyższy był przyrost IQ w grupie eksperymentalnej w badaniu Rosenthala i Jacobsona (wg wykładu)?", o: ["o 1,2", "o 3,8", "o 10", "o 15"], a: 1, e: "O 3,8, przy czym efekt dotyczył młodszych klas; w starszych nie było różnic." },
+    { p: "W których klasach efekt Pigmaliona był najsilniejszy w oryginalnym eksperymencie?", o: ["w starszych", "w młodszych", "jednakowo we wszystkich", "tylko w klasach matematycznych"], a: 1, e: "W młodszych klasach; w starszych nie stwierdzono różnic." },
+    { p: "Niskie oczekiwania nauczyciela obniżają kompetencje i motywację ucznia. Jak nazywa się ten efekt?", o: ["efekt Galatei", "efekt Golema", "efekt placebo", "efekt halo"], a: 1, e: "Efekt Golema to negatywna odmiana efektu Pigmaliona; Galatea to pozytywna." }
+  ] },
+{ t: "Badania nad oczekiwaniami nauczycieli", short: "Efekt oczekiwań pojawia się w różnych dziedzinach. U **Trouillouda i in.** (WF) wczesne oczekiwania przewidywały późniejsze kompetencje, zwłaszcza przy słabym wspieraniu autonomii. **Szumski** (matematyka) pokazał efekt także u starszych uczniów, **Qi i in.** (fortepian) rolę zachęty, a **Seaver** wpływ doświadczeń nauczyciela ze **starszym rodzeństwem**.",
+  cards: [
+    { t: "Trouilloud i in. oraz Szumski", src: "notatki, s. 3", b: [{ ul: [
+      "**Trouilloud i in.** (wychowanie fizyczne): wczesne oczekiwania nauczycieli wiążą się z późniejszymi kompetencjami uczniów, szczególnie gdy są pozytywne; zależność silniejsza, gdy **klimat motywacyjny we wspieraniu autonomii** uczniów był niski.",
+      "**Szumski** (matematyka): efekt Pigmaliona występuje również u **uczniów starszych**, na poziomie indywidualnym i grupowym; status socjoekonomiczny i liczba uczniów z problemami wiążą się z negatywnymi oczekiwaniami nauczyciela."
+    ] }] },
+    { t: "Qi i in. oraz Seaver", src: "notatki, s. 3", b: [{ ul: [
+      "**Qi i in.** (gra na fortepianie): im więcej zachęcania ze strony nauczyciela, tym większy entuzjazm do gry; im wyższe poczucie własnej skuteczności, tym większy entuzjazm; grupa eksperymentalna miała wyższy przyrost kompetencji niż kontrolna.",
+      "**Seaver**: osiągnięcia uczniów zależą od oczekiwań nauczycieli powstałych na skutek ich doświadczeń ze **starszym rodzeństwem**: rodzeństwo z sukcesami → efekt Galatei; rodzeństwo z niskimi osiągnięciami → efekt Golema; inny nauczyciel uczył młodsze dziecko → brak efektu."
+    ] }] }
+  ],
+  q: [
+    { p: "Kto badał wpływ doświadczeń nauczyciela ze starszym rodzeństwem ucznia?", o: ["Szumski", "Seaver", "Qi i in.", "Trouilloud i in."], a: 1, e: "Seaver: gdy starsze rodzeństwo miało sukcesy, pojawiał się efekt Galatei, gdy niskie osiągnięcia, efekt Golema." },
+    { p: "Kiedy według Trouillouda i in. zależność między wczesnymi oczekiwaniami a późniejszymi kompetencjami była silniejsza?", o: ["gdy wspieranie autonomii uczniów było niskie", "gdy uczniowie byli starsi", "gdy oczekiwania były negatywne", "gdy nauczyciel był doświadczony"], a: 0, e: "Zależność była silniejsza przy niskim klimacie motywacyjnym we wspieraniu autonomii." },
+    { p: "Co pokazał Szumski w badaniach na lekcjach matematyki?", o: ["Efekt Pigmaliona występuje też u starszych uczniów.", "Efekt Pigmaliona znika po 10. roku życia.", "Status socjoekonomiczny nie ma znaczenia.", "Efekt dotyczy tylko poziomu grupowego."], a: 0, e: "Efekt wystąpił u starszych uczniów, na poziomie indywidualnym i grupowym, a status socjoekonomiczny wiązał się z negatywnymi oczekiwaniami." }
+  ] },
+{ t: "Model Rosenthala", short: "W modelu Rosenthala **zmienną niezależną** są oczekiwania (i baza, na której nauczyciel je buduje), **zmienną pośredniczącą** zachowanie osoby, która ma oczekiwania, a **zmienną zależną** wyniki lub zachowanie osób badanych, bezpośrednie i długoterminowe.",
+  cards: [
+    { t: "Elementy modelu", src: "notatki, s. 3", b: [{ table: [["Element", "Co obejmuje"],
+      ["zmienne niezależne (predyktory)", "oczekiwania nauczyciela; baza przekonań (doświadczenie z rodzeństwem, status ekonomiczny, otoczenie)"],
+      ["proces pośredniczenia", "zachowania osoby z oczekiwaniami: sposób formułowania instrukcji, ilość i jakość informacji zwrotnej, mimika, ton, czas poświęcony badanym"],
+      ["zmienne zależne (wyniki)", "bezpośrednie i długoterminowe"]] }] }
+  ],
+  q: [
+    { p: "Co w modelu Rosenthala jest zmienną pośredniczącą?", o: ["oczekiwania eksperymentatora", "zachowanie eksperymentatora wobec badanych", "wyniki badanych", "status ekonomiczny badanych"], a: 1, e: "Oczekiwania są zmienną niezależną, wyniki zależną, a zachowanie (instrukcje, informacja zwrotna, mimika, ton, czas) pośredniczy." },
+    { p: "Który element należy do procesu pośredniczenia?", o: ["doświadczenie z rodzeństwem", "ton głosu i ilość informacji zwrotnej", "wynik długoterminowy", "status ekonomiczny"], a: 1, e: "Ton, mimika, instrukcje i informacja zwrotna to zachowania, którymi oczekiwania są przekazywane." }
+  ] },
+{ t: "Źródła oczekiwań i moderatory", short: "Nauczyciel buduje oczekiwania na **schematach i stereotypach**, **powierzchownych cechach** dziecka i **pierwszych obserwacjach** w szkole. Kierunek i siłę ich wpływu zmieniają **moderatory**: prywatne teorie inteligencji nauczycieli i uczniów, schematy Ja uczniów, atrybucje oraz spostrzegane podobieństwo z uczniem.",
+  cards: [
+    { t: "Źródła oczekiwań nauczyciela", src: "notatki, s. 3a", b: [{ ul: [
+      "informacje uzyskane jeszcze przed pierwszym kontaktem z uczniem: **schematy poznawcze**, **stereotypy społeczne**;",
+      "**powierzchowne cechy** dziecka (ładniejsze lepiej oceniane);",
+      "dane o możliwościach edukacyjnych dziecka z **pierwszych obserwacji** zachowań ucznia w szkole."
+    ] }] },
+    { t: "Moderatory: teorie inteligencji i schematy Ja", src: "notatki, s. 3a", b: ["Moderatory oddziałują na etapie indukcji oczekiwań, komunikowania ich i potwierdzania nietrafnych oczekiwań.", { ul: [
+      "**Prywatne teorie inteligencji nauczycieli**: inteligencja jako cecha stabilna → **sztywne** oczekiwania; zdolności jako zmienne → **elastyczne** oczekiwania.",
+      "**Prywatne teorie inteligencji uczniów** i ich wpływ na zachowanie.",
+      "**Schematy Ja i poczucie wartości uczniów**: wymiary to zdolności intelektualne (ja jako uczeń dobry/zły), motywacja do nauki (czy sukcesy i porażki motywują), kompetencje, trwała gotowość do osiągania celów. Wpływają na interpretację informacji; **brak stabilnych schematów Ja** → skłonność do potwierdzania oczekiwań obserwatora."
+    ] }] },
+    { t: "Moderatory: atrybucje i podobieństwo", src: "notatki, s. 3a", b: [{ ul: [
+      "**Atrybucje nauczycieli i uczniów**: tłumaczenie sukcesów i porażek określonymi przyczynami; atrybucje do trwałych cech są trudne do zmiany; wynik bywa tłumaczony trudnością zadania zamiast zdolności; uczniowie interpretują zachowania nauczyciela; liczą się wewnętrzne cechy nauczyciela.",
+      "**Spostrzegane podobieństwo nauczyciela z uczniem** (cechy psychiczne, status społeczny, przekonania, wartości): im większe podobieństwo, tym większa sympatia, i odwrotnie."
+    ] }] }
+  ],
+  q: [
+    { p: "Nauczyciel uważa, że inteligencja jest cechą stabilną. Jakie oczekiwania będzie mieć według wykładu?", o: ["elastyczne", "sztywne", "zawsze wysokie", "zawsze niskie"], a: 1, e: "Teoria inteligencji jako cechy stałej daje sztywne oczekiwania; teoria zmienności daje elastyczne." },
+    { p: "Uczeń, który nie ma stabilnych schematów Ja, ma tendencję do:", o: ["ignorowania oczekiwań nauczyciela", "potwierdzania oczekiwań obserwatora", "przypisywania sukcesów szczęściu", "zawyżania samooceny"], a: 1, e: "Brak stabilnych schematów Ja sprzyja potwierdzaniu oczekiwań obserwatora." },
+    { p: "Które z poniższych jest źródłem oczekiwań nauczyciela jeszcze przed pierwszym kontaktem z uczniem?", o: ["pierwsze obserwacje w klasie", "stereotypy społeczne", "wyniki pierwszego sprawdzianu", "atrybucje ucznia"], a: 1, e: "Przed kontaktem działają schematy poznawcze i stereotypy; obserwacje w szkole pojawiają się później." }
+  ] },
+{ t: "Kto jest podatny i jak oczekiwania są przekazywane", short: "Nietrafne oczekiwania częściej przekazują nauczyciele **dogmatyczni i autorytarni**, nietolerujący niejednoznaczności i **wypaleni**; doświadczenie zmniejsza tę podatność. Oczekiwania płyną **bezpośrednio i pośrednio**, a teoria **czterech czynników** wskazuje kanały: klimat, wydajność, wkład i sprzężenie zwrotne.",
+  cards: [
+    { t: "Cechy nauczycieli narażonych na nietrafne oczekiwania", src: "notatki, s. 3a", b: [{ ul: [
+      "wysoki poziom **dogmatyzmu i autorytaryzmu**;",
+      "niski poziom **tolerancji na niejednoznaczność** informacji;",
+      "większe **doświadczenie** → mniejsza podatność na fałszywe oczekiwania;",
+      "**wypalenie zawodowe** zwiększa tę podatność."
+    ] }] },
+    { t: "Teoria czterech czynników pośredniczących", src: "notatki, s. 4", b: ["Nauczyciele potwierdzają swoje założenia, przekazując je dzieciom bezpośrednio albo pośrednio.", { table: [["Czynnik", "Na czym polega"],
+      ["1. Klimat", "werbalne i niewerbalne zachowania tworzące atmosferę wobec dzieci z wysokimi albo niskimi oczekiwaniami"],
+      ["2. Wydajność", "warunki do działania i wypowiadania się; interakcja aż do prawidłowej odpowiedzi; częstsze interakcje z dziećmi z wysokimi oczekiwaniami"],
+      ["3. Wkład", "więcej i/lub trudniejszego materiału dla wybranych dzieci; dodatkowy czas w przekonaniu, że naprawdę z tego skorzystają"],
+      ["4. Sprzężenie zwrotne", "pochwały, krytyka, kary i nagrody (szczegóły w następnej karcie)"]] }] },
+    { t: "Sprzężenie zwrotne a poziom oczekiwań", src: "notatki, s. 4", b: [{ ul: [
+      "dzieci z **wyższymi** oczekiwaniami dostają więcej **pozytywnych** sprzężeń zwrotnych, a z **niższymi** więcej **negatywnych**;",
+      "im wyższe oczekiwania, tym częstsze **adekwatne** pochwały, ale też częstsze kary za zachowania niezgodne z oczekiwaniami;",
+      "im niższe oczekiwania, tym więcej **nieadekwatnych** sprzężeń zwrotnych (pozytywnych i negatywnych)."
+    ] }] }
+  ],
+  q: [
+    { p: "Która cecha zwiększa podatność nauczyciela na komunikowanie nietrafnych oczekiwań?", o: ["duże doświadczenie zawodowe", "wypalenie zawodowe", "wysoka tolerancja niejednoznaczności", "niski dogmatyzm"], a: 1, e: "Wypalenie zwiększa podatność; doświadczenie i tolerancja niejednoznaczności ją zmniejszają." },
+    { p: "Nauczyciel daje wybranym uczniom trudniejszy materiał i poświęca im więcej czasu. Który czynnik z teorii czterech czynników to opisuje?", o: ["klimat", "wydajność", "wkład", "sprzężenie zwrotne"], a: 2, e: "Wkład to ilość i trudność materiału oraz dodatkowy czas dla wybranych dzieci." },
+    { p: "Uczniowie, wobec których nauczyciel ma niskie oczekiwania, dostają według wykładu:", o: ["więcej adekwatnych pochwał", "więcej nieadekwatnych sprzężeń zwrotnych", "mniej interakcji, ale więcej pochwał", "takie samo sprzężenie zwrotne jak inni"], a: 1, e: "Im niższe oczekiwania, tym więcej nieadekwatnych (pozytywnych i negatywnych) informacji zwrotnych." },
+    { p: "Interakcja z uczniem prowadzona aż do uzyskania prawidłowej odpowiedzi to element czynnika:", o: ["klimatu", "wydajności", "wkładu", "sprzężenia zwrotnego"], a: 1, e: "Wydajność to warunki do działania i wypowiadania się, m.in. interakcja do prawidłowej odpowiedzi." }
+  ] }
+],
+bib: [
+  "Ziółkowska, A. (2026). *Efekt oczekiwań interpersonalnych w edukacji* [wykład, notatki własne, s. 2a–4]. Uniwersytet SWPS, Poznań.",
+  "Trusz, S. (2011). Rozwój poznawczo-społeczny dziecka w świetle oczekiwań interpersonalnych rodziców i nauczycieli. *Psychologia Rozwojowa, 16*(2), 21–33. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]"
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

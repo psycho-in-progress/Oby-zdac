@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specyfika i główne obszary psychologii edukacji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="wroc" href="../../index.html" style="display:inline-block;margin:14px 16px 0;font:500 14px Inter,system-ui,sans-serif;color:inherit;opacity:.75;text-decoration:none">← Wszystkie notatki</a>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Specyfika i główne obszary psychologii edukacji",
+eyebrow: "Psychologia edukacji · Wykład 1",
+meta: ["Notatki z wykładu dr Anny Ziółkowskiej (s. 1–2)", "27.09.2026", "egzamin", "lektura: Bednarek i Bednarek (2023), rozdz. 1 i 5"],
+notes: ["Tę notatkę zrobiłam z moich odręcznych notatek z wykładu, a nie z lektury. Lektura z sylabusa (Bednarek i Bednarek, 2023, rozdz. 1 i 5) obowiązuje na egzaminie i trzeba ją przeczytać osobno."],
+terms: [
+  ["Psychologia edukacji", "Gałąź psychologii zajmująca się nauczaniem i uczeniem się oraz całym zakresem cech i zachowań związanych z edukacją (Skinner)."],
+  ["Asymilacja ≠ akomodacja", "Asymilacja to dopasowanie nowego doświadczenia do istniejącego schematu (zmiana ilościowa). Akomodacja to zmiana samego schematu, gdy nowa informacja do niego nie pasuje (Piaget)."],
+  ["Badania korelacyjne", "Pokazują związek dwóch zjawisk i pozwalają przewidywać jedno na podstawie drugiego, ale nie mówią o przyczynie i skutku."],
+  ["Badania eksperymentalne", "Losowy dobór do grup, manipulowanie zmienną niezależną i pomiar zależnej; jako jedyne sprawdzają przyczyny i skutki. Bez losowego doboru to quasi-eksperyment."],
+  ["Badania ewaluacyjne", "Sprawdzają skuteczność programów kształcenia oraz weryfikują i oceniają efekty uczenia się (sprawdzające albo różnicujące)."]
+],
+sections: [
+{ t: "Czym jest psychologia edukacji", short: "Psychologia edukacji zajmuje się **nauczaniem i uczeniem się**. Różni autorzy definiują ją jako zastosowanie psychologii w edukacji, systematyczne badanie rozwoju dziecka albo naukę o edukacji. Od **psychologii wychowania** i **rozwojowo-wychowawczej** odróżnia ją to, że kształcenie trwa całe życie.",
+  cards: [
+    { t: "Definicje", src: "notatki, s. 1", b: [{ ul: [
+      "**Skinner**: gałąź psychologii, która zajmuje się nauczaniem i uczeniem się, a także obejmuje cały zakres cech i zachowań związanych z edukacją.",
+      "**Anderson**: psychologia jest nauką czystą, a psychologia edukacji jej zastosowaniem w dziedzinie edukacji, w celu uspołecznienia jednostki i modyfikacji jej zachowania.",
+      "**Stephens**: systematyczne badanie rozwoju edukacyjnego i rozwoju dziecka.",
+      "**Peel**: nauka o edukacji.",
+      "**Kolesnik**: bada te zjawiska i teorie, które pomagają wyjaśnić i usprawnić proces edukacji."
+    ] }] },
+    { t: "Trzy pokrewne dziedziny", src: "notatki, s. 1", b: [{ table: [["Dziedzina", "Na czym się skupia"],
+      ["Psychologia wychowania", "badania podstawowe nad procesami kształcenia"],
+      ["Psychologia rozwojowo-wychowawcza", "procesy wychowawcze (edukacyjne) i rozwojowe są nierozłączne"],
+      ["Psychologia edukacji", "proces kształcenia nie kończy się wraz z zakończeniem edukacji szkolnej"]] },
+      { note: "W ostatnim wierszu w notatkach mam „edukacji ustawicznej”, ale pewnie chodziło o edukację szkolną (formalną). Sprawdzę na slajdzie." }] }
+  ],
+  q: [
+    { p: "Kto zdefiniował psychologię edukacji jako zastosowanie psychologii (nauki czystej) w edukacji, w celu uspołecznienia jednostki i modyfikacji jej zachowania?", o: ["Skinner", "Anderson", "Peel", "Kolesnik"], a: 1, e: "Anderson. Skinner mówi o nauczaniu i uczeniu się, Peel o „nauce o edukacji”, Kolesnik o zjawiskach, które pomagają wyjaśnić i usprawnić edukację." },
+    { p: "Które ujęcie zakłada, że procesy wychowawcze i rozwojowe są nierozłączne?", o: ["psychologia wychowania", "psychologia edukacji", "psychologia rozwojowo-wychowawcza", "psychologia pedagogiczna"], a: 2, e: "Psychologia rozwojowo-wychowawcza. Psychologia wychowania to badania podstawowe nad kształceniem, a psychologia edukacji podkreśla, że kształcenie trwa dalej." }
+  ] },
+{ t: "Miejsce w psychologii i pionierzy", short: "W **psychologii stosowanej** psychologia edukacji występuje m.in. jako psychologia pedagogiczna i psychologia w szkole, a w **akademickiej** czerpie z psychologii rozwoju, poznawczej, społecznej i różnic indywidualnych. Jej **pionierami** byli James, Dewey i Thorndike, a w Polsce Szuman i Dawid.",
+  cards: [
+    { t: "Psychologia stosowana i akademicka", src: "notatki, s. 1", b: [{ table: [["Psychologia stosowana", "Psychologia akademicka"],
+      ["psychologia pedagogiczna", "psychologia rozwoju"], ["psychologia nauczania", "psychologia poznawcza"], ["psychologia wychowania", "psychologia społeczna"], ["psychologia ucznia i nauczyciela / psychologia w szkole", "psychologia różnic indywidualnych"]] }] },
+    { t: "Pionierzy", src: "notatki, s. 1", b: [{ ul: [
+      "**W. James**: obserwacja dzieci w szkołach; lekcje dopasowane do poziomu wiedzy dziecka.",
+      "**J. Dewey**: laboratorium edukacji, **nauka przez działanie**; szkoła ma uczyć, jak żyć; edukacja dla wszystkich dzieci; dziecko to aktywna jednostka procesu nauczania.",
+      "**E.L. Thorndike**: pomiary rozumowania, nauka rozumowania, edukacja z podbudową empiryczną.",
+      "Pionierzy badań etnicznych: **M.P. Clark i K. Clark**, czyli jak pochodzenie i rasa wpływają na poczucie skuteczności i rozwój.",
+      "W Polsce: **Szuman** (szkoła ma uczyć, jak się uczyć) i **J.W. Dawid** (psychologia edukacji)."
+    ] }] }
+  ],
+  q: [
+    { p: "Z którym pionierem psychologii edukacji wiąże się idea „nauki przez działanie” i szkoły, która uczy, jak żyć?", o: ["W. James", "E.L. Thorndike", "J. Dewey", "J.W. Dawid"], a: 2, e: "John Dewey: laboratorium edukacji, nauka przez działanie, edukacja dla wszystkich dzieci." },
+    { p: "Kto z polskich pionierów podkreślał, że szkoła ma uczyć, jak się uczyć?", o: ["Szuman", "Dawid", "Clark", "Thorndike"], a: 0, e: "Szuman. J.W. Dawid jest w notatkach wymieniony przy samej psychologii edukacji." },
+    { p: "Która dziedzina należy do psychologii akademickiej, z której czerpie psychologia edukacji (a nie do psychologii stosowanej)?", o: ["psychologia pedagogiczna", "psychologia różnic indywidualnych", "psychologia w szkole", "psychologia nauczania"], a: 1, e: "Psychologia różnic indywidualnych (obok rozwojowej, poznawczej i społecznej). Pozostałe to odmiany stosowane." }
+  ] },
+{ t: "Behawioryzm i teorie społeczno-poznawcze", short: "**Behawioryzm** wnosi do edukacji stosowaną analizę zachowania: zachowania niepożądane są wyuczone, więc można ich oduczyć, a zachowania kształtuje się **wzmocnieniami**. **Teorie społeczno-poznawcze** dodają, że między środowiskiem a zachowaniem działają czynniki wewnętrzne: przekonania, oczekiwania, motywacja, cele, wartości i emocje.",
+  cards: [
+    { t: "Behawioryzm", src: "notatki, s. 1a", b: [{ ul: [
+      "**Stosowana analiza zachowania** w edukacji i wychowaniu: zachowania niepożądane są wyuczone, więc można ich oduczyć; trzeba uwzględniać środowisko w modyfikacji zachowania.",
+      "Kształtowanie zachowań przez **wzmocnienia**.",
+      "Wpływ na terminologię w problematyce pamięci i uczenia się."
+    ] }] },
+    { t: "Teorie społeczne i poznawczo-społeczne", src: "notatki, s. 1a", b: ["Środowisko → zachowanie → **czynniki wewnętrzne** (przekonania, oczekiwania, motywacja, cele, wartości, emocje) → z powrotem na środowisko. Wpływy biegną w obie strony."] }
+  ],
+  q: [
+    { p: "Które założenie pochodzi z behawioryzmu?", o: ["Zachowania niepożądane są wyuczone, więc można ich oduczyć.", "Rozwój napędzają zaburzenia równowagi poznawczej.", "Każdy etap rozwoju niesie kryzys rozwojowy.", "Wychowanie wyprzedza rozwój."], a: 0, e: "To założenie stosowanej analizy zachowania. Zaburzenia równowagi to Piaget, kryzysy to podejście psychodynamiczne, a wyprzedzanie rozwoju to podejście społeczno-kulturowe." },
+    { p: "Co teorie społeczno-poznawcze dodają do schematu „środowisko → zachowanie”?", o: ["wzmocnienia i kary", "czynniki wewnętrzne, np. przekonania, oczekiwania, cele i emocje", "popędy i kryzysy rozwojowe", "pojemność i wydajność przetwarzania"], a: 1, e: "Czynniki wewnętrzne pośredniczą między środowiskiem a zachowaniem i same na nie wpływają." }
+  ] },
+{ t: "Konstruktywizm", short: "Konstruktywizm obejmuje **koncepcję poznawczo-rozwojową Piageta**: rozwój napędzają procesy regulacyjne i zaburzenia równowagi, a schematy zmieniają się przez **asymilację** i **akomodację**. Druga odmiana to **koncepcja przetwarzania informacji**: psychika jest układem o ograniczonej pojemności i wydajności.",
+  cards: [
+    { t: "Koncepcja poznawczo-rozwojowa (Piaget)", src: "notatki, s. 1a", b: [{ ul: [
+      "procesy regulacyjne;",
+      "**zaburzenia równowagi** jako czynnik rozwoju;",
+      "oddziaływania wychowawcze i edukacyjne stymulują rozwój."
+    ] }, { table: [["", "Asymilacja", "Akomodacja"],
+      ["Co się zmienia", "zmiana ilościowa: nowe dodane do schematu", "zmiana samego schematu"],
+      ["Przykład", "pies ma 4 nogi i sierść, więc koń to „duży pies”", "to nie pies, to koń: jest większy i rży, powstaje nowa kategoria"],
+      ["Sens", "używam tego, co znam, aby zinterpretować nowe informacje", "zmieniam to, co znam, bo nowe informacje do tego nie pasują"]] }] },
+    { t: "Koncepcja przetwarzania informacji", src: "notatki, s. 1a", b: [{ ul: [
+      "psychika to układ, który **przetwarza informacje**;",
+      "ma swoją **pojemność i wydajność**;",
+      "rozwój nowych technologii w uczeniu się i nauczaniu."
+    ] }] }
+  ],
+  q: [
+    { p: "Dziecko, które zna tylko psy, widzi pierwszy raz konia i mówi „duży pies”. Jaki to proces według Piageta?", o: ["akomodacja", "asymilacja", "zaburzenie równowagi", "uwewnętrznienie"], a: 1, e: "Asymilacja: nowe doświadczenie zostaje dopasowane do starego schematu. Akomodacja byłaby wtedy, gdy dziecko stworzy nową kategorię „koń”." },
+    { p: "Co według Piageta jest czynnikiem rozwoju?", o: ["wzmocnienia", "zaburzenia równowagi", "naśladowanie modeli", "kryzysy psychospołeczne"], a: 1, e: "Zaburzenia równowagi uruchamiają procesy regulacyjne, które prowadzą do zmiany schematów." },
+    { p: "Która cecha należy do koncepcji przetwarzania informacji?", o: ["psychika ma ograniczoną pojemność i wydajność", "wychowanie wyprzedza rozwój", "zachowania są wyuczone", "każdy kryzys niesie ryzyko"], a: 0, e: "Psychika to układ przetwarzający informacje, z określoną pojemnością i wydajnością." }
+  ] },
+{ t: "Wychowanie w innych podejściach", short: "W ujęciu **psychodynamicznym** liczą się popędy, osobowość i kryzysy (zasada **epigenezy**). W ujęciu **społeczno-kulturowym** (Erikson, Wygotski) wychowanie przez interakcje społeczne **wyprzedza rozwój** i prowadzi dziecko ku coraz wyższym strukturom myślenia. Podejście **humanistyczne** wspiera potencjał i zaspokajanie potrzeb.",
+  cards: [
+    { t: "Podejście psychodynamiczne", src: "notatki, s. 1a", b: [{ ul: [
+      "popędy, osobowość, kryzysy; jednostka a otoczenie;",
+      "**zasada epigenezy**: każdy etap niesie kryzys rozwojowy, a kryzys nierozwiązany wraca później."
+    ] }] },
+    { t: "Podejście społeczno-kulturowe: cykl rozwoju", src: "notatki, s. 1a", b: [{ ol: [
+      "**Aktualna struktura umysłowa** (stan rozwoju I) + oddziaływanie wychowawczo-edukacyjne I → to, co dziecko już potrafi; wsparcie dostosowane do możliwości, nie za łatwe i nie za trudne.",
+      "**Poszerzanie zakresu struktury umysłu** + oddziaływanie II → dziecko zaczyna rozumieć nowe pojęcia i wykonywać nowe operacje poznawcze; coraz mniej wsparcia, więcej kontroli dziecka.",
+      "**Dalsze poszerzanie** + oddziaływanie III → nowe umiejętności stają się samodzielne, pojawia się myślenie abstrakcyjne; wsparcie w nowych i złożonych obszarach, nauczyciel jako przewodnik.",
+      "**Nowa struktura umysłowa** (stan rozwoju II) → nowy poziom samodzielnego funkcjonowania i wejście w kolejny cykl."
+    ] }, "Wniosek: rozwój dziecka dokonuje się dzięki interakcjom społecznym. **Wychowanie wyprzedza rozwój**, prowadząc dziecko ku coraz wyższym strukturom myślenia."] },
+    { t: "Podejście humanistyczne", src: "notatki, s. 2", b: ["Wspomaganie potencjału i zapewnienie warunków do zaspokajania potrzeb."] }
+  ],
+  q: [
+    { p: "Co mówi zasada epigenezy w podejściu psychodynamicznym?", o: ["Rozwój wyprzedza wychowanie.", "Każdy etap niesie kryzys rozwojowy, a nierozwiązany wraca później.", "Zachowania niepożądane są wyuczone.", "Psychika ma ograniczoną pojemność."], a: 1, e: "Zasada epigenezy: kryzys na każdym etapie; jeśli nie zostanie rozwiązany, wraca w kolejnych." },
+    { p: "Jaka jest relacja wychowania i rozwoju w podejściu społeczno-kulturowym?", o: ["Wychowanie wyprzedza rozwój.", "Rozwój wyprzedza wychowanie.", "Są od siebie niezależne.", "Wychowanie hamuje rozwój."], a: 0, e: "Wychowanie, przez interakcje społeczne, prowadzi dziecko ku wyższym strukturom myślenia, czyli wyprzedza rozwój." },
+    { p: "Jak zmienia się wsparcie dorosłego w kolejnych etapach cyklu społeczno-kulturowego?", o: ["rośnie, a kontrola dziecka maleje", "maleje, a kontrola dziecka rośnie", "jest stałe", "znika już na pierwszym etapie"], a: 1, e: "Na etapie poszerzania struktury umysłu wsparcia jest coraz mniej, a dziecko coraz więcej kontroluje; nauczyciel staje się przewodnikiem." }
+  ] },
+{ t: "Badania: źródła wiedzy i badania opisowe", short: "Badania są ważne, bo trwa spór między **doświadczeniem zawodowym** a **wynikami badań**. Najbardziej wiarygodne źródło to badania (najlepiej **metaanalizy**), najmniej wiarygodne to własne doświadczenia. **Badania opisowe** mówią o zachowaniach i postawach, ale nie o przyczynach.",
+  cards: [
+    { t: "Źródła informacji", src: "notatki, s. 2", b: [{ ol: [
+      "**Badania**: najlepiej metaanalizy.",
+      "**Autorytety i eksperci**.",
+      "**Doświadczenia własne**: najmniej wiarygodne i miarodajne."
+    ] }] },
+    { t: "Badania opisowe", src: "notatki, s. 2", b: ["Dają informacje o zachowaniach i postawach, ale nie o przyczynach.", { table: [["Metoda", "Uwagi"],
+      ["obserwacja laboratoryjna", "niska wartość predyktywna"],
+      ["obserwacja naturalna", "lepsza"],
+      ["obserwacja uczestnicząca", "może zwiększać świadomość dziecka, że jest obserwowane, i przez to zmieniać jego zachowanie"],
+      ["wywiady i kwestionariusze, testy", ""],
+      ["badania psychofizjologiczne", "np. neuroobrazowanie"],
+      ["case studies", ""],
+      ["badania etnograficzne", "międzykulturowe"],
+      ["grupy fokusowe", "np. badanie programów kształcenia"],
+      ["dzienniki", "również w formie aplikacji"]] }] }
+  ],
+  q: [
+    { p: "Które źródło wiedzy o edukacji jest najmniej wiarygodne i miarodajne?", o: ["metaanalizy", "autorytety i eksperci", "doświadczenia własne", "badania eksperymentalne"], a: 2, e: "Doświadczenia własne są na końcu hierarchii; najwyżej są badania, zwłaszcza metaanalizy." },
+    { p: "Jaki problem wiąże się z obserwacją uczestniczącą?", o: ["niska wartość predyktywna", "dziecko wie, że jest obserwowane, i może zmienić zachowanie", "brak możliwości opisu postaw", "konieczność losowego doboru"], a: 1, e: "Niska wartość predyktywna dotyczy obserwacji laboratoryjnej; przy uczestniczącej problemem jest świadomość obserwacji." }
+  ] },
+{ t: "Badania korelacyjne, eksperymentalne i ewaluacyjne", short: "**Badania korelacyjne** pokazują związek i pozwalają przewidywać, ale nie mówią o przyczynie. **Eksperyment** wymaga losowego doboru do grup i manipulacji zmienną niezależną, dlatego sprawdza przyczyny i skutki (bez losowania to **quasi-eksperyment**). **Badania ewaluacyjne** oceniają skuteczność programów i efekty uczenia się.",
+  cards: [
+    { t: "Badania korelacyjne", src: "notatki, s. 2", b: [{ ul: [
+      "pokazują **związek**, nie mówimy o przyczynie i skutku;",
+      "pozwalają przewidywać wystąpienie zdarzenia na podstawie drugiego zdarzenia."
+    ] }, "Przykład: im bardziej **permisywny** sposób nauczania, tym niższy poziom samokontroli uczniów. Ale permisywność nie jest tu dowiedzioną przyczyną spadku samokontroli."] },
+    { t: "Badania eksperymentalne", src: "notatki, s. 2", b: [{ ul: [
+      "**losowy dobór** do grup (jeśli go nie ma, to **quasi-eksperyment**);",
+      "zmienne zależne (badane) i niezależne (manipulujemy nimi);",
+      "sprawdzają przyczyny i skutki."
+    ] }] },
+    { t: "Badania ewaluacyjne", src: "notatki, s. 2", b: [{ ul: [
+      "skuteczność programów kształcenia;",
+      "weryfikacja i ocenianie efektów uczenia się: **sprawdzające** albo **różnicujące** (porównanie uczniów między sobą, brak progu)."
+    ] }] }
+  ],
+  q: [
+    { p: "Badacz stwierdza: „im bardziej permisywny styl nauczania, tym niższa samokontrola uczniów”. Jaki wniosek jest uprawniony?", o: ["Permisywność obniża samokontrolę.", "Istnieje związek, ale nie wiadomo, co jest przyczyną.", "Samokontrola powoduje permisywność.", "Brak związku."], a: 1, e: "To badanie korelacyjne: pozwala przewidywać, ale nie mówi o przyczynie i skutku." },
+    { p: "Badanie z manipulacją zmienną, ale bez losowego doboru do grup, to:", o: ["eksperyment", "quasi-eksperyment", "badanie korelacyjne", "badanie ewaluacyjne"], a: 1, e: "Bez losowego doboru do grup mówimy o quasi-eksperymencie." },
+    { p: "Ocenianie różnicujące w badaniach ewaluacyjnych polega na:", o: ["sprawdzeniu, czy uczeń przekroczył próg", "porównaniu uczniów między sobą, bez progu", "ocenie programu przez ekspertów", "pomiarze IQ"], a: 1, e: "Różnicujące porównuje uczniów między sobą i nie ma progu; sprawdzające weryfikuje osiągnięcie efektów." }
+  ] },
+{ t: "Zakres, cel i kluczowe obszary badań", short: "Psychologia edukacji bada **ucznia** (proces, strategie i sytuację uczenia się) i **nauczyciela** (treść i sposób nauczania, sytuację nauczania, ewaluację). Jej **cel** to wykorzystanie wiedzy psychologicznej w rozwiązywaniu problemów dydaktycznych i wychowawczych. Kluczowe obszary to procesy poznawcze, emocjonalno-społeczne, różnice indywidualne i uwarunkowania rozwoju.",
+  cards: [
+    { t: "Zakres", src: "notatki, s. 2", b: [{ table: [["Uczeń", "Nauczyciel"], ["proces uczenia się", "treść i sposób nauczania"], ["strategie uczenia się", "sytuacja nauczania"], ["sytuacja uczenia się", "ewaluacja efektów"]] }] },
+    { t: "Cel", src: "notatki, s. 2a", b: [{ ul: [
+      "przedstawienie zbioru faktów i metod, które można wykorzystać w rozwiązywaniu problemów dydaktycznych;",
+      "rozwijanie postawy naukowej opartej na rozwiązywaniu problemów;",
+      "wykorzystanie wiedzy psychologicznej w rozwiązywaniu problemów wychowawczych i edukacyjnych."
+    ] }] },
+    { t: "Kluczowe obszary badań", src: "notatki, s. 2a", b: [{ table: [["Obszar", "Co obejmuje"],
+      ["procesy poznawcze", "funkcje wykonawcze; uczenie się i nauczanie"],
+      ["procesy emocjonalno-społeczne", "emocje i motywacja; system wartości; samoregulacja i adaptacja"],
+      ["różnice indywidualne", "zdolności; kompetencje; osobowość"],
+      ["uwarunkowania rozwoju i wychowania", "biologiczne podstawy nauczania i wychowania; środowiskowe uwarunkowania"]] }] }
+  ],
+  q: [
+    { p: "Do którego kluczowego obszaru badań należą „samoregulacja i adaptacja”?", o: ["procesy poznawcze", "procesy emocjonalno-społeczne", "różnice indywidualne", "uwarunkowania rozwoju"], a: 1, e: "Procesy emocjonalno-społeczne: emocje i motywacja, system wartości, samoregulacja i adaptacja." },
+    { p: "Co w zakresie psychologii edukacji dotyczy nauczyciela, a nie ucznia?", o: ["strategie uczenia się", "sytuacja uczenia się", "ewaluacja efektów", "proces uczenia się"], a: 2, e: "Po stronie nauczyciela są treść i sposób nauczania, sytuacja nauczania i ewaluacja efektów." }
+  ] }
+],
+bib: [
+  "Ziółkowska, A. (2026). *Specyfika i główne obszary psychologii edukacji* [wykład, notatki własne, s. 1–2]. Uniwersytet SWPS, Poznań.",
+  "Bednarek, D., Bednarek, H. (red.). (2023). *Psychologia edukacyjna* (rozdz. 1 i 5). PWN. [Lektura z sylabusa; nie opracowałam jej w tej notatce.]"
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>
