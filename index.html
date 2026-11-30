@@ -190,6 +190,59 @@ footer.scale .mono{font-size:.76rem}
 .dl.undated .acts{grid-column:auto}
 .tag{font-size:.7rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;font-weight:500;white-space:nowrap}
 @media (max-width:560px){.dl{grid-template-columns:4.2em minmax(0,1fr)}.dl .when{grid-column:2;text-align:left}}
+
+/* Strona główna, wersja A */
+:root{--z1:#b0695e;--z2:#bd8a52;--z3:#748f63}
+.hhead{position:relative}
+.hhead .day{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hhead h1{font-size:2.3rem;margin:4px 0 2px}
+.hhead .who{color:var(--muted);font-size:.95rem}
+.hsearch{display:none;position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px}
+.hsearch svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:18px 0 6px;max-width:560px}
+.seg i{height:7px;border-radius:2px;background:color-mix(in srgb,var(--zc) 22%,var(--bg))}
+.seg i.on{background:var(--zc)}
+.seg i.now{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--zc)}
+.segl{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.duebox{max-width:520px}
+.duebox .k{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.duebox .k a{letter-spacing:.02em;text-transform:none;font-family:var(--f-body);font-size:.8rem;color:var(--accent)}
+.due{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;background:var(--surface);padding:7px 12px;margin-top:5px}
+.due:hover{border-color:var(--c)}
+.due b{font-weight:600;font-size:.92rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.due .s{color:var(--muted);font-size:.82rem;white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.due .w{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap;margin-left:auto}
+.plabel{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 -18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:12px;min-height:118px}
+.tile:hover{border-color:var(--c)}
+.tile .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--surface));color:var(--c)}
+.tile .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-family:var(--f-display);font-size:1.05rem;line-height:1.15;margin:10px 0 3px}
+.tile span{font-size:.82rem;color:var(--muted)}
+.zbar{position:sticky;bottom:16px;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(18,26,44,.18)}
+.zbar>button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
+.zbar .k{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.zbar b{font-family:var(--f-display);font-size:1.1rem}
+.zbar .chev{font-size:1.1rem;transition:transform .2s}
+.zbar.open .chev{transform:rotate(180deg)}
+.zbar .zlist{display:none;max-height:55vh;overflow:auto;background:var(--bg);color:var(--ink);padding:12px}
+.zbar.open .zlist{display:block}
+.zbar .zlist h4{margin:6px 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:820px){
+  body.home nav.side{display:none}
+  body.home.szukaj nav.side{display:flex}
+  nav.side{flex-direction:row;align-items:center;gap:12px}
+  nav.side .navgroups{display:none}
+  nav.side .brand small{display:none}
+  nav.side .brand{font-size:1rem;white-space:nowrap}
+  nav.side .brand::before{content:"← "}
+  body.home nav.side .brand{display:none}
+  .hsearch{display:block}
+  .tiles{grid-template-columns:1fr 1fr}
+  .zbar{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom, 0px))}
+  body.home main{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -644,21 +697,46 @@ function renderNav(){
   }).join("");
 }
 
+const ZCOL = ["var(--z1)", "var(--z2)", "var(--z3)"];
+const KROTKO = { "psychologia-poznawcza":["Poznawcza","brain"], "metodologia-i-statystyka":["Metodologia","chart"], "psychologia-kliniczna-i-zdrowia":["Kliniczna","med"],
+  "psychologia-edukacji":["Edukacja","school"], "psychologia-pracy-i-organizacji":["Praca i organizacja","work"], "rozmowa-psychologiczna":["Rozmowa","talk"] };
+const IKONY = {
+  brain:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  chart:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-3 3 2 4-5"/>',
+  med:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 11v5M9.5 13.5h5"/>',
+  school:'<path d="M3 10l9-6 9 6M5 9v11h14V9M10 20v-5h4v5"/>',
+  work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+  talk:'<path d="M4 5h16v11H9l-5 4z"/>' };
+const ORDER = ["psychologia-poznawcza","metodologia-i-statystyka","psychologia-kliniczna-i-zdrowia","rozmowa-psychologiczna","psychologia-pracy-i-organizacji","psychologia-edukacji"];
+const DNI_KR = ["Nd.","Pon.","Wt.","Śr.","Czw.","Pt.","Sob."];
+function kiedy(n){ return n === 0 ? "dziś" : n === 1 ? "jutro" : "za " + n + " dni"; }
+function krotkaData(iso){ const d = dObj(iso); return DNI_KR[d.getDay()] + " " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0"); }
+function zakres(z){ const a = dObj(z.od), b = dObj(z.do); const da = DNI[a.getDay()].slice(0, 3) === "nie" ? "nd." : DNI[a.getDay()].slice(0, 3) + ".";
+  const f = d => (d.getDay() === 0 ? "nd." : d.getDay() === 6 ? "sob." : DNI[d.getDay()].slice(0, 3) + ".");
+  return a.getTime() === b.getTime() ? f(a) + " " + a.getDate() + " " + MIES[a.getMonth()] : f(a) + " " + a.getDate() + (a.getMonth() === b.getMonth() ? "" : " " + MIES[a.getMonth()]) + " – " + f(b) + " " + b.getDate() + " " + MIES[b.getMonth()]; }
+function tileInfo(s){
+  const t = todayIso();
+  const cls = PLAN.filter(e => e[3] === s.id && e[0] >= t).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]))[0];
+  const dl = upcoming(s.id)[0];
+  if (dl && (!cls || dl.d <= cls[0])) return esc(dl.n) + " " + kiedy(daysTo(dl.d));
+  if (cls) return krotkaData(cls[0]) + " · " + (cls[5] === "W" ? "wykład" : cls[5] === "Ć" ? "ćwiczenia" : "zajęcia");
+  return "Brak zajęć w planie";
+}
 function renderHome(){
-  const topics = SUBJECTS.reduce((a, s) => a + s.tematy.length, 0);
-  const done = Object.values(state.done).filter(Boolean).length;
-  const ects = SUBJECTS.reduce((a, s) => a + (s.ects || 0), 0); const nz = nextZjazd();
-  let h = `<header><div class="eyebrow">Przygotowanie do egzaminu magisterskiego</div>
-    <h1>Wszystkie przedmioty w jednym miejscu</h1>
-    <p class="lede">Tematy, literatura i zasady zaliczenia z sylabusów, pogrupowane według semestrów. Zaznaczaj opanowane tematy, a przy każdym przedmiocie zbieraj własne narzędzia do nauki.</p>
-    <div class="stats">
-      <div class="stat"><b class="mono">${SUBJECTS.length}</b><span>przedmiotów</span></div>
-      <div class="stat"><b class="mono">${topics}</b><span>tematów</span></div>
-      <div class="stat"><b class="mono">${done}/${topics}</b><span>opanowanych</span></div>
-      <div class="stat"><b class="mono">${ects}</b><span>ECTS</span></div>
-      <div class="stat"><b class="mono">${state.toolsLoaded ? state.tools.length : "…"}</b><span>narzędzi</span></div>
-    </div></header>` + (() => { const up = upcoming().slice(0, 4); return `<section class="cd"><div class="next-head"><b>Odliczanie</b><a href="#terminy">Wszystkie terminy →</a></div><div class="cd-list">${up.length ? up.map(x => dlRow(x, { subj:true })).join("") : `<div class="empty">Brak nadchodzących terminów.</div>`}</div></section>`; })() + (nz ? `<section class="next"><div class="next-head"><b>Najbliższy zjazd: ${zjazdLabel(nz)}</b><a href="#plan">Cały plan zajęć →</a></div>` +
-      Object.entries(nz.dni).map(([d, evs]) => `<div class="day"><h4>${dLabel(d)}</h4>${evs.map(e => clsRow(e, true)).join("")}</div>`).join("") + `</section>` : "");
+  const t = todayIso(); const zs = zjazdy(); const nz = nextZjazd(); const idx = nz ? zs.findIndex(z => z.od === nz.od) : zs.length;
+  const n = zs.length; const col = i => ZCOL[Math.min(2, Math.floor(i * 3 / n))];
+  const trwa = nz && nz.od <= t;
+  const seg = `<div class="seg" style="--n:${n}" aria-hidden="true">` + zs.map((z, i) => `<i class="${i < idx ? "on" : i === idx ? "now" : ""}" style="--zc:${col(i)}"></i>`).join("") + `</div>`;
+  const segl = nz ? (trwa ? `Trwa zjazd ${idx + 1} z ${n}` : `Przed Tobą zjazd ${idx + 1} z ${n}`) : `Wszystkie ${n} zjazdy za Tobą`;
+  const d = new Date();
+  let h = `<header class="hhead"><div class="day">${DNI[d.getDay()]}, ${d.getDate()} ${MIES[d.getMonth()]}</div><h1>Studia</h1>
+    <div class="who">Psychologia SWPS · rok 2, semestr zimowy</div>
+    <button class="hsearch" type="button" id="hsearch" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    ${seg}<div class="segl">${segl}</div></header>`;
+  const up = upcoming();
+  if (up.length) {
+    h += `<div class="duebox"><div class="k"><span>Do zaliczenia</span><a href="#terminy">Wszystkie (${up.length}) →</a></div>` + up.slice(0, 3).map(x => { const s = SUBJECTS.find(y => y.id === x.p); const k = s && KROTKO[s.id] ? KROTKO[s.id][0] : (s ? s.nazwa : "");
+      return `<a class="due" href="#terminy" style="--c:var(${s ? s.kolor : "--accent"})"><b>${esc(x.n)}</b><span class="s">${esc(k)}</span><span class="w">${kiedy(daysTo(x.d))}</span></a>`; }).join("") + `</div>`; }
   TERMS.forEach(t => {
     h += `<section class="term"><div class="term-head"><h2>${esc(t.nazwa)}</h2><span class="chip mono">${esc(t.rok)}</span></div>`;
     Object.entries(t.bloki).forEach(([k, label]) => {
@@ -674,10 +752,15 @@ function renderHome(){
     });
     h += `</section>`;
   });
-  h += `<div class="howto"><b>Jak rozbudowywać atlas.</b> Linki do narzędzi z innych projektów dodajesz sama, w sekcji „Narzędzia do nauki” na stronie przedmiotu. Nowy semestr albo przedmiot: wrzuć sylabus do projektu i poproś Claude o dopisanie go tutaj.</div>`;
-  h += scaleFooter();
+  if (nz) { const ile = daysTo(nz.od);
+    h += `<div class="zbar${state.zOpen ? " open" : ""}" id="zbar"><button type="button" aria-expanded="${state.zOpen ? "true" : "false"}"><span><span class="k">${trwa ? "Trwa zjazd" : "Najbliższy zjazd · " + kiedy(ile)}</span><b>${zakres(nz)}</b></span><span class="chev">⌃</span></button>
+      <div class="zlist">` + Object.entries(nz.dni).map(([dd, evs]) => `<h4>${dLabel(dd)}</h4>${evs.map(e => clsRow(e, true)).join("")}`).join("") + `<p style="margin:10px 0 2px"><a href="#plan">Cały plan zajęć →</a></p></div></div>`; }
   return h;
 }
+document.addEventListener("click", e => {
+  if (e.target.closest("#hsearch")) { document.body.classList.toggle("szukaj"); if (document.body.classList.contains("szukaj")) { window.scrollTo(0, 0); $("#q").focus(); } return; }
+  const zb = e.target.closest("#zbar > button"); if (zb) { state.zOpen = !state.zOpen; render(); }
+});
 
 function scaleFooter(){
   return `<footer class="scale">Skala ocen wspólna dla wszystkich przedmiotów (procent sumy punktów): ` +
@@ -797,6 +880,8 @@ function render(){
   else if (id === "terminy") main.innerHTML = renderTerms();
   else if (s) { main.innerHTML = renderSubject(s); renderTools(s); }
   else main.innerHTML = renderHome();
+  document.body.classList.toggle("home", !state.q.trim() && !s && id !== "plan" && id !== "terminy");
+  if (!document.body.classList.contains("home")) document.body.classList.remove("szukaj");
 }
 
 /* Czytnik PDF na stronie (linki w nowej karcie nie działają w podglądzie artefaktu) */
