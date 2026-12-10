@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rola psychologa w organizacji: organizacja pracy i środowisko pracy. Etyczny biznes – CSR</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Rola psychologa w organizacji: organizacja pracy i środowisko pracy. Etyczny biznes – CSR",
+eyebrow: "Psychologia pracy i organizacji · Wykład 2 (dr Czerw)",
+meta: ["Slajdy z wykładu 2 (34 slajdy)", "sylabus: W2", "egzamin pisemny, test z wykładu"],
+notes: [
+  "Notatka tylko ze slajdów, bo **lektur do tego wykładu nie ma w projekcie**. Brakuje: Chmiel (2007), rozdz. 8 (obciążenie pracą) i 9 (środowisko pracy); Chudzicka-Czupała (2013), rozdz. 1 i 5 (etyka); Rożnowski i Fortuna (2020), rozdz. 18 (CSR). Do szukania.",
+  "Sylabus wpisuje do W2 „teorie motywowania do pracy”, ale na slajdach motywacja jest w wykładzie 1, więc opisałam ją tam. Sylabus dzieli CSR na kontekst: pracownicy, klienci, otoczenie społeczne, środowisko naturalne; na slajdach te konteksty są w tabeli „Obszary CSR” (sekcja 7)."
+],
+terms: [
+  ["Zagrożenia psychospołeczne", "Wszystkie aspekty organizacji pracy, jej kontekstu i relacji społecznych, które mogą wywołać szkody psychiczne lub fizyczne (np. przewlekły stres, wypalenie, zaburzenia lękowe)."],
+  ["Obciążenie pracą umysłową", "Wszelkie koszty ponoszone przez osobę wykonującą pracę umysłową, prowadzące do efektów gorszej jakości; zjawisko transakcyjne."],
+  ["Utajone ubytki", "Niekorzystne zmiany w funkcjonowaniu przy dużym obciążeniu; główny wynik pracy jest chroniony, ale kosztem innych elementów (dlatego „utajone”)."],
+  ["CSR", "Społeczna odpowiedzialność biznesu: odpowiedzialność organizacji za wpływ jej decyzji i działań na społeczeństwo i środowisko."],
+  ["Mobbing", "Przemoc psychologiczna wobec współpracowników; kryteria Leymanna: trwałość i powtarzalność zachowań, wrogie intencje."]
+],
+sections: [
+{ t: "Zagrożenia psychospołeczne i obciążenie pracą umysłową", short: "Psycholog zajmuje się dziś nie tylko zagrożeniami dla zdrowia somatycznego, ale też dla **zdrowia psychicznego i dobrostanu** (zagrożenia psychospołeczne). **Obciążenie pracą umysłową** to koszty pracy umysłowej prowadzące do gorszej jakości efektów; ma charakter **transakcyjny** (słabsze wykonanie może mieć różne przyczyny). Skutki bywają **ostre** albo **chroniczne**.",
+  cards: [
+    { t: "Definicja, przyczyny i interpretacja", src: "slajdy 3–5", b: [
+      "**Zagrożenia psychospołeczne**: wszystkie aspekty organizacji pracy, jej kontekstu i relacji społecznych, które mogą wywołać szkody psychiczne lub fizyczne (przewlekły stres, choroby psychosomatyczne, wypalenie, zaburzenia lękowe).",
+      "**Obciążenie pracą umysłową** – wszelkie koszty ponoszone przez osobę wykonującą pracę umysłową, prowadzące do efektów gorszej jakości. Zjawisko **transakcyjne**: słabsze wykonanie może oznaczać:",
+      { ul: ["brak możliwości lepszego wykonania", "brak motywacji (niezrozumienie celu, brak poczucia sensu)", "gorszy stan zdrowia lub kondycję emocjonalną"] },
+      "Przyczyny (najczęściej **wysokie wymagania**): nadmiar zadań, różnorodność zadań, trudność zadań (intensywne wykorzystanie procesów poznawczych), **presja czasu**, niepewność dobrej ścieżki do celu, niepewność dobrego rezultatu."
+    ] },
+    { t: "Skutki obciążenia", src: "slajd 6", b: [{ table: [
+      ["Ostre", "Chroniczne"],
+      ["pojawiają się w trakcie zadania lub zaraz po, trwają krótko, wpływają na wykonanie zadania", "pojawiają się po czasie, trwają długo, są „rozlane” i przenoszą się na inne zadania, obszary funkcjonowania i zdrowie"]
+    ] }] }
+  ],
+  q: [
+    { p: "Dlaczego obciążenie pracą umysłową ma charakter transakcyjny?", o: ["Bo zależy tylko od wynagrodzenia", "Bo słabsze wykonanie może wynikać z braku możliwości, braku motywacji albo stanu zdrowia/emocji", "Bo dotyczy tylko pracy fizycznej", "Bo jest mierzone wyłącznie fizjologicznie"], a: 1, e: "Transakcyjność oznacza, że ten sam spadek wykonania może mieć różne źródła: możliwości, motywację, zdrowie i emocje." },
+    { p: "Skutki obciążenia, które są „rozlane”, długotrwałe i przenoszą się na zdrowie, to skutki:", o: ["Ostre", "Chroniczne", "Utajone", "Laboratoryjne"], a: 1, e: "Chroniczne skutki pojawiają się po czasie, trwają długo i przenoszą się na inne obszary." }
+  ] },
+{ t: "Pomiar obciążenia pracą", short: "Obciążenie mierzy się **subiektywnie** (SWAT, **NASA-TLX** z sześcioma wymiarami) i **obiektywnie**: przez wykonanie zadania podstawowego, **zadania dodatkowego** oraz **reakcje fizjologiczne**. Dobra technika musi spełniać kryteria: czułość, diagnostyczność, mały rozmiar zakłóceń, trafność, rzetelność i akceptowalność.",
+  cards: [
+    { t: "Techniki subiektywne i obiektywne", src: "slajdy 7–8", b: [
+      "**Subiektywne**: **SWAT** (subjective workload assessment technique) i **TLX** (task load index). Wymiary TLX: wymagania **psychiczne**, **fizyczne**, **czasowe**, **ogólne wykonanie**, **wysiłek**, **poziom frustracji**.",
+      "**Obiektywne**:",
+      { ul: [
+        "**Pomiar zadania podstawowego** – duże zróżnicowanie łatwości pomiaru (pilot samolotu vs nauczyciel).",
+        "**Pomiar zadania dodatkowego** – zadania pamięciowe, ocena upływu czasu, czas reakcji w zadaniach uwagowych; **jakość wykonania zadania dodatkowego świadczy o obciążeniu w zadaniu podstawowym**.",
+        "**Reakcje fizjologiczne** – układ sercowo-naczyniowy (ciśnienie, tętno, widmo rytmu serca), układ nerwowy (EEG, średnica źrenic), hormony i układ immunologiczny (krew, mocz)."
+      ] }
+    ] },
+    { t: "Kryteria skutecznej oceny obciążenia", src: "slajd 9", b: [{ table: [
+      ["Kryterium", "Znaczenie"],
+      ["**Czułość**", "dokładne różnicowanie poziomów obciążenia między zadaniami"],
+      ["**Diagnostyczność**", "rozróżnianie odmiennych typów wymagań w ramach zadania"],
+      ["**Rozmiar zakłóceń**", "stopień wpływu pomiaru na wykonanie zadania"],
+      ["**Trafność**", "mierzy to, co chcemy mierzyć"],
+      ["**Rzetelność**", "dokładność, spójność, powtarzalność"],
+      ["**Akceptowalność, możliwość zastosowania, uniwersalność**", "gotowość badanego, łatwość zastosowania"]
+    ] }] }
+  ],
+  q: [
+    { p: "Który wymiar NIE należy do NASA-TLX?", o: ["Wymagania czasowe", "Poziom frustracji", "Wysiłek", "Satysfakcja z wynagrodzenia"], a: 3, e: "TLX: wymagania psychiczne, fizyczne, czasowe, ogólne wykonanie, wysiłek, frustracja." },
+    { p: "W metodzie zadania dodatkowego o obciążeniu w zadaniu podstawowym świadczy:", o: ["Tętno", "Jakość wykonania zadania dodatkowego", "Samoopis pracownika", "Liczba błędów w zadaniu podstawowym"], a: 1, e: "Im gorzej idzie zadanie dodatkowe, tym większe obciążenie zadaniem podstawowym." },
+    { p: "Diagnostyczność pomiaru obciążenia oznacza:", o: ["Różnicowanie poziomów obciążenia między zadaniami", "Rozróżnianie odmiennych typów wymagań w ramach zadania", "Powtarzalność pomiaru", "Gotowość badanego do udziału"], a: 1, e: "Czułość = różnicowanie poziomów między zadaniami; diagnostyczność = rozróżnianie typów wymagań w zadaniu." }
+  ] },
+{ t: "Automatyzacja i przydział zadań", short: "Automatyzacja to sposób na **obniżenie obciążenia** człowieka. Zadania można dzielić **statycznie** (z góry, niezmiennie) albo **dynamicznie** (zadanie może zrobić człowiek lub automat), a przydział może być **bezpośredni** (decyduje pracownik) lub **pośredni** (decyduje system). Wada: **utrata pełnej kontroli** nad zadaniem i dziś także **pewności pracy**.",
+  cards: [
+    { t: "Zalety, wady i sposoby podziału zadań", src: "slajd 10", b: [
+      "**Zalety**: zadania niemożliwe dla człowieka (rozwój technologii); dbałość o zdrowie (zadania niebezpieczne); odciążenie z zadań prostych, algorytmicznych; odciążenie procesów bardzo obciążających, np. **pamięci i uwagi** (automat zrobi to lepiej).",
+      { table: [
+        ["Statyczny podział zadań", "Dynamiczny przydział zadań"],
+        ["zaprogramowany odgórnie i niezmienny; zdefiniowane zadania dla człowieka i dla automatu", "niektóre lub wszystkie zadania może wykonać człowiek albo automat; **przydział bezpośredni** – decyduje pracownik; **przydział pośredni** – decyduje system/automat"]
+      ] },
+      "**Wady**: utrata pełnej kontroli nad zadaniem, a dziś także utrata pewności pracy. **Lęk przed utratą pracy na rzecz maszyn** towarzyszy nam od co najmniej 200 lat."
+    ] }
+  ],
+  q: [
+    { p: "W dynamicznym przydziale zadań przydział pośredni oznacza, że:", o: ["Decyduje pracownik", "Decyduje system/automat", "Zadania są zaprogramowane odgórnie i niezmienne", "Decyduje związek zawodowy"], a: 1, e: "Przydział bezpośredni – pracownik, pośredni – system." }
+  ] },
+{ t: "Środowisko pracy i regulacja wysiłku", short: "Praca odbywa się w **środowisku**, które stawia wymagania **fizyczne, poznawcze i emocjonalne**. Wymagania reguluje **ujemne sprzężenie zwrotne** (porównywanie stanu aktualnego z docelowym). **Kompensacyjny model sterowania Hockeya** opisuje dwie pętle i wybór między podniesieniem wysiłku a obniżeniem celu. **Tryby Frankenhaeusera** łączą wysiłek i frustrację ze stanem psychofizjologicznym. Ochrona wyniku przy dużym obciążeniu daje **utajone ubytki**.",
+  cards: [
+    { t: "Wymagania środowiskowe i procesy sterownicze", src: "slajdy 12–14", b: [
+      { ul: [
+        "**Fizyczne**: niekomfortowe warunki, czynności wymagające ruchu i wysiłku, brak ruchu.",
+        "**Poznawcze**: angażowanie procesów poznawczych (prace umysłowe, stanowiska decyzyjne i inne).",
+        "**Emocjonalne**: negatywne stany emocjonalne, głównie w pracy opiekuńczej, ale też w każdej pracy z ludźmi."
+      ] },
+      "**Zarządzanie celami (procesy sterownicze)**: bezustanne porównywanie wymagań (stanu docelowego) z aktualnym stanem i modyfikowanie działania, aż różnica zniknie lub osiągnie minimalny akceptowalny poziom → **ujemne sprzężenie zwrotne**.",
+      "**Kompensacyjny model sterowania wg Hockeya**: **pętla A** – kontroler zadań reguluje wykonanie; **pętla B** – **sterownik nadzorczy** reaguje na obciążenie. Gdy obciążenie rośnie, możliwe są dwie drogi: **obniżenie priorytetu celu** (subiektywne zmniejszenie wymagań) albo **podtrzymywanie priorytetu celu za wszelką cenę** (wzrost wysiłku). Wyzwanie przyjęte bez nadmiernych kosztów daje „**dobry dzień**”: entuzjazm i satysfakcję."
+    ] },
+    { t: "Tryby wykonania pracy wg Frankenhaeusera", src: "slajd 15", b: [{ table: [
+      ["Tryb", "Kategorie", "Poziom", "Stan psychofizjologiczny"],
+      ["**Zaangażowanie**", "wysiłek i brak frustracji", "wysoki", "↑ adrenalina/noradrenalina, ↓ kortyzol; wysoka czujność"],
+      ["**Brak zaangażowania**", "frustracja i brak wysiłku", "nieakceptowalny", "niewielkie zmiany, chyba że pojawi się krytyka lub poczucie winy (↑ kortyzol, niepokój, depresja)"],
+      ["**Napięcie**", "wysiłek i frustracja", "akceptowalny", "↑ adrenalina/noradrenalina/kortyzol; ↑ niepokój i zmęczenie; negatywne efekty trwają po pracy"]
+    ] }] },
+    { t: "Wzorce utajonych ubytków", src: "slajd 16", b: [
+      "**Utajone ubytki** to niekorzystne zmiany przy wysokim obciążeniu, presji czasu lub stresorach. Powstają przez uruchomienie **kompensacyjnych procesów sterowniczych (trybu napięcia)**, które chronią jakość zadania **priorytetowego**. Są „utajone”, bo główny rezultat pracy pozostaje niezakłócony, ale kosztem innych elementów systemu i zdolności adaptacyjnych. Cztery formy:",
+      { ol: [
+        "**Ubytki w zadaniach dodatkowych** – gorsze wykonanie elementów o niższym priorytecie, zaniedbywanie czynności drugorzędnych, **zawężenie uwagi**.",
+        "**Zmiany strategii** – uproszczone sposoby działania, które odciążają pamięć roboczą i chronią przed poważnymi błędami, ale mogą spowalniać pracę lub ograniczać wybór optymalnych rozwiązań.",
+        "**Koszty psychofizjologiczne** – dodatkowy wysiłek umysłowy → napięcie, aktywacja fizjologiczna (ciśnienie, tętno, adrenalina, noradrenalina, kortyzol).",
+        "**Następstwa napięcia (efekty odroczone)** – po pracy: zmęczenie, trudności z odpoczynkiem, wybieranie w kolejnych zadaniach strategii mniej wymagających, ale bardziej ryzykownych."
+      ] }
+    ] },
+    { t: "Rzeczywistość a laboratorium", src: "slajd 17", b: [
+      "Ludzie **lepiej radzą sobie w rzeczywistej pracy** niż w laboratorium; spadek wykonania jest zwykle niewielki.",
+      { table: [
+        ["Laboratorium", "Praca"],
+        ["zadania banalne, wyizolowane, niewyuczone, krótkotrwałe; cel: wykonanie przy maksymalnym zaangażowaniu; brak wpływu na sytuację", "zadania celowe, wśród ludzi, w cyklu zadań, dobrze znane, długotrwałe; cel: wykonanie i **regulacja wysiłku**; zwykle jakiś wpływ na sytuację"]
+      ] },
+      "Duże obciążenie i trudne warunki → **stres** → zdrowie somatyczne i psychiczne. Ale trzeba pamiętać o **różnicach indywidualnych**."
+    ] }
+  ],
+  q: [
+    { p: "W modelu Hockeya pracownik przy rosnącym obciążeniu może:", o: ["Tylko zwiększyć wysiłek", "Obniżyć priorytet celu albo podtrzymywać go za wszelką cenę", "Tylko zrezygnować z pracy", "Przekazać zadanie automatowi"], a: 1, e: "Sterownik nadzorczy wybiera między subiektywnym obniżeniem wymagań a podtrzymywaniem priorytetu celu kosztem wysiłku." },
+    { p: "Tryb „napięcia” wg Frankenhaeusera to:", o: ["Wysiłek bez frustracji", "Frustracja bez wysiłku", "Wysiłek i frustracja", "Brak wysiłku i brak frustracji"], a: 2, e: "Napięcie = wysiłek i frustracja; wzrost A/NA i kortyzolu, efekty trwają po pracy." },
+    { p: "Dlaczego utajone ubytki nazywa się „utajonymi”?", o: ["Bo pracownik je ukrywa", "Bo główny wynik pracy pozostaje niezakłócony, a koszty ponoszą inne elementy", "Bo da się je zmierzyć tylko w laboratorium", "Bo dotyczą tylko pracy fizycznej"], a: 1, e: "Efektywność zadania priorytetowego jest utrzymana kosztem innych elementów i zdolności adaptacyjnych." },
+    { p: "Która forma utajonych ubytków obejmuje zawężenie uwagi?", o: ["Zmiany strategii", "Ubytki dotyczące zadań dodatkowych", "Koszty psychofizjologiczne", "Następstwa napięcia"], a: 1, e: "Ubytki w zadaniach dodatkowych: gorsze wykonanie elementów o niższym priorytecie i zawężenie uwagi." }
+  ] },
+{ t: "CSR: definicja i historia", short: "**CSR** to odpowiedzialność organizacji za wpływ jej decyzji i działań na **społeczeństwo i środowisko**: zrównoważony rozwój otoczenia, uwzględnianie oczekiwań **interesariuszy**, zgodność z prawem i normami międzynarodowymi. CSR przeszła ewolucję **od miękkich deklaracji i działań wizerunkowych do mierzalnych, strategicznych ram zarządczych**.",
+  cards: [
+    { t: "Definicja", src: "slajdy 19–20", b: [
+      "Dbałość o to, aby organizacja przyczyniała się do:",
+      { ul: ["**zrównoważonego rozwoju** otoczenia, w tym dobrobytu i zdrowia społeczeństwa", "uwzględniania oczekiwań **interesariuszy**", "**zgodności z prawem** i spójności z międzynarodowymi normami postępowania"] }
+    ] },
+    { t: "Jak to się zaczęło – oś czasu", src: "slajd 21", b: [{ table: [
+      ["Rok", "Wydarzenie"],
+      ["1926", "książka E. Lorda „The Fundamentals of Business Ethics”"],
+      ["1932", "Harvard Law Review: debata A. Berle i E. Dodda o celach przedsiębiorstw"],
+      ["1953", "książka H. Bowena „Social Responsibilities of Businessman”"],
+      ["1999", "Światowe Forum Ekonomiczne w Davos: **formalna definicja CSR**"],
+      ["2001", "Komisja Europejska: **Zielona Księga** (konsultacje europejskie); 2002 **Biała Księga** (konkretne procedury)"]
+    ] }] }
+  ],
+  q: [
+    { p: "W którym roku na Forum w Davos sformułowano formalną definicję CSR?", o: ["1926", "1953", "1999", "2001"], a: 2, e: "1999 – Davos; 2001 – Zielona Księga KE." },
+    { p: "Jak zmieniła się CSR w ostatnich latach według wykładu?", o: ["Z ram zarządczych w działania wizerunkowe", "Z miękkich deklaracji w mierzalne, strategiczne ramy zarządcze", "Zniknęła z praktyki", "Ograniczyła się do filantropii"], a: 1, e: "Od miękkich deklaracji i działań wizerunkowych do mierzalnych, strategicznych ram." }
+  ] },
+{ t: "Modele CSR: liniowe i nieliniowe", short: "**Modele liniowe** zakładają, że organizacja przechodzi przez kolejne etapy CSR; **nieliniowe**, że może działać w wielu obszarach naraz lub je wybierać. Liniowe: **piramida Carrolla (1991)**, **odwrócona piramida Kanga i Wood (1995)**, **model Van Merrewijka i Werre’a (2003)**. Nieliniowy: **sfery CSR Schwartza i Carrolla (2003)**.",
+  cards: [
+    { t: "Piramida Carrolla i sfery Schwartza i Carrolla", src: "slajd 23", b: [
+      "**Piramida Carrolla (1991)** – liniowa, „**after profit obligation**”. Od podstawy: odpowiedzialność **ekonomiczna** (zysk) → **prawna** (przestrzeganie prawa) → **etyczna** (działanie etyczne) → **filantropijna** (bycie dobrym obywatelem).",
+      "**Sfery CSR Schwartza i Carrolla (2003)** – model **nieliniowy**: trzy nakładające się sfery odpowiedzialności **ekonomicznej, prawnej i etycznej**, z obszarami wspólnymi (et-ek, ek-pr, et-pr, et-ek-pr)."
+    ] },
+    { t: "Odwrócona piramida Kanga i Wood (1995) i trzy poziomy CSR", src: "slajd 24", b: [
+      "**„Before profit obligation”**, model liniowy: **wartości moralne i interesy społeczne są podstawą** działalności, a zysk ekonomiczny to **ostatnia konsekwencja**.",
+      { table: [
+        ["Poziom CSR", "Na czym polega"],
+        ["**Indywidualny**", "moralna odpowiedzialność ludzi w organizacji (zarząd, menedżerowie, pracownicy) – etyka jednostki"],
+        ["**Organizacyjny**", "uczciwość organizacji wobec najbliższego otoczenia (interesariuszy) – polityka CSR"],
+        ["**Instytucjonalny**", "odpowiedzialność ekonomiczna na rynku i w świecie biznesu"]
+      ] }
+    ] },
+    { t: "Model Van Merrewijka i Werre’a (2003)", src: "slajd 25", b: [{ table: [
+      ["Etap", "Opis"],
+      ["**Przed odpowiedzialnością**", "brak strategii CSR"],
+      ["**Dostosowanie**", "kierowanie się obowiązkiem, prawem i regułami (norma)"],
+      ["**Zysk**", "reguły ekonomiczne"],
+      ["**Troska**", "reagowanie na oczekiwania społeczne i pracowników"],
+      ["**Synergia**", "zrównoważony rozwój: harmonia celów ekonomicznych, społecznych i ekologicznych"],
+      ["**Holizm**", "nadrzędnym celem jest dobro wszelkich istot i świata (pozytywna dewiacja)"]
+    ] }] }
+  ],
+  q: [
+    { p: "Która odpowiedzialność jest podstawą piramidy Carrolla?", o: ["Filantropijna", "Etyczna", "Prawna", "Ekonomiczna"], a: 3, e: "Podstawą jest odpowiedzialność ekonomiczna (zysk), na szczycie filantropijna." },
+    { p: "Który model CSR jest nieliniowy?", o: ["Piramida Carrolla", "Odwrócona piramida Kanga i Wood", "Sfery CSR Schwartza i Carrolla", "Model Van Merrewijka i Werre’a"], a: 2, e: "Schwartz i Carroll (2003) – nakładające się sfery; pozostałe są liniowe." },
+    { p: "„Before profit obligation” oznacza, że:", o: ["Zysk jest warunkiem CSR", "Wartości moralne i interesy społeczne są podstawą, a zysk ostatnią konsekwencją", "CSR dotyczy tylko filantropii", "Firma najpierw płaci podatki"], a: 1, e: "Odwrócona piramida Kanga i Wood (1995)." },
+    { p: "Najwyższy etap w modelu Van Merrewijka i Werre’a to:", o: ["Synergia", "Troska", "Holizm", "Zysk"], a: 2, e: "Holizm – nadrzędnym celem jest dobro wszelkich istot i świata." }
+  ] },
+{ t: "Obszary CSR i nowe podejścia", short: "CSR obejmuje **obszar zewnętrzny** (relacje z inwestorami, klientami, otoczeniem, społecznością lokalną, kodeksy etyczne), **wewnętrzny** (ZZL: rekrutacja, motywowanie, partycypacja, relacje, przeciwdziałanie mobbingowi) i **środowisko naturalne**. Nowsze pojęcia **zastępują** CSR (ESG, Corporate Sustainability) albo ją **rozwijają** (CSV, stakeholder capitalism, B-Corp, Triple Bottom Line).",
+  cards: [
+    { t: "Obszary CSR (= konteksty z sylabusa)", src: "slajd 26", b: [{ table: [
+      ["Zewnętrzny – relacje z otoczeniem (klienci, otoczenie społeczne)", "Wewnętrzny – ZZL (pracownicy)", "Inne – środowisko naturalne"],
+      ["relacje z inwestorami; z **klientami**; z otoczeniem produkcyjno-usługowym; z otoczeniem publicznym – **lokalną społecznością**; **kodeksy etyczne**", "rekrutacja, zatrudnianie, adaptacja; motywowanie, awansowanie, wynagradzanie; **partycypacja w decyzjach**; relacje pionowe i poziome; strategie profilaktyczne i radzenia sobie w trudnych sytuacjach (**konflikty, mobbing**)", "działania profilaktyczne i zaradcze w ochronie środowiska"]
+    ] }, "**Forum Odpowiedzialnego Biznesu** – organizacja typu think tank, rzecznik biznesu biorącego pod uwagę wpływ na środowisko i społeczeństwo; wspiera firmy, buduje koalicje wokół problemów społecznych, tworzy społeczność firm i przestrzeń wymiany doświadczeń."] },
+    { t: "Pojęcia zastępujące i rozwijające CSR", src: "slajd 28", b: [{ table: [
+      ["Zastępujące / redefiniujące CSR", "Rozwijające i pogłębiające CSR"],
+      ["**ESG** (Environmental, Social, Governance) – najważniejszy następca CSR; akcent z dobrowolnej filantropii na **twarde, mierzalne wskaźniki i raportowanie**. **Corporate Sustainability** – firma dba, by jej działalność nie ograniczała rozwoju przyszłych pokoleń; integruje zysk z ograniczeniami planetarnymi", "**CSV** (Creating Shared Value) – rozwiązywanie problemów społecznych powinno generować zysk; wygrywają społeczeństwo i biznes. **Stakeholder Capitalism** – odejście od prymatu akcjonariusza na rzecz wartości dla wszystkich grup. **B-Corp** – certyfikacja firm prawnie zobowiązanych do celów społecznych i środowiskowych na równi z zyskiem. **Triple Bottom Line (3P: People, Planet, Profit)**"]
+    ] }] }
+  ],
+  q: [
+    { p: "Partycypacja pracowników w decyzjach należy do obszaru CSR:", o: ["Zewnętrznego", "Wewnętrznego (ZZL)", "Środowiskowego", "Instytucjonalnego"], a: 1, e: "Obszar wewnętrzny = zarządzanie zasobami ludzkimi." },
+    { p: "Które pojęcie przesuwa akcent z dobrowolnej filantropii na mierzalne wskaźniki i raportowanie?", o: ["CSV", "B-Corp", "ESG", "Triple Bottom Line"], a: 2, e: "ESG – najważniejszy następca CSR w praktyce." },
+    { p: "Triple Bottom Line to ocena firmy według:", o: ["People, Planet, Profit", "Price, Place, Promotion", "Product, People, Price", "Planet, Policy, Profit"], a: 0, e: "3P: People, Planet, Profit." }
+  ] },
+{ t: "Zachowania nieetyczne i etyka indywidualna", short: "Zachowania nieetyczne mogą być skierowane **wobec współpracowników** (mobbing, bullying), **klientów**, **społeczności lokalnej** i **własnej organizacji** (zachowania kontrproduktywne). **Mobbing** ma kryteria (Leymann), fazy (Rode) i przyczyny po stronie ofiary, prześladowcy i organizacji (Durniat). **Etyka indywidualna** zależy od doświadczeń, wartości, osobowości, rodziny, kolegów i sytuacji.",
+  cards: [
+    { t: "Rodzaje zachowań nieetycznych i mobbing", src: "slajdy 29–30", b: [
+      { ul: [
+        "**Wobec współpracowników i podwładnych**: przemoc psychologiczna – mobbing i bullying.",
+        "**Wobec klientów, kontrahentów**: nieuczciwa oferta i obsługa.",
+        "**Wobec społeczności lokalnej**: nieuczciwe, uciążliwe korzystanie z przestrzeni społecznej i fizycznej.",
+        "**Wobec własnej organizacji**: zachowania kontrproduktywne."
+      ] },
+      { table: [
+        ["Mobbing", "Treść"],
+        ["**Kryteria (Leymann, 1993)**", "trwałość zachowań w czasie; powtarzalność; wrogie intencje mobbera"],
+        ["**Fazy (Rode, 2000)**", "pierwotne wydarzenie krytyczne → piętnowanie, stygmatyzacja → izolowanie → utrata pracy"],
+        ["**Przyczyny (Durniat, 2009) – ofiara**", "odmienność; niezależność; słabość roli; nadmierna aktywność, zaangażowanie"],
+        ["**Przyczyny – prześladowca**", "autorytaryzm; zagrożona/słaba pozycja; konfliktowa postawa"],
+        ["**Przyczyny – organizacja**", "rywalizacja; hermetyczność grupy; nieład, chaos organizacyjny; zagrożenie utratą pracy"]
+      ] }
+    ] },
+    { t: "Zachowania kontrproduktywne", src: "slajd 31", b: [{ ul: ["brak rzetelności przy wykonywaniu obowiązków i poleceń", "manipulacja czasem pracy", "materialne działania na szkodę organizacji", "niematerialne działania na szkodę organizacji", "załatwianie w pracy spraw niezwiązanych z obowiązkami"] }] },
+    { t: "Etyka indywidualna i osobowość", src: "slajdy 32–33", b: [
+      "**Etyka indywidualna** – osobiste przekonania o zachowaniu słusznym i niesłusznym. **Zachowanie etyczne** mieści się w ogólnie przyjętych normach społecznych. Wpływają na nią: doświadczenie życiowe, osobiste wartości, cechy osobowości, rodzina, koledzy, czynniki sytuacyjne.",
+      { table: [
+        ["Wielka Piątka", "Związek z etycznością"],
+        ["Neurotyczność", "liderzy nieetyczni w relacjach z pracownikami (zachowania obronne, konflikty)"],
+        ["Ekstrawersja", "aktywność, towarzyskość, serdeczność"],
+        ["Otwartość", "ciekawość, tolerancja na nowość"],
+        ["Sumienność", "przestrzeganie zasad, klarowne zasady etyczne, wytrwałość, odpowiedzialność, rozwaga"],
+        ["Ugodowość", "troska o innych, taktowność, szczerość, sprawiedliwość, **ale cierpi efektywność kierownicza**"]
+      ] },
+      "Inne cechy: **umiejscowienie kontroli**, **wrażliwość na sprawiedliwość**, **samoocena**, **autorytaryzm i potrzeba dominacji** (stereotypizacja, uprzedzenia), **inteligencja emocjonalna i empatia**."
+    ] },
+    { t: "Podsumowanie: rola psychologa", src: "slajd 34", b: [
+      "Psycholog dbający o efektywne funkcjonowanie ludzi w pracy powinien dążyć do: **tworzenia pozytywnej organizacji**, **promowania CSR**, **budowania podmiotowych zasobów pracownika**, **wspierania rozwoju zawodowego** → **dobrostan zawodowy**: pozytywne emocje w pracy, satysfakcja, poczucie sensu pracy."
+    ] }
+  ],
+  q: [
+    { p: "Które kryterium mobbingu podał Leymann?", o: ["Odmienność ofiary", "Powtarzalność zachowań", "Chaos organizacyjny", "Autorytaryzm sprawcy"], a: 1, e: "Kryteria Leymanna: trwałość, powtarzalność, wrogie intencje. Pozostałe to przyczyny (Durniat)." },
+    { p: "Jaka jest pierwsza faza mobbingu według Rode?", o: ["Izolowanie", "Stygmatyzacja", "Pierwotne wydarzenie krytyczne", "Utrata pracy"], a: 2, e: "Wydarzenie krytyczne → piętnowanie → izolowanie → utrata pracy." },
+    { p: "Manipulacja czasem pracy to przykład zachowań nieetycznych wobec:", o: ["Klientów", "Społeczności lokalnej", "Własnej organizacji (kontrproduktywnych)", "Podwładnych"], a: 2, e: "To zachowanie kontrproduktywne, czyli wobec własnej organizacji." },
+    { p: "Przy której cesze Wielkiej Piątki slajd zaznacza, że „cierpi efektywność kierownicza”?", o: ["Sumienność", "Ugodowość", "Ekstrawersja", "Otwartość"], a: 1, e: "Ugodowość – troska, takt, szczerość, ale cierpi efektywność kierownicza." }
+  ] }
+],
+bib: [
+  "dr Czerw (2026). *Psychologia pracy i organizacji. Wykład 2: Wybrane aspekty roli psychologa w kontekście procesów w całej organizacji; Etyczny biznes – CSR* [slajdy]. Uniwersytet SWPS.",
+  "Literatura z sylabusa, której NIE ma w projekcie: Chmiel, N. (2007). *Psychologia pracy i organizacji*. GWP (rozdz. 8 i 9).",
+  "Chudzicka-Czupała, A. (2013). *Etyczne zachowanie się człowieka w organizacji*. Wyd. Uniwersytetu Śląskiego (rozdz. 1 i 5) – brak w projekcie.",
+  "Rożnowski, B., Fortuna, P. (2020). *Psychologia biznesu*. PWN (rozdz. 18: Społeczna odpowiedzialność biznesu) – brak w projekcie."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segmentacja rynku. Mikrotargetowanie i Wielka Piątka</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Segmentacja rynku. Mikrotargetowanie i Wielka Piątka",
+eyebrow: "Psychologia pracy i organizacji · Wykład A. Grochowskiej 2/4",
+meta: ["Slajdy „Wykład 2” A. Grochowskiej (87 slajdów)", "artykuł Grochowska, Kłos i Pałka (ICORIA 2026)", "sylabus: W3, cz. 2", "zagadnienie 3 z listy egzaminacyjnej"],
+notes: [
+  "**Brakuje lektury**: Stasiuk i Maison (2014), *Psychologia konsumenta*, rozdz. 7.4 (s. 286–325; model VALS „jest na slajdach i w literaturze”). Prowadząca pisze, że większość materiału do tego tematu jest w prezentacji. Do szukania.",
+  "Lista egzaminacyjna pyta, **jakie mechanizmy psychologiczne zawierają się w każdym z 4P** („omawiane na wykładzie”). Na slajdach są tylko narzędzia każdego P i schemat S-O-R; samych mechanizmów nie ma, były omawiane ustnie. To trzeba uzupełnić z notatek z wykładu (moich nie mamy).",
+  "Prowadząca wyróżniła: **„Zastosowanie Modelu Wielkiej Piątki w mikrotargetowaniu… – proszę uważnie przestudiować!!”** – to sekcje 6–8."
+],
+terms: [
+  ["Segmentacja rynku", "Podział rynku na względnie jednorodne grupy konsumentów, które z uwagi na podobne cechy mają podobny popyt, by dopasować produkt i zyskać przewagę."],
+  ["Segment rynku", "Konsumenci, którzy reagują podobnie na dany zbiór bodźców marketingowych, a inaczej niż konsumenci z innych segmentów (Falkowski i Tyszka, 2009)."],
+  ["VALS", "Values and Lifestyle Segmentation: segmentacja psychograficzna według typu motywacji (zasady, status, działanie) i zasobów materialnych."],
+  ["Mikrotargetowanie", "Precyzyjne dobranie indywidualnego przekazu do określonej osoby na podstawie analizy jej zachowań i zainteresowań."],
+  ["Disclosure", "Komunikat ujawniający, np. że reklamę stworzyła AI na podstawie profilu osobowości; zwiększa czujność i krytycyzm odbiorcy."]
+],
+sections: [
+{ t: "Marketing i marketing mix (4P)", short: "**Marketing** to proces społeczny, dzięki któremu ludzie dostają to, czego potrzebują i chcą, przez tworzenie, oferowanie i wymianę produktów (Kotler, 2005). Potrzeby konsumenta zaspokaja się czterema narzędziami **marketingu mix (4P)**: **Product, Price, Place, Promotion** (są też wersje **7P**). Według schematu **S-O-R** bodźce marketingowe (4P) działają przez **zmienne pośredniczące** w konsumencie.",
+  cards: [
+    { t: "Definicje marketingu", src: "slajdy 3–4", b: [{ ul: [
+      "**AMA (za: Kotler i Armstrong, 1990)**: proces planowania i realizowania pomysłów, kształtowania cen, promocji i dystrybucji idei, towarów i usług, by tworzyć wymianę realizującą cele indywidualne i organizacji.",
+      "**Społeczna definicja (Kotler, 2005)**: proces społeczny, dzięki któremu jednostki lub grupy otrzymują to, czego potrzebują i chcą, przez kreowanie, oferowanie i swobodną wymianę produktów i usług.",
+      "Marketing **integruje działy firmy**; potrzeby konsumentów wyznaczają firmie zadania."
+    ] }] },
+    { t: "4P – narzędzia", src: "slajdy 5–7 (Falkowski, 2004)", b: [{ table: [
+      ["P", "Co obejmuje"],
+      ["**Produkt** (tworzenie produktu, usługi lub myśli)", "jakość, styl, opakowanie, serwis, gwarancja"],
+      ["**Cena**", "strategia cenowa, cena podstawowa, rabaty, obniżki, kredyty, raty"],
+      ["**Miejsce** (dostarczanie)", "lokalizacja produktu, transport, sposoby dystrybucji, sposoby kontaktu z klientem"],
+      ["**Promocja**", "reklama, public relations, sprzedaż bezpośrednia, prezentacje i degustacje"]
+    ] }, "4P to zestaw instrumentów, którymi można **zaspokajać potrzeby** konsumentów i **oddziaływać na rynek**; w centrum jest **rynek docelowy**. Slajd pokazuje też rozszerzenie **7P**."] },
+    { t: "Schemat S-O-R (neobehawioryzm, Tolman)", src: "slajd 8", b: [{ table: [
+      ["S – bodźce marketingowe", "O – konsument (zmienne pośredniczące)", "R – reakcje konsumenta"],
+      ["produkt, cena, miejsce, promocja", "demograficzne: wiek, płeć, status ekonomiczny, miejsce zamieszkania, wykształcenie; psychologiczne: **percepcja, uczenie się i pamięć, emocje i motywacje, postawy, osobowość**", "wybór produktu, wybór marki, wybór sprzedawcy"]
+    ] }, "Te same zmienne O są podstawą **segmentacji**: demograficzne → segmentacja demograficzna, psychologiczne → psychograficzna."] }
+  ],
+  notes: ["Mechanizmy psychologiczne w każdym P były omawiane ustnie i nie ma ich na slajdach. Jeśli masz notatki z wykładu, dopisz je tutaj."],
+  q: [
+    { p: "Rabaty, raty i kredyty to narzędzia którego P?", o: ["Produktu", "Ceny", "Miejsca", "Promocji"], a: 1, e: "Cena: strategia cenowa, cena podstawowa, rabaty, obniżki, kredyty, raty." },
+    { p: "W schemacie S-O-R osobowość konsumenta to:", o: ["Bodziec marketingowy", "Zmienna pośrednicząca", "Reakcja", "Element ceny"], a: 1, e: "O – organizm/konsument: zmienne pośredniczące (demograficzne i psychologiczne)." },
+    { p: "Degustacje i public relations należą do:", o: ["Produktu", "Ceny", "Miejsca", "Promocji"], a: 3, e: "Promocja: reklama, PR, sprzedaż bezpośrednia, prezentacje i degustacje." }
+  ] },
+{ t: "Rodzaje segmentacji rynku", short: "**Segmentacja** dzieli rynek na grupy podobnie reagujące na bodźce marketingowe. Wyróżniamy segmentację **demograficzną** (wiek, płeć, status, miejsce zamieszkania, wykształcenie), **psychograficzną** (percepcja, pamięć, emocje, motywacje, postawy, osobowość, wartości), **geograficzną** (region, kraj, miasto) i **behawioralną** (potrzeby zakupowe, okazje i nawyki).",
+  cards: [
+    { t: "Cztery podstawy segmentacji", src: "slajdy 9–11", b: [{ table: [
+      ["Segmentacja", "Kryteria"],
+      ["**Demograficzna**", "wiek, płeć, status ekonomiczny, miejsce zamieszkania, wykształcenie"],
+      ["**Psychograficzna**", "percepcja, uczenie się i pamięć, emocje i motywacje, postawy, osobowość; **korzyści poszukiwane przez konsumentów → wartości, potrzeby, osobowość**"],
+      ["**Geograficzna**", "region, kraj, miasto"],
+      ["**Behawioralna**", "potrzeby zakupowe – okazje i nawyki zakupowe"]
+    ] }] }
+  ],
+  q: [
+    { p: "Segmentacja według okazji i nawyków zakupowych to segmentacja:", o: ["Demograficzna", "Geograficzna", "Behawioralna", "Psychograficzna"], a: 2, e: "Behawioralna – potrzeby zakupowe, okazje i nawyki." },
+    { p: "Segmentacja psychograficzna opiera się na:", o: ["Wieku i płci", "Wartościach, potrzebach i osobowości (korzyściach poszukiwanych przez konsumentów)", "Regionie zamieszkania", "Liczbie zakupów"], a: 1, e: "Psychograficzna: percepcja, pamięć, emocje, motywacje, postawy, osobowość, wartości." }
+  ] },
+{ t: "Model VALS", short: "**VALS** łączy dwa wymiary: **typ motywacji** (zorientowani na **zasady**, na **status**, na **działanie**) i **status materialny** (wysoki – niski). Daje to 6 typów plus dwa skrajne: **Ludzie sukcesu** (bardzo wysoki status, łączą wszystkie motywacje) i **Zmagający się** (bardzo niski status, szukają najtańszego).",
+  cards: [
+    { t: "Typy VALS", src: "slajdy 12–16 (Stasiuk i Maison, 2014, s. 286–325)", b: [{ table: [
+      ["Motywacja", "Wysoki status materialny", "Niski status materialny", "Zachowania konsumenckie"],
+      ["**Zasady**", "**Spełnieni** – wysoka pozycja, mało zainteresowani prestiżem i wizerunkiem; drogie produkty kupują dla **gwarancji jakości**", "**Konserwatyści** – mniej zamożni", "szukają **niezawodnych** produktów; marki **od dawna obecne** na rynku; **niechętnie zmieniają** przyzwyczajenia"],
+      ["**Status**", "**Zdobywcy** – nastawieni na sukces materialny i społeczny", "**Starający się** – dobra statusowe ważne, ale często brak pieniędzy → **kredyty konsumpcyjne, podróbki, życie ponad stan**", "marki **podkreślające pozycję**, rozpoznawane przez otoczenie i pożądane przez innych"],
+      ["**Działanie**", "**Poszukiwacze doświadczeń** – wrażenia, nowe doświadczenia, wyzwania, ryzyko", "**Praktyczni** – samowystarczalni, praktyczni, wiele zrobią sami; posiadanie i luksus nie robią wrażenia", "motywowani **wyrażaniem siebie**; optymistyczni wobec nowych możliwości; aktywności społeczne i fizyczne"]
+    ] }, { ul: [
+      "**Ludzie sukcesu** – bardzo wysoki status; stać ich na większość produktów; **łączą motywacje**: najwyższa jakość (zasady), wyrażanie osobowości i pozycji (status), otwartość na doświadczenia (działanie).",
+      "**Zmagający się** – bardzo niski status; szukają **najtańszych** produktów, wrażliwi na **przeceny i promocje**; motywacja oparta na potrzebach ma mniejsze znaczenie."
+    ] }, "Slajd odsyła też do „odniesień do JA” w literaturze (Stasiuk i Maison), których nie mamy."] }
+  ],
+  q: [
+    { p: "Kredyty konsumpcyjne, podróbki marek i życie ponad stan są typowe dla grupy VALS:", o: ["Zdobywcy", "Starający się", "Konserwatyści", "Praktyczni"], a: 1, e: "Starający się: motywacja statusowa przy niskich zasobach." },
+    { p: "Spełnieni w modelu VALS kupują drogie produkty, bo:", o: ["Chcą pokazać status", "Szukają gwarancji jakości", "Lubią ryzyko", "Chcą się wyróżnić"], a: 1, e: "Spełnieni (zasady, wysoki status) – mało interesuje ich prestiż, ważna gwarancja jakości." },
+    { p: "Która grupa VALS łączy motywacje zasad, statusu i działania?", o: ["Ludzie sukcesu", "Zmagający się", "Poszukiwacze doświadczeń", "Zdobywcy"], a: 0, e: "Ludzie sukcesu – bardzo wysoki status, łączą wszystkie motywacje." },
+    { p: "Grupa ceniąca samowystarczalność, na której luksus nie robi wrażenia, to:", o: ["Praktyczni", "Konserwatyści", "Spełnieni", "Starający się"], a: 0, e: "Praktyczni – orientacja na działanie, niższe zasoby." }
+  ] },
+{ t: "Osobowość a wybór marki: podobieństwo czy uzupełnianie", short: "Już **Evans (1959)** szukał związku osobowości z wyborem marki samochodu (**Ford vs Chevrolet**). Cel marketingu: stworzyć **wizerunek marki** odpowiadający charakterystyce konsumentów. Możliwe są dwie strategie: **podobieństwo** (marka ma takie cechy jak konsument) i **uzupełnianie** (marka **kompensuje brak** cech u konsumenta, „uwodzi” go).",
+  cards: [
+    { t: "Evans (1959) i dwie strategie", src: "slajd 17", b: [
+      { table: [
+        ["Właściciele Chevroleta", "Właściciele Forda"],
+        ["konserwatywni, zapobiegliwi, wrażliwi na prestiż", "niezależni, impulsywni, męscy, pewni siebie"]
+      ] },
+      { table: [
+        ["Podobieństwo", "Uzupełnianie"],
+        ["marka ma takie cechy jak konsument", "marka kompensuje brak danych cech u konsumenta; marka „uwodzi” konsumenta"]
+      ] },
+      "To samo pytanie wraca przy osobowości marki (J. Aaker) – zob. notatkę „Organizacja jako marka”."
+    ] }
+  ],
+  q: [
+    { p: "Strategia, w której marka kompensuje brak cech u konsumenta, to:", o: ["Podobieństwo", "Uzupełnianie", "Mikrotargetowanie", "Segmentacja geograficzna"], a: 1, e: "Uzupełnianie – marka „uwodzi” konsumenta cechami, których mu brakuje." },
+    { p: "Według Evansa (1959) właściciele Forda byli opisywani jako:", o: ["Konserwatywni i zapobiegliwi", "Niezależni, impulsywni, pewni siebie", "Wrażliwi na prestiż", "Neurotyczni"], a: 1, e: "Ford – niezależni, impulsywni, męscy, pewni siebie; Chevrolet – konserwatywni, zapobiegliwi, wrażliwi na prestiż." }
+  ] },
+{ t: "Teoretyczne podstawy profilowania reklam według osobowości", short: "Dlaczego osobowość ma znaczenie w odbiorze reklam? **Cechy osobowości regulują zachowanie i spostrzeganie** (Kelly, 1955), **procesy osobowościowe pośredniczą w spostrzeganiu** (Bruner, 1978), a różnice indywidualne mają **podłoże biologiczne** i wpływają na reakcje fizjologiczne i behawioralne (Hettema i in., 2000; Eysenck, Gray, Zuckerman, Strelau). Mechanizmy skuteczności dopasowanych reklam opisują **teoria zgodności** (congruence) i **self-referencing**.",
+  cards: [
+    { t: "Właściwości podmiotu a odbiór bodźców złożonych", src: "slajd 19", b: [{ ul: [
+      "**Cechy osobowości** – regulator zachowania i spostrzegania rzeczywistości (por. **Kelly, 1955**).",
+      "Procesy osobowościowe to **zmienne pośredniczące** niezbędne dla teorii spostrzegania (**Bruner, 1978**).",
+      "Różnice indywidualne wpływają na reagowanie na poziomie **fizjologicznym i behawioralnym**; u podłoża są uwarunkowania biologiczne (**Hettema, Leidelmeijer i Geenen, 2000**).",
+      "Rola hormonów, neuroprzekaźników, OUN i AUN w opisie ekstrawersji, neurotyczności, lęku, reaktywności, zapotrzebowania na stymulację (Eysenck, 1970; Gray, 1987; Zuckerman, 1991; Strelau, 2002)."
+    ] }] },
+    { t: "Osobowość jako filtr: zgodność i odniesienie do Ja", src: "slajdy o badaniu 2026; ICORIA 2026", b: [
+      "Schemat: reklama profilowana (przez AI) → **Wielka Piątka jako filtr przetwarzania** → **odniesienia do JA** (większe znaczenie i zaangażowanie) → **ocena reklamy**. Hasła: **congruence theory, self-referencing, microtargeting**.",
+      { ul: [
+        "**Teoria zgodności**: im bardziej bodziec zgodny z obrazem siebie, tym bardziej wydaje się **istotny**.",
+        "Ludzie poświęcają **więcej uwagi i wysiłku** reklamie zgodnej z ich **schematami Ja** (Wheeler, Petty i Bizer, 2005).",
+        "Lepiej **pamiętają** informacje rozpoznane jako związane z nimi – dzięki **głębszemu przetwarzaniu** (Maslowska i in., 2016).",
+        "**Odniesienie do Ja** zwiększa intencję kliknięcia i pozytywne postawy wobec reklamy (De Keyzer i in., 2015)."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Kto uznał procesy osobowościowe za zmienne pośredniczące niezbędne w teorii spostrzegania?", o: ["Kelly (1955)", "Bruner (1978)", "Evans (1959)", "Eysenck (1970)"], a: 1, e: "Bruner; Kelly – cechy jako regulator zachowania i spostrzegania." },
+    { p: "Dlaczego reklama zgodna z obrazem siebie jest lepiej zapamiętywana?", o: ["Bo jest krótsza", "Bo informacje związane z Ja są głębiej przetwarzane", "Bo wywołuje lęk", "Bo ma disclosure"], a: 1, e: "Self-referencing → głębsze przetwarzanie → lepsza pamięć." }
+  ] },
+{ t: "Wielka Piątka: na co reagują poszczególne cechy", short: "Każda cecha Wielkiej Piątki ma inny **styl przetwarzania informacji** i inne **bodźce, na które jest wrażliwa**. To kluczowe zagadnienie egzaminu („proszę uważnie przestudiować!!”). Np. **sumienni** mają rozbudowaną wiedzę finansową i reagują na **ceny i rabaty**, **neurotyczni** na **ryzyko straty**, **ekstrawertycy** na **bodźce społeczne i nagrody**.",
+  cards: [
+    { t: "Charakterystyka cech i przetwarzanie informacji", src: "slajdy 27–28 (Costa i McCrae, 1992; Szymura i Nęcka, 1998 i in.)", b: [{ table: [
+      ["Cecha", "Charakterystyka", "Przetwarzanie informacji"],
+      ["**Ekstrawersja**", "towarzyskość, spontaniczność, ekspresyjność, wesołość, asertywność, poszukiwanie doznań", "jednoczesne przechowywanie i przetwarzanie **wielu informacji**"],
+      ["**Neurotyczność**", "niestabilność emocjonalna, podatność na stres, przewidywanie zagrożeń, nieprzystosowawcze radzenie sobie", "**wolniejsze** przetwarzanie, dłuższa detekcja pod obciążeniem; **selektywna uwaga na informacje negatywne**"],
+      ["**Otwartość**", "kreatywność, wyobraźnia, oryginalność, wrażliwość estetyczna, potrzeba różnorodności, **niska potrzeba domknięcia**, preferencja nowości", "jednoczesne przechowywanie i przetwarzanie wielu informacji"],
+      ["**Sumienność**", "preferencja struktury, wytrwałość, uporządkowane dążenie do celu, długoterminowe planowanie, etyka pracy", "selektywna uwaga na informacje **związane z celem**"],
+      ["**Ugodowość**", "zaufanie, ciepło, szczodrość, prostolinijność, altruizm, opiekuńczość, współpraca", "**rozszerzone przetwarzanie bodźców prospołecznych**"]
+    ] }] },
+    { t: "Kryteria: co przyciąga uwagę (wyniki badania na wykładzie)", src: "slajdy 29–38", b: [{ table: [
+      ["Cecha", "Na co reaguje", "Przykłady odwołań w reklamie", "Kolory"],
+      ["**Ekstrawersja**", "**bodźce społeczne**, **pozytywne emocje**, **wrażliwość na nagrody**", "dwie celebrytki, kobiety bawiące się na zakupach, uśmiechy; „Sprawdź superokazje”, „Weź udział w grze o kasę”", "niebieski, różowy (magenta), pomarańczowy, biały, fioletowy"],
+      ["**Neurotyczność**", "zmartwienie, niepewność, niepokój, **nietolerancja niepewności**, **wrażliwość na stratę i niedobór**", "dostrzeganie słowa „relaks”; „**Nie przegap** takiej okazji”; **koty**", "szary, lawendowy, biały, czarny, niebieski"],
+      ["**Otwartość**", "innowacyjność, kreatywność, różnorodność, fantazja, nowość, tolerancja wieloznaczności", "„Wybieraj co lubisz, urządzaj jak chcesz”, „Sięgnij w górę po marzenia”, „ciekawa lampa”", "niebieski, biały"],
+      ["**Sumienność**", "**korzyści**, zajmowanie się istotnymi informacjami (ignorowanie nieistotnych), cele, osiągnięcia, efektywność, porządek", "„**Rabaty do 30%** na wszystko; 30 rat 0%”, „Osiągniesz swoje cele”", "czerwony, żółty, biały"],
+      ["**Ugodowość**", "wspólne cele, harmonia, współpraca, prospołeczne uczucia, ciepło, opieka, troska", "kobieta z ręką na ramieniu chłopca; mama i córka czytające; rodzina", "różowy, beżowy, rudy, brązowy, niebieski"]
+    ] }, "Lista egzaminacyjna dodaje: **sumienni mają rozbudowaną wiedzę finansową** i są wrażliwi na bodźce z **cenami, rabatami** itp."] },
+    { t: "Badanie: reklamy dopasowane do Wielkiej Piątki (N = 308)", src: "slajdy 39–41", b: [
+      "Cel: czy odwołania do cech przyciągają uwagę i są dobrze zapamiętywane; jakie treści są **perswazyjne** dla danej cechy. **N = 308**, wiek 26–40. Procedura: 5 reklam (po 15 s, biała plansza 30 s, „wypisz, co pamiętasz” 1 min, ocena na skalach), potem kwestionariusz Wielkiej Piątki.",
+      "Korelacje cechy z oceną dopasowanej reklamy: **ekstrawersja r = 0,218**, **neurotyczność r = 0,197**, **otwartość r = 0,192**, **sumienność r = 0,219** (wszystkie p < 0,01), **ugodowość r = 0,049** (nieistotna).",
+      "Wnioski: reklamy dopasowane do cech **bardziej się podobają**; osoby o wysokim i niskim natężeniu cech różnią się tym, **co przypominają** z reklam → dopasowanie może **zwiększyć skuteczność kampanii**."
+    ] },
+    { t: "Przegląd badań: osobowość a reakcje na reklamę", src: "materiały uzupełniające", b: [{ ul: [
+      "**Sumienność** – pozytywny stosunek do reklam **informacyjnych**; **otwartość** – do reklam **doświadczeniowych** (transformational) (Sharma, 2016).",
+      "**Potrzeba poznania** → głębsze przepracowanie reklam, zwłaszcza o ciepłym zabarwieniu (Lee, 2006).",
+      "**Lęk** konsumentów a reakcje na reklamy odwołujące się do **strachu** (Krisjanous i in., 2013).",
+      "Dodanie zmiennych osobowościowych do segmentacji demograficznej i psychograficznej zwiększyło wyjaśnioną wariancję **o 60%** (Sandy, Gosling i Durant, 2013).",
+      "eBay: **otwartość** przewiduje zakup przy **wysokich** cenach, **neurotyczność** przy **niskich** (Chou i in., 2013)."
+    ] }] }
+  ],
+  q: [
+    { p: "Reklama „Rabaty do 30% na wszystko; 30 rat 0%” jest dopasowana do cechy:", o: ["Ekstrawersji", "Neurotyczności", "Sumienności", "Ugodowości"], a: 2, e: "Sumienni: korzyści, istotne informacje, ceny i rabaty; rozbudowana wiedza finansowa." },
+    { p: "Hasło „Nie przegap takiej okazji” odwołuje się do wrażliwości na stratę, typowej dla:", o: ["Neurotyczności", "Otwartości", "Ugodowości", "Sumienności"], a: 0, e: "Neurotyczność: niepewność, wrażliwość na stratę i niedobór." },
+    { p: "Która cecha wiąże się z selektywną uwagą na informacje negatywne?", o: ["Ekstrawersja", "Neurotyczność", "Otwartość", "Ugodowość"], a: 1, e: "Neurotyczność: wolniejsze przetwarzanie, uwaga na informacje negatywne." },
+    { p: "Ekstrawertycy w reklamie reagują przede wszystkim na:", o: ["Bodźce społeczne, pozytywne emocje i nagrody", "Ceny i rabaty", "Koty i słowo „relaks”", "Obrazy rodziny i troski"], a: 0, e: "Ekstrawersja: stymulacja społeczna, pozytywne emocje, wrażliwość na nagrody." },
+    { p: "Dla której cechy w badaniu N = 308 korelacja z oceną dopasowanej reklamy była nieistotna?", o: ["Sumienności", "Ekstrawersji", "Ugodowości", "Otwartości"], a: 2, e: "Ugodowość r = 0,049; pozostałe ok. 0,19–0,22, p < 0,01." },
+    { p: "Ugodowość wiąże się z:", o: ["Rozszerzonym przetwarzaniem bodźców prospołecznych", "Niską potrzebą domknięcia", "Wrażliwością na nagrody", "Preferencją struktury"], a: 0, e: "Ugodowi: wspólne cele, harmonia, troska; rozszerzone przetwarzanie bodźców prospołecznych." }
+  ] },
+{ t: "Big Data i ślady cyfrowe: przewidywanie osobowości", short: "**Kosiński i Stillwell** (myPersonality + Facebook, dane od **17 mln** użytkowników) pokazali, że z **Big Data** i algorytmów można wnioskować o osobowości. Podobnie z zachowań na **smartfonie** (badania ze Spicy Mobile): np. **sumienni** mają **wyżej naładowaną baterię**, **więcej wolnej pamięci** i **mniej aplikacji**.",
+  cards: [
+    { t: "Zachowania na smartfonie a osobowość", src: "slajdy 22–26 + uzupełniające", b: [
+      "Mierzone zachowania: liczba i kategorie aplikacji, czas w aplikacji, poziom i częstość ładowania baterii, liczba wyszukiwanych haseł, geolokalizacja, słuchawki, pamięć, czas w internecie, model telefonu.",
+      { ul: [
+        "Wysoka **sumienność, introwersja, neurotyczność** → **wysoki poziom naładowania baterii** (sumienność r = 0,08, p = 0,01; ekstrawersja r = −0,08; rezyliencja r = −0,08; n = 914).",
+        "Wysoka **sumienność**, niska **otwartość** (oryginalność) → **dużo wolnej pamięci**.",
+        "Wysoka **sumienność** → **mniej aplikacji** (r = −0,09).",
+        "Niższa **ugodowość** → więcej fraz wpisywanych w wyszukiwarkę.",
+        "Sposób poruszania się – brak istotnych wyników (dane z lockdownu).",
+        "Z badań innych autorów: wskaźniki mobilności przewidują **neurotyczność** (De Montjoye i in., 2013); niska ugodowość → częstsze granie (Phillips i in., 2006); ekstrawersja → więcej SMS-ów (Lee i in., 2014)."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Który wynik dotyczy osób o wysokiej sumienności?", o: ["Więcej aplikacji na telefonie", "Niski poziom naładowania baterii", "Wyższy poziom naładowania baterii i mniej aplikacji", "Więcej fraz w wyszukiwarce"], a: 2, e: "Sumienność: wyżej naładowana bateria, więcej wolnej pamięci, mniej aplikacji." },
+    { p: "Kosiński i Stillwell wykorzystali dane z:", o: ["Instagrama", "myPersonality i Facebooka", "Smartfonów Nokia", "eBaya"], a: 1, e: "myPersonality + Facebook, ok. 17 mln użytkowników." }
+  ] },
+{ t: "Mikrotargetowanie: korzyści i zagrożenia", short: "**Mikrotargetowanie** to precyzyjne dopasowanie przekazu do konkretnej osoby na podstawie jej zachowań i zainteresowań; jest **przeciwieństwem kampanii ATL** (masowych). Bywa **kilkunastokrotnie skuteczniejsze** niż reklama według kryteriów demograficznych. **Korzyści**: reklamy lepiej dopasowane, mniej chaosu, większa skuteczność. **Zagrożenia**: manipulacja potrzebami **bez udziału świadomości**, nieuczciwe praktyki (**Cambridge Analytica**), wykorzystywanie śladów cyfrowych bez zgody.",
+  cards: [
+    { t: "Definicja i działanie", src: "slajdy uzupełniające (adnext.pl)", b: [{ ul: [
+      "Precyzyjne dobranie **indywidualnego przekazu** do określonej osoby na podstawie analizy zachowań i zainteresowań, by osiągnąć jak największą efektywność.",
+      "Uwzględnia zachowania odbiorców, potrzeby, oczekiwania i **zachowania konsumenckie** → **przeciwieństwo kampanii ATL** (Above The Line), wysyłanych przez mass media do odbiorcy masowego.",
+      "Skuteczność może być **nawet kilkunastokrotnie większa** niż reklam według kryteriów demograficznych.",
+      "Media społecznościowe pozwalają wybierać odbiorców po demografii, ulubionych profilach, zainteresowaniach i zachowaniach (mikrogrupy). Trzeba „mówić językiem grupy” (dialekty, socjolekty, profesjolekty) i dbać o ładunek emocjonalny."
+    ] }] },
+    { t: "Kontrowersje profilowania reklam", src: "slajd 42 (Stephens-Davidowitz, 2019)", b: [{ table: [
+      ["Korzyści", "Zagrożenia"],
+      ["reklamy **lepiej dopasowane do potrzeb**, przyjazne konsumentowi; **mniejszy chaos i zgiełk reklamowy**; uniknięcie nadmiaru reklam = uniknięcie **dezorientacji konsumenckiej** (consumer confusion); większa skuteczność = **zysk dla marki**", "**manipulacja potrzebami** konsumenta **bez udziału jego świadomości**; **nieuczciwe praktyki** (Facebook) – profilowanie bez wiedzy użytkownika (**afera Cambridge Analytica**); wykorzystywanie **śladów cyfrowych** bez świadomego udziału użytkownika"]
+    ] }] }
+  ],
+  q: [
+    { p: "Mikrotargetowanie jest przeciwieństwem:", o: ["Segmentacji psychograficznej", "Kampanii ATL (masowych)", "Reklamy natywnej", "Co-brandingu"], a: 1, e: "ATL – przekaz masowy przez mass media; mikrotargetowanie – przekaz indywidualny." },
+    { p: "Które zjawisko slajdy podają jako korzyść profilowania reklam?", o: ["Manipulacja bez udziału świadomości", "Uniknięcie dezorientacji konsumenckiej (consumer confusion)", "Wykorzystywanie śladów cyfrowych bez zgody", "Cambridge Analytica"], a: 1, e: "Mniej reklam i mniej chaosu = mniej dezorientacji. Pozostałe to zagrożenia." }
+  ] },
+{ t: "Reklamy tworzone przez AI, disclosure i wiedza o perswazji", short: "Reklamy AI profilowane według osobowości budzą pytania o **zaufanie** i **etykę**. Rozwiązaniem może być **disclosure** (komunikat ujawniający), ale badania są **niejednoznaczne**. W badaniu **Grochowskiej, Kłosa i Pałki (2026; N = 344)** disclosure **obniżało oceny reklam**, **osłabiało efekty pojedynczych cech**, ale **wzmacniało efekt osobowości jako całości** (większa czujność). **Wiedza o perswazji** przewidywała ocenę reklam **silniej niż osobowość**.",
+  cards: [
+    { t: "Disclosure – stan badań", src: "slajdy 43–44", b: [{ ul: [
+      "Reklamy AI budzą u wielu konsumentów **dyskomfort lub podejrzenia** co do wiarygodności (Campbell, 2023); konsumenci **nie są świadomi** mechanizmów percepcji reklam (Wu i in., 2024).",
+      "Z jednej strony **dyskomfort** z powodu zbierania i ujawniania danych (Boerman i in., 2017), z drugiej spersonalizowane treści **poprawiają** postawy i zachowania (Tucker, 2014; Aguirre i in., 2015).",
+      "**Lefkeli i in. (2024)**: mniejsze zaufanie do marek ujawniających użycie AI (poczucie wykorzystania); łagodzi to przejrzystość co do ograniczonego dostępu AI do danych.",
+      "Metaanaliza **Eisend i in. (2020)**: wyniki niejednoznaczne. Ludzie poświęcą część prywatności, jeśli korzyści przewyższają koszty.",
+      "Disclosure jest **etycznie ważne** i często **wymagane prawnie** – reklama wprowadzająca w błąd może być nieetyczna i nielegalna (Karpinska-Krakowiak i Eisend, 2024).",
+      "Miary skuteczności disclosure: **przypominanie reklamy, ocena reklamy i marki, zamiar zakupu, zamiar udostępnienia**."
+    ] }] },
+    { t: "Wiedza o perswazji – kwestionariusz (Grochowska, Kalinowska, Kłos, Pałka, 2026)", src: "slajdy 45–46", b: [
+      "**Model wiedzy o perswazji** (Friestad i Wright, 1994): konsument rozpoznaje próbę perswazji → aktywacja wiedzy → bardziej **refleksyjna** ocena przekazu.",
+      "Pierwotnie **7 obszarów**: (1) sceptycyzm wobec reklamy, (2) rozumienie taktyk perswazyjnych, (3) rozumienie intencji sprzedażowych, (4) świadomość skuteczności reklamy, (5) lubienie reklam, (6) rozpoznawanie reklam AI i zaufanie do nich, (7) świadomość dopasowania treści do konsumenta.",
+      "64 stwierdzenia, **N = 545** (próba amerykańska) → **3 czynniki**: **świadomość perswazyjności marki** (α = 0,87), **krytycyzm wobec dopasowania reklam** (α = 0,90), **świadomość AI w reklamie / AI skepticism** (α = 0,84). Wniosek: wiedza o perswazji to **powiązany system przekonań**, a czynnik AI to **nowy komponent**."
+    ] },
+    { t: "Badanie ICORIA 2026: AI, Wielka Piątka i disclosure", src: "Grochowska, Kłos i Pałka (2026); slajdy 47–56", b: [
+      "**Metoda**: N = 344 (USA, 25–35 lat, Prolific); 5 reklam audio fikcyjnej kawy **Bean There**, każda dopasowana do jednej cechy; treść, muzyka i lektor z AI (**ChatGPT-4o, Suno AI, ElevenLabs**). Warunki: **disclosure** („This advertisement was created based on your personality profile by Artificial Intelligence”) vs **brak**. Pomiar: ocena reklam, **Mini-IPIP** (Wielka Piątka), kwestionariusz wiedzy o perswazji.",
+      "**Hipotezy**: H1 – są związki cech z oceną reklam profilowanych przez AI; H2 – disclosure modyfikuje te związki; RQ1 – jaka jest rola wiedzy o perswazji.",
+      { ol: [
+        "**Disclosure obniża ocenę reklam** (we wszystkich przypadkach oceny były niższe).",
+        "**Osobowość a ocena**: związki dodatnie dla **sumienności, ekstrawersji, ugodowości**, **ujemny dla neurotyczności**, **brak efektu dla otwartości** (H1 częściowo). Dla C, E i N związki dotyczyły **wszystkich** reklam, nie tylko dopasowanej. Ujemny wynik N: nowość reklamy AI może budzić **lęk przed nieznanym**.",
+        "**Disclosure osłabia efekty pojedynczych cech, ale wzmacnia efekt osobowości jako całości** (lepsze dopasowanie modeli: R² = 0,17 vs 0,12) i **zmniejsza zmienność ocen** → większa **czujność**. Metafora: bez disclosure cechy grają jak **soliści**, z disclosure jak **orkiestra z dyrygentem**.",
+        "**Wiedza o perswazji** silniej niż osobowość przewiduje ocenę reklam: z disclosure model wyjaśniał **67% wariancji** (R² = 0,67 vs 0,43 bez disclosure). Świadomość perswazyjności marki **podnosiła** ocenę (β = 0,32), świadomość AI (β = −0,25) i personalizacji (β = −0,32) **obniżały**. Bez disclosure świadomość AI przestaje mieć znaczenie."
+      ] },
+      "**Perspektywa marketingowa**: bez disclosure konsumenci przetwarzają reklamę **peryferycznie** (profilowanie skuteczniejsze); z disclosure przełączają się na przetwarzanie **centralne i krytyczne**, a ich reakcje są **stabilniejsze i bardziej przewidywalne**. **Perspektywa konsumenta**: osobowość jest stała, a **wiedzę o perswazji można rozwijać** – to najlepsza ochrona przed hiperpersonalizacją; **edukacja konsumentów** jest kluczem do kompetencji cyfrowych i autonomii."
+    ] }
+  ],
+  q: [
+    { p: "Jak disclosure wpływało na ocenę reklam w badaniu Grochowskiej i in. (2026)?", o: ["Podnosiło ją", "Obniżało ją", "Nie miało wpływu", "Podnosiło tylko u neurotycznych"], a: 1, e: "We wszystkich przypadkach oceny były niższe w warunku disclosure." },
+    { p: "Dla której cechy związek z oceną reklamy AI był ujemny?", o: ["Sumienności", "Ekstrawersji", "Neurotyczności", "Ugodowości"], a: 2, e: "Neurotyczność (–); otwartość bez efektu; C, E, A dodatnie." },
+    { p: "Co silniej przewidywało ocenę reklam niż osobowość?", o: ["Wiek", "Wiedza o perswazji", "Płeć", "Muzyka w reklamie"], a: 1, e: "Wiedza o perswazji; z disclosure model wyjaśniał 67% wariancji." },
+    { p: "Metafora orkiestry z dyrygentem opisuje, że disclosure:", o: ["Wzmacnia efekty pojedynczych cech", "Osłabia efekty pojedynczych cech, ale wzmacnia efekt osobowości jako całości", "Usuwa wpływ osobowości", "Zwiększa zmienność ocen"], a: 1, e: "Z disclosure cechy grają razem (orkiestra), oceny są mniej zróżnicowane, rośnie czujność." },
+    { p: "Ile czynników ma kwestionariusz wiedzy o perswazji po analizach (N = 545)?", o: ["2", "3", "5", "7"], a: 1, e: "7 obszarów teoretycznych → 3 czynniki: perswazyjność marki, krytycyzm wobec dopasowania, świadomość AI." },
+    { p: "Najlepszą ochroną przed hiperpersonalizacją według wniosków jest:", o: ["Wysoka sumienność", "Wiedza o mechanizmach perswazji", "Unikanie internetu", "Niska neurotyczność"], a: 1, e: "Osobowość jest stała, a wiedzę o perswazji można kształtować przez edukację." }
+  ] }
+],
+bib: [
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji. Wykład 2: Segmentacja rynku* [slajdy]. Uniwersytet SWPS.",
+  "Grochowska, A., Kłos, J., Pałka, W. (2026). *The effects of disclosure in advertisements created by AI and tailored to personality traits. The role of personality and persuasion knowledge* [manuskrypt, ICORIA 2026]. Uniwersytet SWPS, Poznań.",
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji – co trzeba wiedzieć na egzamin* [materiał dla studentów].",
+  "Literatura z sylabusa, której NIE ma w projekcie: Stasiuk, K., Maison, D. (2014). *Psychologia konsumenta*. Wydawnictwo Naukowe PWN (rozdz. 7.4).",
+  "Literatura uzupełniająca ze slajdów (nieobowiązkowa, brak w projekcie): Winter, S., Maslowska, E.H., Vos, A.L. (2020). The effects of trait-based personalization in social media advertising. *Computers in Human Behavior*, 106525; Stephens-Davidowitz, S. (2019). *Wszyscy kłamią*. Wydawnictwo Literackie."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

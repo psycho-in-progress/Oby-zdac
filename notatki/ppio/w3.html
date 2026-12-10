@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zachowania konsumenckie. Mechanizmy reklamy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Zachowania konsumenckie. Mechanizmy reklamy",
+eyebrow: "Psychologia pracy i organizacji · Wykład A. Grochowskiej 1/4",
+meta: ["Slajdy „Wykład 1” A. Grochowskiej (91 slajdów)", "sylabus: W3, cz. 1", "zagadnienie 1 z listy „Co trzeba wiedzieć na egzamin”"],
+notes: [
+  "Lista „Co trzeba wiedzieć na egzamin” każe przestudiować literaturę obowiązkową, a **tych lektur nie ma w projekcie**: Stasiuk i Maison (2014), rozdz. 1 (Ewolucja czy rewolucja – zmiany w rozumieniu zachowań konsumentów) i rozdz. 2 (badania marketingowe jako źródło wiedzy o konsumentach) oraz Doliński (2003), *Psychologiczne mechanizmy reklamy*, rozdz. 2 (slajdy podają też rozdz. 6). Punkt „Zachowania konsumenckie jako dziedzina badań naukowych” jest na egzamin **na podstawie literatury**, więc z samych slajdów go nie opracuję. Do szukania.",
+  "Część slajdów to zdjęcia reklam bez opisu (np. metafory wizualne, przykłady instynktów, reklamy natywne) – opisuję tylko to, co jest w tekście. Slajdy oznaczone jako „materiał uzupełniający” (badania co-brandingu, reklama natywna) zostawiłam, bo lista egzaminacyjna o nie pyta."
+],
+terms: [
+  ["Model EKB", "Model decyzji konsumenckich Engela, Kollata i Blackwella (1968): rozpoznanie problemu → poszukiwanie informacji → ocena opcji → decyzja zakupu → ocena postdecyzyjna."],
+  ["Heurystyka", "Myślenie „na skróty” – ekonomia poznawcza, proces adaptacyjny. W konsumpcji: reprezentatywności, dostępności, zakotwiczenia i dostosowania."],
+  ["Mapa konsensusu", "Wspólna dla wielu osób sieć abstrakcyjnych znaczeń kryjąca się za metaforą (Zaltman, 2003)."],
+  ["Iluzja odporności na reklamy", "Przekonanie, że media i reklama wpływają bardziej na innych niż na mnie (Duck i Mullin, 1995)."],
+  ["Współdzielona wartość marki", "Stopień, w jakim wiedza skojarzeniowa między markami jest powiązana, szeroko reprezentowana w społeczności i wpływa na reakcje na markę (Cornwell i in., ICORIA 2022)."]
+],
+sections: [
+{ t: "Racjonalny konsument? Model EKB", short: "Nawet „pierwszy lepszy” produkt konsument wybiera **z jakiegoś powodu** (Stasiuk i Maison, 2014). Klasyczny, **racjonalny** opis decyzji to **model EKB** (Engel, Kollat, Blackwell, 1968): pięć etapów od rozpoznania problemu do oceny po zakupie, za którymi stoją motywacja, percepcja, uczenie się, formowanie postawy i integracja informacji. Dalsza część wykładu pokazuje, że konsument bywa **nieracjonalny** (emocje, nieświadomość).",
+  cards: [
+    { t: "Etapy modelu EKB", src: "slajd 5", b: [{ table: [
+      ["Etap", "Proces psychologiczny", "Co się dzieje"],
+      ["1. Rozpoznanie problemu", "motywacja", "źródła wewnętrzne i zewnętrzne: wyczerpanie zapasów (FMCG), brak satysfakcji (chcę nowszy model), nowe potrzeby (zmiana sytuacji życiowej), otoczenie (inni mają)"],
+      ["2. Poszukiwanie informacji", "percepcja", "wewnętrzne: pamięć, wiedza o produktach; zewnętrzne: internet, źródła osobiste (znajomi, rodzina, influencerzy, WoM), publiczne (niezależne opinie), komercyjne (reklama)"],
+      ["3. Ocena opcji", "uczenie się, formowanie postawy", "postawy wobec opcji: cena, opinia o marce, pozycjonowanie marki → cechy istotne"],
+      ["4. Decyzja zakupu", "integracja informacji", "integracja → intencja zakupu → od intencji do zakupu: sytuacja w miejscu sprzedaży, działania konkurencji"],
+      ["5. Ocena postdecyzyjna", "", "satysfakcja z zakupu: oczekiwania przed zakupem, **dysonans pozakupowy**"]
+    ] }, "Cel całego procesu: **zaspokojenie wzbudzonej potrzeby**."] },
+    { t: "Pięć źródeł nieracjonalności (plan wykładu)", src: "slajd 6", b: [
+      "„Emocje – nieracjonalność – nieświadomość”:",
+      { ol: ["**A.** Heurystyki, automatyzmy", "**B.** Potrzeby, wartości, postawy – motywacja", "**C.** Postawy utajone – ukryta motywacja – metafory w reklamie", "**D.** Nastrój, emocje", "**E.** Cechy osobowości (rozwinięte w wykładzie o segmentacji)"] }
+    ] }
+  ],
+  q: [
+    { p: "Który etap modelu EKB następuje po poszukiwaniu informacji?", o: ["Rozpoznanie problemu", "Ocena opcji", "Decyzja zakupu", "Ocena postdecyzyjna"], a: 1, e: "Rozpoznanie problemu → poszukiwanie informacji → ocena opcji → decyzja → ocena postdecyzyjna." },
+    { p: "Dysonans pozakupowy w modelu EKB należy do etapu:", o: ["Oceny opcji", "Decyzji zakupu", "Oceny postdecyzyjnej", "Rozpoznania problemu"], a: 2, e: "Ocena postdecyzyjna: satysfakcja, oczekiwania, dysonans pozakupowy." },
+    { p: "Opinia influencera to w modelu EKB źródło informacji:", o: ["Wewnętrzne", "Zewnętrzne osobiste", "Zewnętrzne komercyjne", "Zewnętrzne publiczne"], a: 1, e: "Źródła osobiste: znajomi, rodzina, influencerzy, WoM. Reklama to źródło komercyjne." }
+  ] },
+{ t: "A. Heurystyki w zachowaniach konsumenckich", short: "Heurystyki to **myślenie na skróty**, czyli ekonomia poznawcza i proces **adaptacyjny**. Na egzamin trzeba znać **trzy heurystyki z prezentacji** i ich praktyczne zastosowania: **reprezentatywności**, **dostępności** oraz **zakotwiczenia i dostosowania**.",
+  cards: [
+    { t: "Trzy heurystyki i przykłady konsumenckie", src: "slajdy 8–10 (Kahneman, 2012; Kotler i Keller, 2006)", b: [{ table: [
+      ["Heurystyka", "Na czym polega", "Przykład ze slajdu"],
+      ["**Reprezentatywności**", "działanie na bazie oceny, w jakim stopniu sytuacja lub produkt są **podobne do innych przypadków**", "Znam i cenię szampony, balsamy i żele marki X. Potrzebuję odżywki → wybieram markę X"],
+      ["**Dostępności**", "przewidywania oparte na **szybkości i łatwości**, z jaką produkt przychodzi na myśl", "„Jeżeli telefon, to wybiorę markę…”"],
+      ["**Zakotwiczenia i dostosowania**", "najpierw **osąd**, potem **racjonalizacja** działania na podstawie dodatkowych informacji", "Zachęcono mnie do lodówki marki X. Po decyzji szukam argumentów, że to dobry produkt"]
+    ] }, "Wniosek ze slajdu: stąd **znaczenie komunikacji marketingowej** – to ona buduje podobieństwa (reprezentatywność) i łatwość przypominania (dostępność)."] }
+  ],
+  q: [
+    { p: "Konsument wybiera odżywkę marki X, bo zna i ceni jej szampony. To heurystyka:", o: ["Dostępności", "Reprezentatywności", "Zakotwiczenia i dostosowania", "Symulacji"], a: 1, e: "Ocena podobieństwa do innych przypadków = reprezentatywność." },
+    { p: "Najpierw decyzja, potem szukanie argumentów, że to dobry wybór, to heurystyka:", o: ["Reprezentatywności", "Dostępności", "Zakotwiczenia i dostosowania", "Afektu"], a: 2, e: "Osąd + racjonalizacja na podstawie dodatkowych informacji." },
+    { p: "Heurystyki według wykładu to:", o: ["Błędy, które zawsze szkodzą konsumentowi", "Ekonomia poznawcza – proces adaptacyjny", "Strategie wyłącznie marketerów", "Elementy modelu VALS"], a: 1, e: "Myślenie na skróty jest adaptacyjne (ekonomia poznawcza)." }
+  ] },
+{ t: "B. Motywacja: podejście ewolucyjne (etologia) w reklamie", short: "Marketing zaczyna się od ludzkich **potrzeb i pragnień** (Kotler). Przykładem podejścia do motywacji jest **etologia** (Lorenz, Tinbergen): **instynkt**, **wrodzony mechanizm wyzwalający**, **bodziec wyzwalający** i **zasada podwójnej kwantyfikacji**. Odwołania do instynktów są silne i niezawodne, ale **działają tylko przy dopasowaniu do produktu**.",
+  cards: [
+    { t: "Pojęcia etologii", src: "slajdy 12–15", b: [
+      { ul: [
+        "**Motywacja** (etologia) – gotowość do wykonania utrwalonego wzorca zachowania.",
+        "**Instynkt (popęd)** – biologicznie ukształtowany stereotypowy wzorzec zachowania oraz mechanizm energetyczny w jego zapleczu: **rodzicielski, rozrodczy, głodu**.",
+        "**Wrodzony mechanizm wyzwalający** – niewymagający uczenia się bodziec lub zespół bodźców; konieczny i wystarczający warunek zachowania instynktownego.",
+        "**Bodziec wyzwalający**: widok dziecka, partnera, jedzenia; kształt, barwa, zapach, kierunek ruchu.",
+        "**Etapy aktywności sterowanej instynktem**: (1) narastanie instynktu, (2) etap **apetytywny**, (3) etap **konsumacyjny**. Por. fluktuacja potrzeb (Murray), Id i Superego (Freud)."
+      ] }
+    ] },
+    { t: "Zasada podwójnej kwantyfikacji (Lorenz) w reklamie", src: "slajdy 16–19", b: [
+      "Zachowanie zależy **łącznie** od **siły popędu** i **siły bodźca wyzwalającego**; przy bardzo silnym popędzie może wystąpić **aktywność jałowa** (bez bodźca).",
+      { ul: [
+        "**Mały popęd + silny bodziec** → reklama musi „krzyczeć”: przekrzykiwanie się reklam i trafianie w pierwotne potrzeby (por. piramida Maslowa).",
+        "**Silny popęd** → bodziec (widok jedzenia) nie musi być silny; reklama odwołuje się wtedy do **innych potrzeb**, np. stowarzyszania się, które tworzą **fuzję** z głodem.",
+        "**Dwa bodźce wyzwalające** (np. instynkt głodu + rodzicielski; rodzicielski + potrzeba bezpieczeństwa) → **wzmocnienie siły działania** i doprowadzenie do zakupu."
+      ] }
+    ] },
+    { t: "Skuteczność i nieskuteczność odwołań do instynktów", src: "slajdy 20–22", b: [{ ul: [
+      "**Za**: instynkty (potrzeby pierwotne) opierają się na mechanizmach wrodzonych, więc ich **siła i niezawodność są duże**.",
+      "**Ale 1**: odwołanie musi być **dopasowane do produktu** (i do osób/obiektów w reklamie). Brak dopasowania → reklama **niespójna, nieskuteczna**; uwaga skupia się na przekazie, bez związku z marką.",
+      "**Ale 2**: konsumenci często potrzebują **bardziej wyrafinowanych przekazów** niż proste instynkty.",
+      "**Instynkt rozrodczy – „sex sells?”**: brak dopasowania produktu do przekazu → nieskuteczność; uwaga przyciągnięta do **bodźca seksualnego, a nie produktu**; **przesycenie** bodźcami seksualnymi."
+    ] }] }
+  ],
+  q: [
+    { p: "Zasada podwójnej kwantyfikacji Lorenza mówi, że zachowanie zależy od:", o: ["Ceny i jakości produktu", "Siły popędu i siły bodźca wyzwalającego", "Postawy i intencji", "Nastroju i pamięci"], a: 1, e: "Oba czynniki sumują się; przy silnym popędzie bodziec może być słabszy." },
+    { p: "Główny warunek skuteczności odwołań do instynktów w reklamie to:", o: ["Duża liczba bodźców seksualnych", "Dopasowanie odwołania do produktu", "Unikanie emocji", "Pokazywanie wyłącznie dzieci"], a: 1, e: "Bez dopasowania reklama jest niespójna i nieskuteczna, a uwaga trafia do bodźca, nie do marki." },
+    { p: "Połączenie w reklamie instynktu głodu i rodzicielskiego ma na celu:", o: ["Osłabienie przekazu", "Wzmocnienie siły działania przez dwa bodźce wyzwalające", "Uniknięcie dysonansu", "Segmentację demograficzną"], a: 1, e: "Dwa bodźce wyzwalające wzmacniają siłę działania prowadzącego do zakupu." }
+  ] },
+{ t: "C. Postawy utajone i metafory w reklamie", short: "Za **inicjację** działań odpowiada **nieświadomość**, a za ich **realizację** świadomość (Edelman i Tononi, 2000). Ukryte motywy ujawniają **testy projekcyjne** (przykład **Nescafe Instant**). **Metafory** pozwalają poznać procesy, których konsument nie wyrazi dosłownie, i szybko przekazać korzyści z produktu. Wspólne dla wielu osób sieci znaczeń to **mapy konsensusu** (Zaltman, 2003).",
+  cards: [
+    { t: "Nieświadome motywy i przykład Nescafe Instant", src: "slajdy 23–24 (Falkowski i Tyszka, 2009)", b: [
+      "Tło: Freud (Id, Ego, Superego – nieświadome motywy), **Murray** (potrzeby jawne i utajone, **Test Apercepcji Tematycznej**).",
+      { ol: [
+        "USA, lata 40.: wprowadzono łatwą w przygotowaniu kawę **Nescafe Instant** – słabo się sprzedawała.",
+        "W **ankietach** konsumentki mówiły, że ma **nieprzyjemny smak**.",
+        "**Test projekcyjny** (scharakteryzuj kobiety kupujące różne kawy): kupujące Nescafe Instant postrzegano jako **leniwe i niezorganizowane**.",
+        "Nowa strategia: **aktywna, zapracowana kobieta** dzięki kawie rozpuszczalnej ma więcej czasu na prace domowe → **sukces rynkowy**."
+      ] }
+    ] },
+    { t: "Metafory w reklamie i mapa konsensusu", src: "slajdy 25–29 (Zaltman, 2003)", b: [
+      { ul: [
+        "Metafory (szeroko: podobieństwa, analogie, alegorie, przysłowia) wyrażają **jedną myśl za pomocą innej**.",
+        "Pozwalają poznać procesy poznawcze **inne niż te, które konsument wyrazi dosłownie**, i ujawnić myśli, które dosłowny język wypacza.",
+        "**Ukierunkowują uwagę, wpływają na percepcję, nadają sens zjawiskom, wpływają na decyzje i działania** – dlatego trzeba badać metafory konsumentów.",
+        "Mają **podstawy neurologiczne** (Burgess i Chiarello, 1996).",
+        "**Metafora wizualna** w reklamie szybko i łatwo przekazuje **korzyści z zakupu**; są też metafory ukryte i modele mentalne w metaforach."
+      ] },
+      "**Mapa konsensusu**: metafory istnieją w mózgu nie jako słowa, lecz jako **sieci abstrakcyjnych znaczeń** w wyobraźni; gdy są wspólne dla wielu osób, to mapa konsensusu. Przykład: **Chevrolet = skała** → odporność na trudne warunki → niezawodny, mocny."
+    ] }
+  ],
+  notes: ["Lista egzaminacyjna pyta o „psychologiczne mechanizmy skuteczności” metafor. Na slajdach są one ujęte jak wyżej (kierowanie uwagą, percepcją, nadawanie sensu, wpływ na decyzje, szybki przekaz korzyści, wspólne mapy znaczeń); więcej może być u Dolińskiego (2003), którego nie mamy."],
+  q: [
+    { p: "Dlaczego ankieta zawiodła w badaniu Nescafe Instant?", o: ["Kawa naprawdę była niesmaczna", "Prawdziwy motyw (obraz kupującej jako leniwej) był nieświadomy i ujawnił go dopiero test projekcyjny", "Badano złą grupę", "Cena była za wysoka"], a: 1, e: "Deklarowany powód (smak) maskował ukryty motyw ujawniony testem projekcyjnym." },
+    { p: "Mapa konsensusu według Zaltmana to:", o: ["Ranking marek", "Wspólna dla wielu osób sieć abstrakcyjnych znaczeń kryjąca się za metaforą", "Mapa sklepów", "Skala postaw"], a: 1, e: "Metafory jako sieci abstrakcyjnych znaczeń; wspólne – to mapy konsensusu (np. Chevrolet = skała)." },
+    { p: "Według Edelmana i Tononiego za inicjację działań odpowiada:", o: ["Świadomość", "Nieświadomość", "Superego", "Pamięć robocza"], a: 1, e: "Nieświadomość inicjuje, świadomość realizuje." }
+  ] },
+{ t: "D. Nastrój i emocje", short: "**Nastrój działa jak wskazówka kontekstowa**: wiąże się z zapisem w pamięci i daje uprzywilejowany dostęp do wspomnień o **zgodnym zabarwieniu** (**przypominanie zgodne z nastrojem**, Bower). Nastrój **pozytywny** sprzyja perswazji, ryzyku, wydawaniu i zakupom impulsywnym, ale przetwarzanie jest **płytkie**; **negatywny** daje czujność i **głębokie** przetwarzanie. Dlatego dobry nastrój **nie zawsze** jest skuteczny.",
+  cards: [
+    { t: "Nastrój jako wskazówka – badania", src: "slajdy 31–33", b: [
+      { ul: [
+        "**Wskazówki kontekstowe** – elementy sytuacji uczenia się, które wiążą się z zapisem pamięciowym; nastrój też jest taką wskazówką.",
+        "**Bower – przypominanie zgodne z nastrojem**: osoby w nastroju pozytywnym identyfikowały się z wesołym bohaterem historii o tenisie, w negatywnym ze smutnym; w neutralnym nastroju przypominały cechy bohatera zgodnego z nastrojem z czasu czytania.",
+        "**Oatley i Jenkins (2003)**: nastroje to specyficzne sposoby organizacji mózgu, dające uprzywilejowany dostęp do wspomnień z tego samego stanu emocjonalnego.",
+        "**Conway (1990)**: wiele zdarzeń jest w pamięci **indeksowanych według emocji**; dostęp jest łatwiejszy w tym samym stanie.",
+        "**Isen i wsp. (1978)**: nastrój pozytywny vs neutralny, F(1,50) = 8,88; p = 0,006 (M = 6,01 vs 5,13) → **zadowolenie ma wysoce zgeneralizowany wpływ na organizację poznawczą**."
+      ] }
+    ] },
+    { t: "Konsekwencje dla marketingu", src: "slajdy 34–35", b: [
+      "**Nastrój pozytywny sprzyja**: uleganiu komunikatom perswazyjnym, decyzjom ryzykownym, wydawaniu większych sum, **zakupom impulsywnym** (np. świąteczne zakupy).",
+      { table: [
+        ["Nastrój pozytywny", "Nastrój negatywny"],
+        ["aktywizuje reprezentacje o pozytywnym zabarwieniu; elastyczność, twórczość, dużo skojarzeń; **szeroki obszar sieci umysłowej**, ale przetwarzanie **powierzchowne**", "aktywizuje reprezentacje negatywne; **duża czujność** w spostrzeganiu bodźców; **wąski obszar sieci**, przetwarzanie **głębokie**"]
+      ] },
+      "Źródła: Bower (1992); Schwarz i Clore (1988); Ashby, Isen i Turken (1999); Escalas i in. (2004). Odpowiedź na pytanie ze slajdu „czy pozytywny nastrój zawsze jest skuteczny?” – **nie**: zależy od tego, czy reklama ma działać przez szybkie skojarzenia, czy przez dokładną analizę."
+    ] }
+  ],
+  q: [
+    { p: "Przypominanie zgodne z nastrojem opisał:", o: ["Isen", "Bower", "Zaltman", "Lorenz"], a: 1, e: "Bower – nastrój jako wskazówka, identyfikacja z wesołym lub smutnym bohaterem." },
+    { p: "Nastrój negatywny według slajdów powoduje:", o: ["Szeroką aktywizację sieci i płytkie przetwarzanie", "Dużą czujność, wąską aktywizację sieci i głębokie przetwarzanie", "Więcej zakupów impulsywnych", "Większą podatność na perswazję"], a: 1, e: "Negatywny: czujność, wąsko, głęboko. Pozytywny: szeroko, twórczo, powierzchownie." },
+    { p: "Który efekt NIE jest przypisany nastrojowi pozytywnemu?", o: ["Uleganie perswazji", "Decyzje ryzykowne", "Głębokie przetwarzanie informacji", "Zakupy impulsywne"], a: 2, e: "Pozytywny nastrój daje przetwarzanie powierzchowne." }
+  ] },
+{ t: "E. Cechy osobowości jako filtr", short: "Na wybory konsumenckie wpływają różne **motywy i potrzeby**, **temperament, osobowość, wartości**, środowisko i czynniki sytuacyjne. Osobowość działa jak **filtr spostrzegania reklam** – to zagadnienie jest rozwinięte w wykładzie o **segmentacji rynku i mikrotargetowaniu**.",
+  cards: [
+    { t: "Odesłanie", src: "slajd 36", b: ["Zobacz notatkę „Segmentacja rynku” (Wielka Piątka, mikrotargetowanie, badanie AI i disclosure)."] }
+  ],
+  q: [] },
+{ t: "Skuteczność reklamy: od podejścia ekonomicznego do psychologicznego", short: "Fennis i Stroebe (2010) opisują pięć podejść do skuteczności reklamy: **naiwne**, **ekonomiczne**, **mediów**, **twórcze** i **psychologiczne**. Tylko psychologiczne bada działanie reklamy **na poziomie indywidualnym** – zależności między konkretnymi bodźcami w reklamie a reakcjami konsumentów.",
+  cards: [
+    { t: "Pięć podejść", src: "slajd 37 (Fennis i Stroebe, 2010)", b: [{ table: [
+      ["Podejście", "Kiedy reklama jest skuteczna?"],
+      ["**Naiwne**", "musi być skuteczna, bo jest wszechobecna, a nakłady są duże i rosną"],
+      ["**Ekonomiczne**", "dostrzega **korelację** wzrostu wydatków na reklamę ze wzrostem sprzedaży"],
+      ["**Mediów**", "im więcej konsumentów z grupy docelowej dotrze przekaz, tym większa skuteczność (ale: jaki jest wpływ tego, co dociera?)"],
+      ["**Twórcze**", "dobrze zrobiona i „kreatywna” (cokolwiek to znaczy); typowe dla agencji reklamowych"],
+      ["**Psychologiczne**", "działanie reklamy na **poziomie indywidualnym**: zależności między specyficznymi bodźcami w reklamie a indywidualnymi reakcjami konsumentów"]
+    ] }] }
+  ],
+  q: [
+    { p: "Które podejście do skuteczności reklamy jest typowe dla agencji reklamowych?", o: ["Ekonomiczne", "Mediów", "Twórcze", "Psychologiczne"], a: 2, e: "Twórcze – reklama dobrze zrobiona i kreatywna." },
+    { p: "Podejście psychologiczne bada skuteczność reklamy:", o: ["Przez zasięg kampanii", "Na poziomie indywidualnym: bodźce w reklamie → reakcje konsumenta", "Przez wydatki na reklamę", "Przez nagrody branżowe"], a: 1, e: "To jedyne podejście na poziomie indywidualnym." },
+    { p: "Korelacja między wydatkami na reklamę a sprzedażą to podstawa podejścia:", o: ["Naiwnego", "Ekonomicznego", "Mediów", "Twórczego"], a: 1, e: "Podejście ekonomiczne." }
+  ] },
+{ t: "Iluzja odporności na reklamy", short: "Ludzie sądzą, że media mają **większy wpływ na innych niż na nich samych** (Duck i Mullin, 1995) – to **asymetria w ocenianiu siebie i innych**. Źródła: chęć widzenia siebie lepszym i niezależnym (**samoocena**). Iluzję podtrzymują **racjonalizacja** („ja kupuję na spróbowanie”) i słaba **pamięć źródła informacji** (pamiętamy treść, a nie to, że pochodzi z reklamy).",
+  cards: [
+    { t: "Mechanizmy iluzji", src: "slajdy 38–42", b: [
+      { ul: [
+        "**Asymetria siebie i innych**: na zajęciach oceniano prawdopodobieństwo zdarzeń dla „przeciętnego studenta” i dla „ciebie” (dwója, miła niespodzianka, uczciwość, uleganie reklamie) – siebie oceniamy korzystniej.",
+        "**Duck i Mullin (1995)**: media wpływają bardziej na przekonania, postawy i zachowania innych niż nasze.",
+        "**Dlaczego?** Chcemy widzieć siebie lepszymi i wierzyć w pomyślną przyszłość; spostrzeganie siebie jako **niezależnego** umacnia **poczucie własnej wartości**. Przeceniamy zwłaszcza cechy **społecznie pożądane** (inteligencja, uczciwość) i stany najważniejsze (zdrowie, szczęśliwa rodzina).",
+        "**Racjonalizacja**: ONA „kupuje pod wpływem reklamy”, JA „kupuję na spróbowanie”.",
+        "**Pamięć informacji a pamięć źródła informacji** (Johnson, Hashtroudi i Lindsay, 1993 – *source monitoring*): pamiętamy informację, ale gubimy jej źródło (reklamę), więc uważamy ją za własną wiedzę."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Badania Ducka i Mullina (1995) pokazały, że ludzie sądzą, iż media:", o: ["Nie wpływają na nikogo", "Wpływają bardziej na innych niż na nich samych", "Wpływają bardziej na nich niż na innych", "Wpływają tylko na dzieci"], a: 1, e: "To asymetria w ocenianiu siebie i innych – iluzja odporności." },
+    { p: "Które zjawisko pamięciowe podtrzymuje iluzję odporności na reklamy?", o: ["Efekt świeżości", "Słaba pamięć źródła informacji", "Pamięć ikoniczna", "Efekt Stroopa"], a: 1, e: "Zapamiętujemy treść, a zapominamy, że pochodzi z reklamy (source monitoring)." },
+    { p: "„Ona kupuje pod wpływem reklamy, a ja na spróbowanie” to przykład:", o: ["Racjonalizacji", "Heurystyki dostępności", "Projekcji", "Mapy konsensusu"], a: 0, e: "Racjonalizacja własnego zachowania wspiera iluzję odporności." }
+  ] },
+{ t: "Reklama natywna", short: "**Reklama natywna** to płatna treść **wtopiona** w treść i styl medium, przez co odbiorca uważa, że do niego należy. Działa, bo jest **dopasowana i nieinwazyjna** i nie uruchamia **wiedzy o perswazji** (Friestad i Wright). **56%** osób nie rozpoznaje jej w mediach społecznościowych. **Rozpoznanie** obniża wiarygodność i nastawienie do marki, a **wraz ze wzrostem wiedzy o niej spada jej efektywność**. IAB wyróżnia **6 rodzajów**.",
+  cards: [
+    { t: "Definicje", src: "slajdy uzupełniające (Zarzosa i Fischbach, 2017)", b: [{ ul: [
+      "**FTC (2015)**: treść podobna do wiadomości, rozrywki, artykułów, recenzji i innych treści w mediach cyfrowych.",
+      "**IAB (2013)**: płatne reklamy tak spójne z treścią i układem strony i zgodne z zachowaniem platformy, że widz uważa, że **do niej należą**.",
+      "**Soat (2015)**: marka i wydawca są partnerami i publikują treści na platformie wydawcy.",
+      "**Laer i in. (2014)**: zawartość organiczna jest ukryta → większe prawdopodobieństwo **perswazji narracyjnej, a nie analitycznej**.",
+      "Def. encyklopedyczna: integralna część treści medialnej, maksymalnie zaadaptowana do stylistyki i standardów edytorskich; **nieinwazyjna**; „native” = spójność stylistyczna z medium."
+    ] }] },
+    { t: "Mechanizmy skuteczności – badania", src: "slajd uzupełniający", b: [{ ul: [
+      "Taktyka jest **nowa** → konsumenci nie znają jej „języka”.",
+      "**Model wiedzy o perswazji** (persuasion knowledge model) uruchamia się, gdy konsument **rozpozna** próbę perswazji; wtedy broni się wiedzą. Im większa wiedza o reklamie internetowej, tym mniejsza podatność (Zarzosa i Fischbach, 2017).",
+      "**56%** osób oglądających reklamy w social media **nie potrafi zdemaskować** reklam natywnych (Boerman i Kruikemeier, 2016); **ponad 30%** nigdy nie zauważyło oznaczenia (disclosure).",
+      "Rozpoznanie treści jako reklamy → **spadek wiarygodności**, **gorsze nastawienie do marki**, ale **większa intencja podzielenia się** (Wojdynski i Evans, 2016).",
+      "Skuteczna, bo **dopasowana i nieinwazyjna**; **wraz ze wzrostem wiedzy o niej spada jej efektywność**."
+    ] }] },
+    { t: "Rodzaje reklamy natywnej (IAB: 6 kategorii)", src: "slajd uzupełniający", b: [{ table: [
+      ["Rodzaj", "Opis"],
+      ["**In-feed ad units**", "treści między artykułami dziennikarskimi, tworzone z redakcją (np. sponsorowane artykuły Buzzfeed)"],
+      ["**Paid search units**", "promowane wyniki w wyszukiwarkach, oznaczone „reklama” lub innym kolorem"],
+      ["**Widżety rekomendujące**", "boksy „czytaj także”, „redakcja poleca” obok artykułu lub wideo"],
+      ["**Promowane listy produktów**", "w e-sklepach (Zalando, Amazon), niewyglądające na boks reklamowy"],
+      ["**In-ad (IAB standard)**", "standardowy banner/wideo, ale treścią i kolorystyką dopasowany do otoczenia"],
+      ["**Niestandardowe (custom)**", "wszystko inne, np. kampania GTA (1997) z prowokowaną debatą o bojkocie gry"]
+    ] }, "Inne przykłady: artykuł sponsorowany, content marketing, post sponsorowany, lokowanie produktu, tekst w książce lub gazecie. Wspólne: reklama natywna **nie może być irytująca**; krytycy mówią o oszukiwaniu użytkowników."] }
+  ],
+  q: [
+    { p: "Dlaczego reklama natywna jest skuteczna?", o: ["Bo jest głośna i wyraźna", "Bo jest dopasowana do medium i nieinwazyjna, więc nie uruchamia wiedzy o perswazji", "Bo zawsze ma oznaczenie", "Bo jest tania"], a: 1, e: "Wtopienie w treść utrudnia rozpoznanie perswazji." },
+    { p: "Co się dzieje, gdy konsument rozpozna treść jako reklamę natywną (Wojdynski i Evans, 2016)?", o: ["Rośnie wiarygodność", "Spada wiarygodność i nastawienie do marki, ale rośnie intencja podzielenia się", "Nic się nie zmienia", "Rośnie intencja zakupu"], a: 1, e: "Spadek wiarygodności i nastawienia, wzrost chęci udostępnienia." },
+    { p: "Jaki odsetek użytkowników social media nie potrafi zdemaskować reklam natywnych (Boerman i Kruikemeier, 2016)?", o: ["15%", "30%", "56%", "80%"], a: 2, e: "56%; ponad 30% nigdy nie zauważyło oznaczenia." },
+    { p: "Boksy „czytaj także” obok artykułu to rodzaj reklamy natywnej:", o: ["In-feed", "Widżety rekomendujące", "Paid search", "Custom"], a: 1, e: "Recommendation widgets." }
+  ] },
+{ t: "Influencerzy, celebryci i współdzielona wartość marki", short: "**Wartość marki** (D. Aaker, 1991) to aktywa i zobowiązania związane z marką, które dodają lub odejmują wartość produktu. Nowe podejście (Cornwell i in., ICORIA 2022): **platformy współpracy marek** (sponsoring, celebryci, influencerzy, lokowanie produktu, co-branding, **osoba jako marka**, marketing terytorialny) tworzą **współdzieloną wartość marki**. Mechanizm: **przenoszenie skojarzeń** w **sieciowych modelach pamięci**.",
+  cards: [
+    { t: "Platformy współpracy marek", src: "slajdy 43–51", b: [
+      "**Aaker (1991)**: „zestaw aktywów i zobowiązań marki (cech, właściwości) powiązanych z marką, jej nazwą i symbolem, które **dodają lub odejmują wartość** dostarczaną przez produkt lub usługę”.",
+      "Platformy współpracy tworzące wspólną wartość marki (Cornwell, Humphreys i Kwon, ICORIA 2022): **sponsoring**, **udział celebrytów** (celebrity endorsement), **influencer marketing**, **lokowanie produktu**, **co-branding**, **człowiek jako marka** (human branding), **marketing terytorialny** (place branding). Na zajęciach pytanie przy każdej: **kto czerpie korzyści?** (np. Lewandowski, Kubacki).",
+      "**Współdzielona wartość marki** – stopień, w jakim **wiedza semantyczna/skojarzeniowa** między markami jest powiązana, szeroko reprezentowana w społeczności językowej i wpływa na reakcje na markę (oczekiwania, poglądy, decyzje)."
+    ] },
+    { t: "Sieciowe modele pamięci i przenoszenie skojarzeń", src: "slajdy 52–53 (Stocchi i in., 2017)", b: [
+      "Teoria: **sieć skojarzeniowa** z **różną siłą połączeń** (przykład: Coca-Cola – radość, ekscytacja, ale też: niezdrowa, chemia, trucizna, choroba).",
+      { ul: [
+        "**Sieci pamięciowe** → silne, liczne i pozytywne skojarzenia = **siła marki**.",
+        "**Przenoszenie skojarzeń** → możliwa **nieuczciwa konkurencja** (podpinanie się pod cudze skojarzenia).",
+        "**Wspólne skojarzenia** → **wzajemne wzmacnianie się** marek współpracujących.",
+        "Rozbudowywanie sieci skojarzeniowej w kampaniach a **świadomość konsumencka**."
+      ] }
+    ] },
+    { t: "Co-branding vs co-marketing i badania spójności marek", src: "materiał uzupełniający (Skotarczak, Płociennik, Grochowska, 2024; Jezierska, 2021)", b: [
+      { table: [
+        ["Co-branding", "Co-marketing"],
+        ["współpraca łącząca potencjał dwóch marek (wspólne cele i wartości), gdy **powstaje produkt** świadczący o tożsamości obu (np. balsam do ust Bonne Belle × Dr Pepper; ONLYBIO × E.Wedel)", "wspólne działania marketingowe dwóch marek, **bez nowego produktu** (np. Disney i Delta Airlines docierające do tych samych klientów)"]
+      ] },
+      { ul: [
+        "Współpraca wymaga **kontroli, czy korzystają obie strony** – służą temu badania oparte na sieciowych modelach pamięci.",
+        "Metoda: wolne skojarzenia (N = 15 na warunek) ważone kolejnością (**wskaźnik stabilności pozycji skojarzenia**, Szalay i Deese, 1978); podobieństwo liczone **modelem proporcji Tversky’ego (1977)**: wspólne skojarzenia / (wspólne + α·tylko A + β·tylko B).",
+        "Przykład (indeksy podobieństwa): **Iga Świątek solo × Oshee solo = 0,32**, **Iga solo × Lancôme solo = 0,16**. Po wspólnej reklamie skojarzenia się przenoszą (np. „oshee” pojawia się w skojarzeniach do Igi): Iga solo × Iga w reklamie z Oshee = 0,37, Iga solo × Iga w reklamie z Lancôme = 0,49; obie marki w reklamie cross: Iga + Oshee = 0,513, Iga + Lancôme = 0,542.",
+        "**Jezierska (2021)**: reklama cross-marketingowa zmienia afekt wobec marki, np. Yes w reklamie z Semilac oceniana jako przyjemniejsza i radośniejsza (p = 0,001; 0,014), Wedel z Semilac – przyjemniejszy i bardziej tradycyjny; Semilac z Wedlem – mniej stabilny (p = 0,032).",
+        "Wnioski: **przeniesienie skojarzeń** między marką produktu a marką osoby znanej; trzeba **kontrolować siłę i rodzaj skojarzeń**; wizerunek buduje się skojarzeniami wzbudzanymi przez komunikację."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Czym różni się co-branding od co-marketingu?", o: ["Niczym", "W co-brandingu powstaje wspólny produkt, w co-marketingu tylko wspólne działania marketingowe", "Co-marketing dotyczy tylko celebrytów", "Co-branding nie wymaga wspólnych wartości"], a: 1, e: "Co-branding = nowy produkt świadczący o obu tożsamościach; co-marketing = wspólna komunikacja bez nowego produktu." },
+    { p: "Na jakiej teorii opiera się badanie spójności marek współpracujących?", o: ["Na modelu VALS", "Na sieciowych modelach pamięci (sieć skojarzeniowa)", "Na teorii perspektywy", "Na modelu EKB"], a: 1, e: "Przenoszenie skojarzeń i wspólne skojarzenia w sieci pamięciowej." },
+    { p: "Ryzykiem przenoszenia skojarzeń między markami według slajdów jest:", o: ["Nieuczciwa konkurencja", "Spadek ceny", "Dysonans pozakupowy", "Efekt Webera"], a: 0, e: "Przenoszenie skojarzeń może służyć nieuczciwej konkurencji." },
+    { p: "Kto zdefiniował wartość marki jako aktywa i zobowiązania, które dodają lub odejmują wartość produktu?", o: ["K.L. Keller", "D. Aaker (1991)", "J. Aaker (1997)", "Zaltman (2003)"], a: 1, e: "David Aaker (1991). Jennifer Aaker to osobowość marki." }
+  ] }
+],
+bib: [
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji. Wykład 1: Podstawowe kwestie definiowania i badania zachowań konsumenckich. Mechanizmy reklamy* [slajdy]. Uniwersytet SWPS.",
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji – co trzeba wiedzieć na egzamin* [materiał dla studentów].",
+  "Literatura z sylabusa, której NIE ma w projekcie: Stasiuk, K., Maison, D. (2014). *Psychologia konsumenta*. Wydawnictwo Naukowe PWN (rozdz. 1 i 2).",
+  "Doliński, D. (2003). *Psychologiczne mechanizmy reklamy*. GWP (rozdz. 2; slajdy podają też rozdz. 6) – brak w projekcie."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

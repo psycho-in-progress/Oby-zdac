@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postawy wobec pieniędzy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Postawy wobec pieniędzy",
+eyebrow: "Psychologia pracy i organizacji · Wykład A. Grochowskiej 4/4",
+meta: ["Slajdy „Wykład 4” A. Grochowskiej (65 slajdów)", "sylabus: W4, cz. 2", "zagadnienie 4 z listy egzaminacyjnej"],
+notes: [
+  "**Brakuje lektury obowiązkowej**: Gąsiorowska (2014), *Psychologiczne znaczenie pieniędzy*, rozdz. 2 i 3. Slajdy opierają się na wydaniu z 2017 r. tej samej autorki, więc treść jest bliska, ale książkę trzeba przeczytać. Do szukania.",
+  "Część „Liczby w decyzjach ekonomicznych. Ceny jako liczby. Wrażliwość cenowa” jest oznaczona jako **materiał uzupełniający** (Mackiewicz, 2012; Tyszka i Zaleśkiewicz, 2004 – tych tekstów też nie ma) i nie ma jej na liście egzaminacyjnej. Opisałam ją krótko na końcu."
+],
+terms: [
+  ["Postawy wobec pieniędzy", "Ogół względnie trwałych dyspozycji do oceniania pieniędzy i emocjonalnego reagowania na nie oraz towarzyszących im dyspozycji do zachowań związanych z pieniędzmi (Gąsiorowska, 2008)."],
+  ["Dualna natura pieniędzy", "Pieniądze jako narzędzie do kupowania (metafora narzędzia) i jako motywator, zachęta, wzmocnienie (metafora „narkotyku”)."],
+  ["Złudzenie pieniądza", "Skłonność do traktowania ceny nominalnej jako punktu odniesienia przy ocenie prawdziwej wartości towaru."],
+  ["Ja niezależne ≠ Ja współzależne", "Niezależne: wyjątkowość, odrębność, własne cele, samowystarczalność. Współzależne: relacje, współpraca, wspólne cele, dopasowanie (Markus i Kitayama, 1991)."],
+  ["Teoria opanowywania trwogi (TMT)", "Świadomość śmiertelności budzi lęk, przed którym chronią bufory: wartości kulturowe i religijne, samoocena, bliskie relacje (Greenberg, Pyszczynski i Solomon, 1986)."]
+],
+sections: [
+{ t: "Czym są pieniądze i skąd się wzięły", short: "Pieniądz to to, co **zwykle dajemy lub otrzymujemy** przy kupnie i sprzedaży. Ludzie widzą go **transakcyjnie** (regularny dochód) albo jako **aktywa** (majątek). Ekonomia wywodzi pieniądz z **wymiany** (zastąpił barter), antropologia z **religii** (ofiary, magiczne właściwości) i potrzeb **społecznych** (prezenty budujące relacje). Pieniądze mają **dualną naturę**: narzędzie i „narkotyk”.",
+  cards: [
+    { t: "Definicje i źródła pochodzenia", src: "slajdy 3–5 (Gąsiorowska, 2017)", b: [
+      "„Pieniądz jest tym, za co człowiek go dotychczas uważał – tym, co zwykle daje lub otrzymuje przy kupnie lub sprzedaży towarów, usług czy czegokolwiek innego.”",
+      { table: [
+        ["Podejście transakcyjne", "Podejście aktywów (majątku)"],
+        ["dochód lub przychód w regularnych jednostkach czasu", "posiadane dobra decydujące o bogactwie: pieniądze, obligacje, akcje, dzieła sztuki, nieruchomości"]
+      ] },
+      { ul: [
+        "**Ekonomiczne** źródło: wymiana – pieniądz zastąpił **barter** i ułatwił transakcje.",
+        "**Antropologiczne – religijne**: ofiary dla bogów w kulturach rolniczych → **magiczne właściwości** przedmiotów pełniących funkcję pieniądza (obrzędy pogrzebowe, opłaty za ceremonie) → komunikacja z bogami.",
+        "**Antropologiczne – społeczne**: potrzeby gromadzenia, posiadania i okazywania dóbr; prezenty podkreślające wagę sytuacji; **wymiana podarunków jako transakcja społeczna budująca relacje**."
+      ] }
+    ] },
+    { t: "Dualna natura pieniędzy", src: "slajd 6", b: [{ table: [
+      ["Metafora narzędzia", "Metafora „narkotyku”"],
+      ["pieniądze to narzędzie do kupowania rzeczy", "pieniądze to zachęta, podnieta, wzmocnienie – **motywator**"]
+    ] }] }
+  ],
+  q: [
+    { p: "W podejściu aktywów pieniądz to:", o: ["Regularny dochód", "Posiadane dobra decydujące o bogactwie", "Środek wymiany barterowej", "Ofiara dla bogów"], a: 1, e: "Transakcyjne = dochód w jednostkach czasu; aktywów = majątek (pieniądze, akcje, nieruchomości…)." },
+    { p: "Metafora „narkotyku” opisuje pieniądze jako:", o: ["Narzędzie do kupowania", "Motywator, zachętę, wzmocnienie", "Źródło zła", "Środek przechowywania wartości"], a: 1, e: "Dualna natura: narzędzie vs motywator." }
+  ] },
+{ t: "Percepcja pieniądza: emocje i procesy poznawcze", short: "Spostrzeganie pieniędzy zależy od **potrzeb**: monety wydają się **większe** niż krążki tej samej wielkości, zwłaszcza **dzieciom z rodzin ubogich**; biedniejsze kraje produkują **większe monety**. Poznawczo działa **złudzenie pieniądza**: wartość nominalną traktujemy jak realną.",
+  cards: [
+    { t: "Procesy emocjonalne", src: "slajdy 8–9 (Tyszka i Zaleśkiewicz, 2004)", b: [{ ul: [
+      "Dopasowywanie **monet vs tekturowych krążków** do kręgów: monety spostrzegane jako **większe** niż odpowiadające im krążki; **dzieci z rodzin ubogich** przeceniały wielkość monet bardziej.",
+      "48 krajów: korelacja **PKB a średnia wielkość monet = −0,19**; PKB a wielkość **najmniejszej** monety = **−0,25** → ludzie z biedniejszych państw (silniejsza potrzeba pieniędzy) produkują **większe monety**."
+    ] }] },
+    { t: "Procesy poznawcze: złudzenie pieniądza", src: "slajd 10", b: [
+      "Wartości **nominalne** utożsamiamy z **realnymi**. Przykład: kufel piwa za 12 zł vs za 3,20 euro – 3,20 euro wydaje się tanie, choć przy kursie 4,50 zł to **14,40 zł**."
+    ] }
+  ],
+  q: [
+    { p: "Kto najbardziej przeceniał wielkość monet?", o: ["Dorośli z bogatych rodzin", "Dzieci z rodzin ubogich", "Ekonomiści", "Osoby starsze"], a: 1, e: "Silniejsza potrzeba pieniędzy → większa przecenianie ich wielkości." },
+    { p: "Korelacja między PKB kraju a wielkością najmniejszej monety wynosiła:", o: ["+0,25", "−0,25", "−0,19", "0"], a: 1, e: "PKB a średnia wielkość monet −0,19; a najmniejsza moneta −0,25." },
+    { p: "Złudzenie pieniądza polega na:", o: ["Przecenianiu wielkości monet", "Traktowaniu ceny nominalnej jako punktu odniesienia przy ocenie wartości", "Niechęci do kredytów", "Preferowaniu gotówki"], a: 1, e: "Wartości nominalne utożsamiane z realnymi." }
+  ] },
+{ t: "Psychologiczne i symboliczne znaczenie pieniędzy", short: "Pieniądze **wspomagają relacje**, służą **wymianie społecznej** i komunikowaniu treści; przypisujemy im moc zdobywania **akceptacji, prestiżu, wolności, miłości, bezpieczeństwa, władzy**. Mają znaczenie **symboliczne**: poczucie **nieśmiertelności**, wskaźnik siły i kontroli; służą **kompensacji braków w samoocenie**, radzeniu sobie z **odrzuceniem** i z **trwogą egzystencjalną**. Podejście do pieniędzy bywa **nieracjonalne**.",
+  cards: [
+    { t: "Funkcje psychologiczne pieniędzy", src: "slajdy 12–14 (Gąsiorowska, 2017)", b: [{ ul: [
+      "**Wspomaganie relacji interpersonalnych** w społeczności i kulturze.",
+      "**Wymiana społeczna**: pieniądze komunikują treści, pomagają nawiązywać, podtrzymywać i **zrywać** relacje.",
+      "Przypisywanie mocy zdobywania **akceptacji społecznej, prestiżu, wolności, miłości, bezpieczeństwa, władzy, satysfakcji osobistej**; **rekompensowanie** braku pieniędzy.",
+      "**Różnice indywidualne**: oszczędzanie, gromadzenie, inwestowanie, wydawanie.",
+      "**Etyczny aspekt**: pieniądze za seks, za dzieci do adopcji, za narządy.",
+      "**(Nie)racjonalność**: zadowolenie z zarobków **nie jest proporcjonalne** do ich wysokości (tym większe, im mniej zarabiają koledzy i sąsiedzi); gromadzenie majątku ponad potrzeby; nadmierna konsumpcja lub kumulacja – **bogactwo jako sposób nadania życiu znaczenia**."
+    ] }] },
+    { t: "Symboliczne znaczenie pieniędzy", src: "slajd 15", b: [{ ul: [
+      "Pieniądze jako **symboliczne poczucie nieśmiertelności** (to, co po nas zostanie).",
+      "Pieniądze jako **wskaźnik siły, prestiżu, kompetencji, kontroli** nad życiem.",
+      "Za pomocą pieniędzy: **kompensacja braków w samoocenie**, radzenie sobie z **odrzuceniem społecznym**, radzenie sobie z **trwogą egzystencjalną**."
+    ] }, "To trzy mechanizmy szczegółowo omówione dalej: **samoocena**, **koncentracja na sobie**, **redukcja lęku**."] }
+  ],
+  q: [
+    { p: "Od czego według slajdów zależy zadowolenie z zarobków?", o: ["Wprost od wysokości zarobków", "Także od tego, ile zarabiają koledzy i sąsiedzi", "Tylko od inflacji", "Od wykształcenia"], a: 1, e: "Zadowolenie tym większe, im mniej zarabiają inni – przejaw nieracjonalności." },
+    { p: "Które z poniższych NIE jest symbolicznym znaczeniem pieniędzy według wykładu?", o: ["Poczucie nieśmiertelności", "Kompensacja braków w samoocenie", "Radzenie sobie z trwogą egzystencjalną", "Złudzenie pieniądza"], a: 3, e: "Złudzenie pieniądza to proces poznawczy percepcji, a nie symboliczne znaczenie." }
+  ] },
+{ t: "Skala postaw wobec pieniędzy (A. Gąsiorowska)", short: "Postawy wobec pieniędzy wpływają m.in. na wysiłek, oszczędzanie, kredyty, zakupy, pomaganie i **działania nieetyczne**. Skala Gąsiorowskiej mierzy **7 wymiarów**: kontrola finansowa, władza płynąca z pieniędzy, niepokój o finanse, awersja do zobowiązań, łapanie okazji, pieniądze jako źródło zła, preferowanie gotówki.",
+  cards: [
+    { t: "Na co wpływają postawy wobec pieniędzy", src: "slajd 16", b: [
+      "Biegun „pieniądze szczęścia nie dają” ↔ „pieniądz kręci światem”. Postawy wpływają na: postrzeganie własnej zamożności, efektywność pracy, wysiłek, działalność charytatywną, oszczędzanie, kredyty, zadłużanie się, styl zakupów, pomaganie, **działania nieetyczne**."
+    ] },
+    { t: "Siedem wymiarów skali", src: "slajdy 17–18 (Gąsiorowska, 2017)", b: [{ table: [
+      ["Wymiar", "Wysoki wynik oznacza"],
+      ["**Kontrola finansowa**", "ostrożność i rozwaga w decyzjach (teraźniejszych i przyszłych); oszczędność, planowanie, budżetowanie; **konserwatywna** postawa"],
+      ["**Władza płynąca z pieniędzy**", "pieniądze jako narzędzie wywierania wrażenia i wpływu, kontroli, władzy, szacunku; **miara sukcesu**; jedyny zasób godny zaufania; „wszystko można kupić”"],
+      ["**Niepokój o finanse**", "niezdecydowanie, podejrzliwość, lęk i wątpliwości; obawa, że pieniędzy zabraknie; pragnienie bezpieczeństwa finansowego"],
+      ["**Awersja wobec zobowiązań finansowych**", "niechęć do zadłużania się; polegać tylko na własnych środkach, nie być zależnym od ludzi i instytucji"],
+      ["**Łapanie okazji**", "dostrzeganie i wykorzystywanie wyjątkowych okazji, zwłaszcza do **zarobienia**"],
+      ["**Pieniądze jako źródło zła**", "pieniądze bezużyteczne, zniewalające, przyczyna zła; ludzie przywiązani do pieniędzy są godni pogardy"],
+      ["**Preferowanie gotówki**", "woli gotówkę niż karty i czeki; trzyma pieniądze w domu, nie w banku"]
+    ] }] }
+  ],
+  q: [
+    { p: "Który wymiar skali Gąsiorowskiej opisuje traktowanie pieniędzy jako miary sukcesu i narzędzia wpływu?", o: ["Kontrola finansowa", "Władza płynąca z pieniędzy", "Łapanie okazji", "Niepokój o finanse"], a: 1, e: "Władza: wpływ, kontrola, szacunek, miara sukcesu." },
+    { p: "Niechęć do kredytów i poleganie wyłącznie na własnych środkach to:", o: ["Kontrola finansowa", "Awersja wobec zobowiązań finansowych", "Preferowanie gotówki", "Pieniądze jako źródło zła"], a: 1, e: "Awersja wobec zobowiązań finansowych." },
+    { p: "Ile wymiarów ma skala postaw wobec pieniędzy Gąsiorowskiej?", o: ["4", "5", "7", "2"], a: 2, e: "7 wymiarów; z nich wyodrębniono 4 typy postaw i model dwuwymiarowy." }
+  ] },
+{ t: "Typy postaw wobec pieniędzy a temperament i osobowość", short: "Na podstawie skali wyodrębniono **4 typy**: **niespokojni wielbiciele** i **negujący znaczenie pieniędzy** (postawy **symboliczne**, wysoka **neurotyczność**, niski optymizm) oraz **refleksyjni zarządcy** i **niezaangażowani hedoniści** (postawy **instrumentalne**, **stabilność emocjonalna**, wysoki optymizm). Model **dwuwymiarowy**: wymiar **symboliczny** (niepokój, władza, źródło zła) i **instrumentalny** (kontrola, awersja do zobowiązań, łapanie okazji).",
+  cards: [
+    { t: "Cztery typy postaw", src: "slajdy 19–20", b: [{ table: [
+      ["Typ", "Opis"],
+      ["**Niespokojni wielbiciele**", "przekonanie o **władzy** pieniędzy + silny **niepokój** (że zabraknie na godne życie, kontrolę nad innymi, szacunek); awersja do zobowiązań (niezależność); dużo **łapania okazji**; rozważne zarządzanie, kontrola, planowanie; **gotówka**; właściwości **symboliczne**"],
+      ["**Negujący znaczenie pieniędzy**", "negowanie znaczenia pieniędzy we własnym życiu; **wycofywanie się** z sytuacji związanych z pieniędzmi; pieniądze to **źródło zła**; uznają siłę pieniędzy i jednocześnie je odrzucają; właściwości **symboliczne**"],
+      ["**Refleksyjni zarządcy**", "wysoka **kontrola finansowa**; preferencja form **bezgotówkowych**; **efektywne zarządzanie** zasobami, a nie wpływ na ludzi; podejście **instrumentalne**"],
+      ["**Niezaangażowani hedoniści**", "pieniądze nie świadczą o sukcesie; postawy **umiarkowane i wyważone**; **niska kontrola** finansowa – niefrasobliwe, hedonistyczne wydawanie; podejście **instrumentalne**"]
+    ] }] },
+    { t: "Typy a temperament i osobowość", src: "slajd 21 (Gąsiorowska, 2017)", b: [{ table: [
+      ["", "Niespokojni wielbiciele", "Negujący znaczenie", "Refleksyjni zarządcy", "Niezaangażowani hedoniści"],
+      ["Postawy", "symboliczne, **aktywne**", "symboliczne, **pasywne**", "instrumentalne, **aktywne**", "instrumentalne, **pasywne**"],
+      ["Temperament", "reaktywność emocjonalna (+), perseweratywność (+), wytrzymałość (−)", "reaktywność emocjonalna (+), perseweratywność (+), wytrzymałość (−), ruchliwość (−)", "wrażliwość sensoryczna (+), żwawość (+), wytrzymałość (+), reaktywność emocjonalna (−)", "wytrzymałość (+), reaktywność emocjonalna (−), perseweratywność (−)"],
+      ["Osobowość", "neurotyczność (+)", "neurotyczność (+)", "stabilność emocjonalna (+), **sumienność (+)**", "stabilność emocjonalna (+), **ekstrawersja (+), otwartość (+)**"],
+      ["Optymizm", "niski", "niski", "wysoki", "wysoki"]
+    ] }] },
+    { t: "Model dwuwymiarowy i osobowość", src: "slajdy 22–23", b: [
+      { table: [
+        ["Wymiar symboliczny (przekonanie o symbolicznej naturze pieniędzy)", "Wymiar instrumentalny (nastawienie na zarządzanie)"],
+        ["niepokój finansowy, władza płynąca z pieniędzy, źródło zła", "kontrola finansowa, awersja do zobowiązań, łapanie okazji"]
+      ] },
+      { table: [
+        ["Cecha", "Symboliczny", "Instrumentalny"],
+        ["Neurotyczność", "+", "(+)"],
+        ["Ekstrawersja / otwartość / ugodowość", "−", ""],
+        ["Sumienność", "(+)", "+"],
+        ["Lęk jako stan i jako cecha", "+", "−"],
+        ["Samoocena", "−", "(+)"],
+        ["Zewnętrzne umiejscowienie kontroli", "+", ""],
+        ["Makiawelizm", "+", ""]
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Który typ postaw łączy przekonanie o władzy pieniędzy z silnym niepokojem?", o: ["Refleksyjni zarządcy", "Niespokojni wielbiciele", "Niezaangażowani hedoniści", "Negujący znaczenie pieniędzy"], a: 1, e: "Niespokojni wielbiciele: władza + niepokój, symboliczne, aktywne." },
+    { p: "Refleksyjni zarządcy w porównaniu z innymi typami charakteryzują się:", o: ["Neurotycznością i niskim optymizmem", "Stabilnością emocjonalną, sumiennością i wysokim optymizmem", "Ekstrawersją i niską kontrolą", "Preferowaniem gotówki"], a: 1, e: "Instrumentalne, aktywne; stabilność, sumienność, wysoki optymizm, bezgotówkowo." },
+    { p: "Z którym wymiarem postaw wiąże się niska samoocena, lęk i makiawelizm?", o: ["Symbolicznym", "Instrumentalnym", "Z oboma jednakowo", "Z żadnym"], a: 0, e: "Wymiar symboliczny: lęk +, samoocena −, zewnętrzne LOC +, makiawelizm +." },
+    { p: "Niezaangażowani hedoniści mają postawy:", o: ["Symboliczne aktywne", "Symboliczne pasywne", "Instrumentalne aktywne", "Instrumentalne pasywne"], a: 3, e: "Instrumentalne pasywne; niska kontrola, ekstrawersja i otwartość (+)." }
+  ] },
+{ t: "Pieniądze a koncentracja na sobie", short: "**Myślenie o pieniądzach** daje efekty podobne do **wzbudzenia Ja niezależnego**: dystans do ludzi, mniej pomagania, więcej wysiłku, egoistyczne wybory, indywidualizm. W badaniach Gąsiorowskiej **wzbudzenie Ja niezależnego zwiększało pożądanie pieniędzy** (wybór ryzykowniejszej loterii), a **wzbudzenie myśli o pieniądzach zwiększało dostępność Ja niezależnego** i zmniejszało współzależnego. **Koncentracja na sobie** to podstawowy mechanizm symbolicznego znaczenia pieniędzy.",
+  cards: [
+    { t: "Skutki myślenia o pieniądzach", src: "slajd 24", b: [{ ul: [
+      "chęć większego **dystansu fizycznego** od innych",
+      "**niechęć do pomagania** i poświęcania czasu innym",
+      "**większy wysiłek** w zadaniu",
+      "bardziej **egoistyczne** preferencje w grach ekonomicznych",
+      "deklarowanie wartości **indywidualistycznych** silniej niż kolektywistycznych",
+      "**globalne** (a nie analityczne) przetwarzanie informacji"
+    ] }, "Podobne efekty daje **wzbudzenie Ja niezależnego**."] },
+    { t: "Ja niezależne i współzależne", src: "slajd 25 (Markus i Kitayama, 1991; Wojciszke, 2010)", b: [{ table: [
+      ["Ja niezależne (perspektywa sprawcy)", "Ja współzależne (perspektywa biorcy)"],
+      ["niepowtarzalność, wyjątkowość, niezależność, odrębność, wolność od ograniczeń, własne cele, **maksymalizacja własnych interesów**, samowystarczalność", "relacje z innymi, współpraca, wspólne lub cudze cele, przynależność do grupy, samokontrola emocji, **dopasowanie do innych**"]
+    ] }] },
+    { t: "Badanie 1: dostępność Ja a pożądanie pieniędzy", src: "slajd 26", b: [
+      "Eksperymentalne wzbudzenie Ja niezależnego vs współzależnego → wybór między loteriami o **tej samej wartości oczekiwanej**: A – 80% szans na 200 zł; B – 20% szans na 800 zł (skala 1–7).",
+      "Wynik: **Ja niezależne zwiększa pożądanie pieniędzy** (preferencja ryzykowniejszej loterii); Ja współzależne – brak wpływu. Wniosek: **koncentracja na sobie** jest podstawowym mechanizmem symbolicznego znaczenia pieniędzy."
+    ] },
+    { t: "Badanie 2: myśli o pieniądzach a dostępność Ja", src: "slajdy 27–29", b: [
+      "Hipoteza: myślenie o pieniądzach wzmaga potrzebę autonomii i niezależności. Procedura: zapamiętywanie szczegółów **banknotu 50 zł** (vs kolorowego obrazka) pod pretekstem testu pamięci roboczej; potem test dostępności Ja (np. uzupełnianie słów F_RSA → forsa/farsa, B_N_ → bank/bunt).",
+      "Wynik: **większa dostępność Ja niezależnego i mniejsza współzależnego** po myślach o pieniądzach → ludzie bardziej skupiają się na sobie, a mniej na sobie w relacjach."
+    ] },
+    { t: "Wnioski", src: "slajdy 30–31", b: [{ ul: [
+      "Im silniejsze przekonanie o **symbolicznym i emocjonalnym** znaczeniu pieniędzy, tym silniejsze **pożądanie pieniędzy, gdy ludzie myślą o sobie**, i tym silniejsza koncentracja na sobie i **cechach sprawczych**, gdy myślą o pieniądzach.",
+      "Osoby o postawach **instrumentalnych** traktują pieniądze jako medium wymiany i środek przechowywania wartości; ten wymiar **nie moderuje** związku pieniędzy z koncentracją na sobie.",
+      "**Nagrody finansowe** poprawiają dokładność i skuteczność, ale **zbyt wysokie** (nadmierna stymulacja) obniżają wykonanie.",
+      "Pieniądze wzmagają koncentrację na sobie → mogą utrudniać zadania wymagające **przyjęcia perspektywy innych** (korygowanie egocentryzmu wymaga zasobów).",
+      "Myśl o pieniądzach → niechęć do pomagania. **Ale**: gdy najpierw pada **prośba o pomoc**, a potem wzbudza się myśli o pieniądzach, **chęć pomagania występuje**."
+    ] }] }
+  ],
+  q: [
+    { p: "Jak wzbudzenie Ja niezależnego wpływało na wybór loterii?", o: ["Zwiększało preferencję ryzykowniejszej loterii (większe pożądanie pieniędzy)", "Zmniejszało pożądanie pieniędzy", "Nie miało wpływu", "Zwiększało wybór pewnej loterii"], a: 0, e: "Ja niezależne → silniejsze pożądanie pieniędzy; Ja współzależne – brak wpływu." },
+    { p: "Jak wzbudzano myśli o pieniądzach w badaniu Gąsiorowskiej?", o: ["Wypłatą nagrody", "Zapamiętywaniem szczegółów banknotu 50 zł", "Pytaniem o zarobki", "Grą w ruletkę"], a: 1, e: "Banknot 50 zł vs kolorowy obrazek, pod pretekstem testu pamięci roboczej." },
+    { p: "Który efekt NIE jest skutkiem myślenia o pieniądzach?", o: ["Większy dystans fizyczny do innych", "Większa chęć pomagania", "Większy wysiłek w zadaniu", "Bardziej egoistyczne preferencje"], a: 1, e: "Myśl o pieniądzach zmniejsza chęć pomagania (chyba że prośba o pomoc pojawi się wcześniej)." },
+    { p: "Kiedy mimo wzbudzenia myśli o pieniądzach chęć pomagania się pojawia?", o: ["Nigdy", "Gdy najpierw pada prośba o pomoc, a potem wzbudza się myśli o pieniądzach", "Gdy nagroda jest wysoka", "Gdy osoba ma postawę symboliczną"], a: 1, e: "Kolejność ma znaczenie: najpierw prośba, potem pieniądze." }
+  ] },
+{ t: "Pieniądze a samoocena", short: "Czy samoocenę można **„wymienić” na pieniądze**? Relacja może mieć formę **pomnażania**, **kompensacji** lub **rywalizacji** (Zhang, 2009). Myślenie o pieniądzach działa jak **wysoka samoocena** (mniej bólu, mniej lęku przed śmiercią, dłuższa praca) i **podnosi samoocenę**; z kolei **obniżona samoocena i odrzucenie zwiększają pożądanie pieniędzy** – zwłaszcza u osób przekonanych o ich **symbolicznej** naturze. Pieniądze i samoocena **kompensują się na poziomie symbolicznym**.",
+  cards: [
+    { t: "Trzy formy relacji i efekty myślenia o pieniądzach", src: "slajd 32 (Zhang, 2009)", b: [
+      { table: [
+        ["Pomnażanie", "Kompensacja", "Rywalizacja"],
+        ["wysokie dochody dają zadowolenie i poczucie kompetencji", "posiadanie jednego zasobu może kompensować brak drugiego", "wybór między utratą pieniędzy a utratą własnej wartości"]
+      ] },
+      "Osoby, którym wzbudzono myśli o pieniądzach (vs kontrola): deklarowały **niższy ból** przy trzymaniu rąk w gorącej wodzie, **niższy lęk przed śmiercią**, **dłużej pracowały** nad trudnymi zadaniami, **jadły więcej M&M’sów** „bo zasłużyły”. Podobne efekty daje **wysoka samoocena**."
+    ] },
+    { t: "Odrzucenie, niska samoocena i badanie z banknotem", src: "slajdy 33–35", b: [{ ul: [
+      "Po **odrzuceniu społecznym** ludzie silniej pożądają pieniędzy (**przeceniają wielkość monet**, mniej chętnie dają datki).",
+      "Przekonanie o **symbolicznych, emocjonalnych** właściwościach pieniędzy jest charakterystyczne dla osób o **niskiej samoocenie** – mają one większe zapotrzebowanie na **obiekty i symbole kompensujące**, a w świecie konsumpcji pieniądze są **najbardziej nośnym symbolem kompensacyjnym**.",
+      "Badanie: banknot 50 zł vs obrazek → **Skala Samooceny Rosenberga (SES)**: po myślach o pieniądzach **wyższa samoocena**.",
+      "Wnioski: myśli o pieniądzach podnoszą samoocenę **jawną, utajoną i narcyzm**, zwłaszcza u przekonanych o symbolicznej naturze pieniędzy; **obniżanie samooceny → większe pożądanie pieniędzy**; pieniądze i samoocena „**wymieniają się**” na poziomie symbolicznym."
+    ] }] }
+  ],
+  q: [
+    { p: "Forma relacji pieniędzy i samooceny, w której jeden zasób zastępuje brak drugiego, to:", o: ["Pomnażanie", "Kompensacja", "Rywalizacja", "Asymilacja"], a: 1, e: "Kompensacja (Zhang, 2009)." },
+    { p: "Osoby po odrzuceniu społecznym:", o: ["Mniej pożądały pieniędzy", "Silniej pożądały pieniędzy, np. przeceniały wielkość monet", "Dawały większe datki", "Nie różniły się"], a: 1, e: "Odrzucenie wzmaga pożądanie pieniędzy jako symbolu." },
+    { p: "Przekonanie o symbolicznym znaczeniu pieniędzy jest typowe dla osób o:", o: ["Wysokiej samoocenie", "Niskiej samoocenie", "Wysokiej sumienności", "Wewnętrznym LOC"], a: 1, e: "Niska samoocena → większe zapotrzebowanie na symbole kompensujące." },
+    { p: "Którego efektu NIE zaobserwowano po wzbudzeniu myśli o pieniądzach?", o: ["Niższy ból w gorącej wodzie", "Niższy lęk przed śmiercią", "Krótsza praca nad trudnym zadaniem", "Więcej zjedzonych M&M’sów"], a: 2, e: "Osoby dłużej, a nie krócej, pracowały nad trudnymi zadaniami." }
+  ] },
+{ t: "Pieniądze a redukcja lęku egzystencjalnego", short: "Według **teorii opanowywania trwogi** świadomość śmiertelności budzi lęk, przed którym chronią **bufory**: wartości kulturowe i religijne, **samoocena**, bliskie relacje. Pieniądze są częścią systemu wartości i **wzmacniają samoocenę**, więc mogą **chronić przed trwogą egzystencjalną**. Myśli o śmierci zwiększają **materializm**, pożądanie **dóbr luksusowych** i **przeszacowywanie wielkości monet i banknotów**.",
+  cards: [
+    { t: "Założenia i teoria opanowywania trwogi", src: "slajd 36", b: [{ ul: [
+      "Pieniądze są częścią **systemu wartości** i mają chronić przed lękiem wynikającym ze świadomości śmiertelności.",
+      "Chronią, bo **wzmacniają samoocenę** – ważny bufor przeciw lękowi przed śmiercią.",
+      "**TMT** (Greenberg, Pyszczynski i Solomon, 1986): bufory – wartości kulturowe i religijne, samoocena, bliskie relacje. Myśli o śmierci → chęć podniesienia samooceny, **wrogość** wobec zagrażających naszym wartościom, silniejsza **identyfikacja z grupą własną**, większe zaangażowanie w związek."
+    ] }] },
+    { t: "Myśli o śmierci a konsumpcja i pieniądze", src: "slajdy 37–39", b: [
+      { ul: [
+        "Myśli o śmierci → skłonność do **nadmiernej konsumpcji i materializmu**.",
+        "Większe pożądanie **dóbr luksusowych o wysokim statusie** (Lexus, Rolex), ale **nie pospolitych** (chipsy Pringles).",
+        "Silne przywiązanie do marek u osób **wysoko materialistycznych** wiąże się z **niepewnością lub lękiem egzystencjalnym**.",
+        "Myśli o śmiertelności → wyższe oczekiwania co do przyszłej **pensji** i wydatków na przyjemności (Mandel i Heine, 1999; Rindfleisch i in., 2009; Kasser i Sheldon, 2000)."
+      ] },
+      "**Badanie**: grupa eksperymentalna – **kwestionariusz lęku przed śmiercią**, kontrolna – **lęku przed dentystą**; potem ocena wielkości monet i banknotów (1–50 zł) przez wybór obrazka w prawdziwym rozmiarze. Wynik: myśli o śmierci **nasilają przeszacowywanie wielkości** monet i banknotów → większe pożądanie pieniędzy ze względu na ich **symboliczne** znaczenie."
+    ] },
+    { t: "Podsumowanie wykładu", src: "slajd 40", b: [{ ul: [
+      "**Torowanie idei pieniędzy** → koncentracja na sobie i swoich celach.",
+      "Myślenie o pieniądzach wzmacnia **dążenie do celów**, daje **sprawczość i skuteczność**, wzmacnia **samoocenę**, pomaga radzić sobie z **lękiem egzystencjalnym**.",
+      "**Porażki, odrzucenie, utrata władzy, trwoga egzystencjalna** → większe pożądanie pieniędzy **jako symbolu**.",
+      "Te mechanizmy widać w **decyzjach finansowych** osób i instytucji."
+    ] }] }
+  ],
+  q: [
+    { p: "Dlaczego pieniądze mogą chronić przed lękiem przed śmiercią?", o: ["Bo pozwalają kupić leki", "Bo wzmacniają samoocenę, która jest buforem lęku", "Bo zmniejszają materializm", "Bo osłabiają identyfikację z grupą"], a: 1, e: "Samoocena to jeden z buforów w teorii opanowywania trwogi." },
+    { p: "Myśli o śmierci zwiększały pożądanie:", o: ["Wszystkich dóbr jednakowo", "Dóbr luksusowych o wysokim statusie, ale nie pospolitych", "Tylko dóbr pospolitych", "Żadnych dóbr"], a: 1, e: "Lexus i Rolex tak, chipsy Pringles nie." },
+    { p: "Co było warunkiem kontrolnym w badaniu lęku przed śmiercią a percepcji pieniędzy?", o: ["Brak kwestionariusza", "Kwestionariusz lęku przed dentystą", "Banknot 50 zł", "Obrazek kolorowy"], a: 1, e: "Eksperymentalna – lęk przed śmiercią; kontrolna – lęk przed dentystą." },
+    { p: "Jaki był wynik tego badania?", o: ["Myśli o śmierci zmniejszały szacowaną wielkość pieniędzy", "Myśli o śmierci nasilały przeszacowywanie wielkości monet i banknotów", "Brak różnic", "Przeszacowywano tylko banknoty"], a: 1, e: "Przeszacowanie świadczy o większym pożądaniu pieniędzy jako symbolu." }
+  ] },
+{ t: "Materiał uzupełniający: ceny jako liczby i wrażliwość cenowa", short: "Ceny są reprezentowane **analogowym kodem wielkości** (efekt zgodności semantycznej). Największy wpływ ma **pierwsza cyfra z lewej** (199 zł vs 200 zł). **Prawo Webera**: próg dostrzeżenia różnicy jest **proporcjonalny** do wielkości bodźca (reguła ok. **20%** obniżki; product **upsizing** i **downsizing** poniżej progu). **Teoria perspektywy**: strata boli bardziej, niż cieszy zysk – wrażliwość na **podwyżki** jest większa niż na **obniżki**.",
+  cards: [
+    { t: "Liczby w decyzjach ekonomicznych", src: "slajdy uzupełniające (Mackiewicz, 2012)", b: [{ ul: [
+      "**Efekt zgodności semantycznej** (Coulter i Coulter, 2005): obniżka jest atrakcyjniejsza, gdy **nowa, niższa cena** jest napisana **mniejszą czcionką** niż stara.",
+      "**Lewa cyfra**: gdy lewa cyfra to 1–5, produkt atrakcyjniejszy niż przy 6–9; najlepiej pamiętamy setki, potem dziesiątki, jedności, najgorzej grosze; **pierwsza cyfra z lewej** najmocniej wpływa na poczucie różnicy cen."
+    ] }] },
+    { t: "Psychofizyka i wrażliwość cenowa", src: "slajdy uzupełniające", b: [{ ul: [
+      "**Prawo Webera**: ΔI / I = k – **ledwie dostrzegalna różnica** zależy od wielkości bodźca (np. ciężarki ok. 0,019; smak słony 0,200).",
+      "**Upsizing**: New Coke (1985) – dodać **minimalną dostrzegalną** ilość cukru. **Downsizing**: United Airlines (lata 80.) zwęziły fotele i odstępy **poniżej progu** – pasażerowie nie zauważyli.",
+      "**Miller (1962)**: obniżkę trzeba zrobić o **co najmniej 20%**, by ją zauważono (80 zł z 400 zł).",
+      "**Teoria perspektywy** (Kahneman i Tversky, 1979): zysk cieszy mniej, niż boli strata.",
+      "**Kontekst**: za to samo zapłacimy więcej w sklepie eko lub hotelu (**użyteczność transakcyjna**, Thaler, 2018); liczy się zamożność, wartości, świadomość ekologiczna.",
+      "**Kuć (2021)**, N = 92: wrażliwość na **podwyżkę** większa niż na **obniżkę** (klient kupi przy obniżce ok. 17%, a zrezygnuje już przy podwyżce ok. 6%); **mniejsza wrażliwość cenowa** dla produktów **ekologicznych**."
+    ] }] }
+  ],
+  q: [
+    { p: "Według Millera (1962) obniżkę ceny konsument zauważy, gdy wynosi co najmniej:", o: ["5%", "10%", "20%", "50%"], a: 2, e: "Zastosowanie prawa Webera – próg względny ok. 20%." },
+    { p: "Na co konsumenci byli bardziej wrażliwi w badaniu Kuć (2021)?", o: ["Na obniżki", "Na podwyżki", "Jednakowo", "Na żadne zmiany"], a: 1, e: "Zgodnie z teorią perspektywy – strata (podwyżka) boli bardziej." }
+  ] }
+],
+bib: [
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji. Wykład 4: Postawy wobec pieniędzy* [slajdy]. Uniwersytet SWPS.",
+  "Literatura z sylabusa, której NIE ma w projekcie: Gąsiorowska, A. (2014). *Psychologiczne znaczenie pieniędzy*. Wydawnictwo Naukowe PWN (rozdz. 2 i 3). Slajdy cytują wydanie z 2017 r.",
+  "Literatura uzupełniająca (nieobowiązkowa, brak w projekcie): Mackiewicz, R. (2012). Liczby w decyzjach ekonomicznych. W: A. Falkowski, T. Zaleśkiewicz (red.), *Psychologia poznawcza w praktyce* (s. 137–185). PWN; Tyszka, T., Zaleśkiewicz, T. (2004). Psychologia pieniądza. W: T. Tyszka (red.), *Psychologia ekonomiczna* (s. 161–191). GWP."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

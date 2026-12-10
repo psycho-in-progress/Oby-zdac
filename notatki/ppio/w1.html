@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizacja i kontekst jej funkcjonowania. Motywacja do pracy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Organizacja i kontekst jej funkcjonowania. Motywacja do pracy",
+eyebrow: "Psychologia pracy i organizacji · Wykład 1 (dr Czerw)",
+meta: ["Slajdy z wykładu 1 (37 slajdów)", "sylabus: W1 i część W2", "egzamin pisemny, test z wykładu"],
+notes: [
+  "Tę notatkę zrobiłam wyłącznie ze slajdów, bo **lektur do tego wykładu nie ma w projekcie**. Brakuje: Kożusznik (2014), rozdz. 11; Rożnowski i Fortuna (2020), rozdz. 1 i 14; Strelau (red.) (2000), t. 3, rozdz. 50 i 51; Adamiec i Kożusznik (2000), rozdz. 6 (motywowanie). Do szukania.",
+  "Slajd 7 („Współczesne wyzwania dla kultury organizacyjnej”), slajd 12 (struktura organizacji uczącej się) i slajd 27 (metafory) to same grafiki bez tekstu, więc ich treści nie odtworzę. Prowadząca odsyła też do „materiałów dodatkowych na classroomie” o pokoleniach (BB, X, Y, Z), których nie mamy."
+],
+terms: [
+  ["Tayloryzm", "Naukowe zarządzanie (1911): pierwsze spotkanie biznesu z psychologią; zakłada motywację ekonomiczną i „lenistwo” pracownika, liczy się wydajność."],
+  ["Organizacja ucząca się", "Model kultury z lat 80.–90. XX w.: kultura elastyczna, a nie stabilna; otwartość na zmianę, samodzielność, partycypacja decyzyjna."],
+  ["Psychologia pracy ≠ psychologia organizacji", "Pracy: psychika i zachowanie człowieka w aktywności zawodowej, procesy indywidualne. Organizacji: funkcje i procesy kształtujące klimat w organizacji, procesy grupowe."],
+  ["Motywacja", "Wszelkie mechanizmy odpowiedzialne za uruchomienie, ukierunkowanie, podtrzymanie i zakończenie zachowania."],
+  ["Wykonanie", "Wykonanie = kompetencje + motywacja. Motywacja ≠ wykonanie; motywacji nie widać, wnioskujemy o niej z zachowań i ich efektów."]
+],
+sections: [
+{ t: "Spotkanie biznesu z psychologią (USA)", short: "Psychologia weszła do biznesu na przełomie XIX i XX w. w USA, w czasie **rewolucji przemysłowej**. Pierwszym spotkaniem był **tayloryzm** (1911), potem wpływ **funkcjonalizmu**, pomiar zachowań (psychometria), **Human Relations** (Mayo, lata 30.) i **ekonomia behawioralna** (połowa XX w.).",
+  cards: [
+    { t: "Tayloryzm i pierwsi psychologowie biznesu", src: "slajd 3", b: [
+      "XIX w. to **rewolucja przemysłowa**. **Tayloryzm, czyli naukowe zarządzanie (1911)**, to pierwsze spotkanie z psychologią, związane ze zmianą społeczną. Założenia:",
+      { ul: ["**motywacja ekonomiczna + lenistwo** pracownika", "**wydajność**", "**współpraca** robotnicy – menedżerowie – właściciele"] },
+      "Nazwiska z tego okresu: **Walter Dill Scott**, **Hugo Münsterberg**, **Harry Hollingworth**."
+    ] },
+    { t: "Wpływ funkcjonalizmu i dalszy rozwój", src: "slajd 4", b: [
+      "Funkcjonalizm zmienia pytanie z „**z czego się składa?**” na „**jak to działa i jaką ma funkcję?**”. Kluczowe w zarządzaniu stają się **zachowania organizacyjne**.",
+      { ul: [
+        "**Pomiar zachowań dla podnoszenia efektywności**: 1915 – pierwszy **Wydział Psychologii Stosowanej** (USA).",
+        "Narzędzia: obserwacja, fizjologia, testy i kwestionariusze (**psychometria**).",
+        "Inteligencja i osobowość → rekrutacja, doradztwo zawodowe, polityka personalna.",
+        "**Analiza zachowań i roli zawodowej** (postawy).",
+        "**Human Relations** – lata 30. XX w., **Elton Mayo**.",
+        "**Ekonomia behawioralna** – połowa XX w."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Jakie założenie o pracowniku przyjmował tayloryzm?", o: ["Motywacja wewnętrzna i potrzeba samorealizacji", "Motywacja ekonomiczna i „lenistwo”", "Potrzeba przynależności do grupy", "Lojalność wobec siebie, a nie pracodawcy"], a: 1, e: "Tayloryzm (naukowe zarządzanie, 1911) zakłada motywację ekonomiczną i lenistwo pracownika; celem jest wydajność." },
+    { p: "Z kim kojarzymy ruch Human Relations?", o: ["Z F.W. Taylorem", "Z Hugo Münsterbergiem", "Z Eltonem Mayo", "Z Karolem Adamieckim"], a: 2, e: "Human Relations to lata 30. XX w. i Elton Mayo." },
+    { p: "Jakie pytanie wprowadził do psychologii biznesu funkcjonalizm?", o: ["„Z czego się składa?”", "„Jak to działa i jaką ma funkcję?”", "„Ile to kosztuje?”", "„Kto za to odpowiada?”"], a: 1, e: "Funkcjonalizm pyta o działanie i funkcję, a nie o elementy składowe." }
+  ] },
+{ t: "Psychologia biznesu w Polsce", short: "W Polsce kluczową postacią zarządzania był **Karol Adamiecki** (chronometraż, harmonizacja pracy, harmonogram). W międzywojniu rozwijał się **ruch psychotechniczny** (Macewicz, Joteyko). Po wojnie: trudny okres, po 1956 r. **psychologia przemysłowa**, w latach 70.–80. **psychologia organizacji**.",
+  cards: [
+    { t: "Adamiecki i ruch psychotechniczny", src: "slajdy 5–6", b: [{ table: [
+      ["Osoba / okres", "Co wniósł"],
+      ["**Karol Adamiecki** (1866–1933), teoretyk zarządzania", "**Metoda chronometrażu** (czas wykonania zadań w określonych warunkach techniczno-organizacyjnych); **harmonizacja pracy** zamiast taylorowskiej optymalizacji; **harmonogram**, czyli polski „diagram Gantta”"],
+      ["**Piotr Macewicz** (1890–1971)", "zawodoznawstwo, psychologia lotnicza, higiena pracy umysłowej i biurowej"],
+      ["**Józefa Joteyko** (1866–1928)", "fizjologia pracy, psychologia doświadczalna; **pierwsza prezeska Polskiego Towarzystwa Psychotechnicznego**"],
+      ["Lata międzywojenne", "Polska ważnym ośrodkiem zarządzania naukowego; w psychologii ruch psychotechniczny"],
+      ["II wojna i stalinizm", "trudny czas dla psychologii biznesu"],
+      ["Po 1956 r.", "**psychologia przemysłowa**"],
+      ["Lata 70.–80.", "**psychologia organizacji**: bardziej kompleksowe ujęcie człowieka w kontekście instytucjonalnym"],
+      ["Współcześnie", "wiele ośrodków psychologii biznesu (pracy i organizacji)"]
+    ] }] }
+  ],
+  q: [
+    { p: "Czym Adamiecki zastąpił taylorowską optymalizację?", o: ["Chronometrażem", "Harmonizacją pracy", "Psychotechniką", "Human Relations"], a: 1, e: "Adamiecki proponował harmonizację pracy zamiast optymalizacji Taylora; chronometraż i harmonogram to jego metody." },
+    { p: "Kto był pierwszą prezeską Polskiego Towarzystwa Psychotechnicznego?", o: ["Józefa Joteyko", "Piotr Macewicz", "Barbara Kożusznik", "Karol Adamiecki"], a: 0, e: "Józefa Joteyko (fizjologia pracy, psychologia doświadczalna)." }
+  ] },
+{ t: "Współczesne wyzwania i organizacja ucząca się", short: "Organizacjami rządzą dziś **turbulencje otoczenia**, nowe technologie (AI), ruchome granice organizacji, zmiany wartości pracy, demografia i **emocjonalizacja pracy**. Nowy model kultury ma być **elastyczny, a nie stabilny**, czyli **organizacja ucząca się**. Ale to długi proces i na rynku nadal **dominują organizacje klasyczne**.",
+  cards: [
+    { t: "Wyzwania współczesności dla kierowania organizacją", src: "slajd 8", b: [{ ul: [
+      "**Wzrost dynamiki zmian** – turbulencje otoczenia.",
+      "**Nowe technologie**: digitalizacja wszystkiego, internet, AI.",
+      "**Ruchome i znikające granice organizacyjne**: outsourcing, praca zdalna.",
+      "**Zmiany stylu pracy i wartości pracy** (i w pracy).",
+      "**Głębokie zmiany demograficzne**: zarządzanie wiekiem (pokolenia BB, X, Y, Z), zarządzanie różnorodnością (inkluzywna kultura).",
+      "**Emocjonalizacja pracy** (well-being vs wellness w organizacji)."
+    ] }] },
+    { t: "Nowy model kultury i organizacja ucząca się", src: "slajdy 9–10", b: [
+      "Nowy model kultury powinien uwzględniać: **kulturową i globalną różnorodność**; procesy ZZL zmniejszające **szok kulturowy**; rolę **technologii i systemów informacyjnych**; rozwój **kapitału ludzkiego** opartego na wiedzy i kompetencjach.",
+      "**Organizacja ucząca się** (lata 80.–90. XX w.) – założenia:",
+      { ul: ["otwartość na zmianę", "samodzielność pracowników", "partycypacja decyzyjna", "zachęcanie do refleksji, kreowania nowych idei, poszerzania wiedzy i umiejętności, przejmowania odpowiedzialności", "ciągła, sprawna komunikacja i wymiana myśli"] }
+    ] }
+  ],
+  q: [
+    { p: "Jaka powinna być kultura w nowym modelu organizacji?", o: ["Stabilna i hierarchiczna", "Elastyczna – organizacja ucząca się", "Oparta na tayloryzmie", "Nastawiona wyłącznie na zysk"], a: 1, e: "Kultura nie powinna być już stabilna, lecz elastyczna – organizacja ucząca się." },
+    { p: "Który element NIE jest założeniem organizacji uczącej się?", o: ["Partycypacja decyzyjna", "Samodzielność pracowników", "Stały, niezmienny podział zadań", "Otwartość na zmianę"], a: 2, e: "Organizacja ucząca się stawia na zmianę, samodzielność, partycypację i komunikację." }
+  ] },
+{ t: "Zachowania pracowników przydatne w organizacjach uczących się", short: "W organizacji uczącej się zamiast wąskiego stanowiska jest **pracownik-przedsiębiorca** i **struktura liścia koniczyny**. Opisano cztery wzorce zachowań: **model zachowań swobodnych** (Gilbert), **portfolio** (Handy), **deinfluentyzacja** (Kożusznik) i **zarządzanie sobą** (Kożusznik i Adamiec).",
+  cards: [
+    { t: "Stanowiska „biznesowe” i liść koniczyny", src: "slajd 12", b: [{ ul: [
+      "**Pracownik-przedsiębiorca**, nieograniczony opisem stanowiska i wąskimi zadaniami.",
+      "**Struktura liścia koniczyny**: (1) profesjonaliści i specjaliści, (2) outsourcing, (3) pracownicy niepełnoetatowi i zatrudnieni czasowo (**elastyczny personel**)."
+    ] }] },
+    { t: "Cztery wzorce zachowań", src: "slajdy 13–16", b: [{ table: [
+      ["Wzorzec", "Na czym polega"],
+      ["**Model zachowań swobodnych** (T.F. Gilbert, 1978)", "Trzy zasady swobody w pracy: (1) **wzrost wartości osiągnięć przy redukcji energii** (jak najwięcej jak najmniejszym wysiłkiem); (2) **rozwój kompetencji** przez porównanie typowego wykonania z najlepszym; (3) poprawianie działania przez **doskonalenie zasobów** własnych i organizacyjnych"],
+      ["**Zachowania oparte o portfolio** (Ch. Handy, 1994)", "Inne myślenie o karierze: portfolio to zbiór doświadczeń związanych z pracą wokół myśli przewodniej szerszej niż suma elementów. Elementy: praca na etacie, za płacę, dla wyniku, domowa, „w prezencie”, w postaci uczenia się. **Lojalność wobec siebie, a nie pracodawcy**"],
+      ["**Deinfluentyzacja** (B. Kożusznik, 1996, 2005)", "Umiejętność **świadomego regulowania własnego wpływu** na innych: liderzy redukują własne znaczenie, robią „przestrzeń” dla innych wpływów, dają pracownikom okazję do przejęcia wpływu. Stosowana, gdy własny wpływ jest **mniej efektywny** niż czyjś albo **nieakceptowany**"],
+      ["**Zarządzanie sobą** (B. Kożusznik i M. Adamiec, 2002)", "Strategia i praktyka nabywania, wykorzystywania i doskonalenia własnych zasobów (**rozwój**). Zasoby to kompetencje (wiedza, umiejętności, nawyki, postawy), ale też: określenie misji i celów, zaplanowanie ich osiągania, kontrola postępów, motywowanie siebie, uwzględnianie sprzyjającego i przeszkadzającego otoczenia"]
+    ] }] }
+  ],
+  q: [
+    { p: "Deinfluentyzacja według Kożusznik to:", o: ["Zwiększanie wpływu lidera na zespół", "Świadome regulowanie (m.in. ograniczanie) własnego wpływu na innych", "Zwalnianie pracowników bez wpływu", "Wpływ influencerów na pracowników"], a: 1, e: "Deinfluentyzacja to świadome regulowanie własnego wpływu: lider redukuje swoje znaczenie i robi miejsce dla wpływu innych." },
+    { p: "Kto opisał zachowania oparte o portfolio i lojalność wobec siebie, a nie pracodawcy?", o: ["T.F. Gilbert", "Ch. Handy", "B. Kożusznik", "E. Mayo"], a: 1, e: "Ch. Handy (1994)." },
+    { p: "Pierwsza zasada modelu zachowań swobodnych Gilberta to:", o: ["Lojalność wobec organizacji", "Wzrost wartości osiągnięć przy redukcji wydatkowanej energii", "Redukcja własnego wpływu", "Praca w postaci uczenia się"], a: 1, e: "Osiągać jak najwięcej jak najmniejszym wysiłkiem." }
+  ] },
+{ t: "Psychologia pracy i psychologia organizacji", short: "**Psychologia pracy** zajmuje się człowiekiem w aktywności zawodowej (procesy **indywidualne**), **psychologia organizacji** funkcjami i procesami kształtującymi klimat w organizacji (procesy **grupowe**). To **dwie uzupełniające się strony tego samego medalu**, łączy je model **zarządzania zasobami ludzkimi**. Współczesne ujęcia to dopasowanie **P-J fit** i **P-O fit**.",
+  cards: [
+    { t: "Porównanie dwóch dziedzin", src: "slajd 18", b: [{ table: [
+      ["", "Psychologia pracy", "Psychologia organizacji"],
+      ["Przedmiot", "psychika i zachowanie człowieka w konkretnych warunkach aktywności zawodowej", "analiza funkcji i procesów wpływających na klimat wewnątrz organizacji"],
+      ["Pomaga", "lepiej przygotować ludzi do pracy, racjonalizować jej organizację, osiągać z niej zadowolenie", "lepiej przygotować menedżerów/liderów do kierowania pracą zespołu"],
+      ["Skupienie", "procesy **indywidualne**", "procesy **grupowe**"]
+    ] }] },
+    { t: "Psychologia pracy: pytania, ujęcia, obszary", src: "slajdy 19–20", b: [
+      "Najważniejsze pytania – jak osiągnąć: **skuteczność** indywidualnego działania; **wysokie wyniki przy minimalnych kosztach** (mniejszy wysiłek, najłatwiejszy sposób, najkrótszy czas); **bezpieczeństwo** w pracy (fizyczne i psychologiczne); **zadowolenie** z pracy i poczucie jej jakości.",
+      { table: [
+        ["Ujęcia klasyczne", "Ujęcia współczesne"],
+        ["przystosowanie człowieka do pracy (doradztwo zawodowe); psychologia stosunków międzyludzkich; dostosowanie pracy do człowieka (ergonomia, psychologia inżynieryjna)", "podejście **interakcyjne / transakcyjne**; **dopasowanie człowiek–praca (P-J fit)**"]
+      ] },
+      "Obszary: analiza pracy, analiza stanowisk, decyzje kadrowe, rozwój pracowników, **dehumanizacja pracy** (patologie i stres), bezrobocie, doradztwo zawodowe, rozwój zawodowy poza organizacją."
+    ] },
+    { t: "Psychologia organizacji: pojęcia i obszary", src: "slajdy 21–22", b: [{ ul: [
+      "Analizuje wpływ **wszystkich podsystemów organizacji** na zachowania pracownicze.",
+      "Kluczowe pojęcie: **zachowania organizacyjne, zachowania w roli (in-role)** – system zachowań związanych z wykonywaniem zadań i osiąganiem celów organizacji; stosowane głównie w kierowaniu ludźmi.",
+      "Elementy organizacji jako systemu społecznego: **role, normy, władza, klimat organizacyjny**.",
+      "Współczesne ujęcie: **dopasowanie człowiek–organizacja (P-O fit)**.",
+      "Obszary (wpływ organizacji na pracowników): wdrażanie do pracy, motywowanie, style kierowania i przywództwo, angażowanie pracowników."
+    ] }] },
+    { t: "Zadania działu kadr / HR / ZZL / People", src: "slajd 24", b: [
+      "**Nie wymagają** wiedzy psychologicznej: ewidencja i bazy danych, analiza sytuacji kadrowej i społecznej, obsługa socjalna.",
+      "**Wymagają** wiedzy psychologicznej: rekrutacja i dobór; adaptacja i wdrożenie; motywowanie i ocenianie; rozwój i planowanie kariery; zwalnianie i outplacement; **diagnoza organizacji** (zasoby ludzkie, zagrożenia psychospołeczne); **interwencje** w organizacji."
+    ] }
+  ],
+  q: [
+    { p: "Na jakich procesach skupia się psychologia organizacji?", o: ["Indywidualnych", "Grupowych", "Wyłącznie fizjologicznych", "Wyłącznie ekonomicznych"], a: 1, e: "Psychologia pracy – procesy indywidualne, psychologia organizacji – grupowe." },
+    { p: "Współczesne ujęcie w psychologii pracy to:", o: ["Ergonomia", "Doradztwo zawodowe", "Dopasowanie człowiek–praca (P-J fit)", "Tayloryzm"], a: 2, e: "Ujęcia współczesne: podejście interakcyjne/transakcyjne i P-J fit. Ergonomia i doradztwo to ujęcia klasyczne." },
+    { p: "Które zadanie działu HR według slajdów NIE wymaga wiedzy psychologicznej?", o: ["Rekrutacja i dobór", "Ewidencja i bazy danych", "Outplacement", "Diagnoza zagrożeń psychospołecznych"], a: 1, e: "Ewidencja, analiza sytuacji kadrowej i obsługa socjalna nie wymagają wiedzy psychologicznej." },
+    { p: "Kluczowym pojęciem psychologii organizacji są:", o: ["Zachowania w roli (in-role)", "Heurystyki", "Postawy wobec pieniędzy", "Mapy konsensusu"], a: 0, e: "Zachowania organizacyjne, czyli zachowania w roli (in-role)." }
+  ] },
+{ t: "Metafory organizacji i tożsamość organizacyjna", short: "**Obraz organizacji w umysłach pracowników decyduje o ich motywacji.** Organizację można widzieć przez różne **metafory** (maszyna, organizm, mózg, więzienie psychiczne…). Sposób postrzegania sprzyja (lub nie) **tożsamości organizacyjnej**, która jest jednym z czynników motywujących; jej siła ma konsekwencje pozytywne i negatywne.",
+  cards: [
+    { t: "Metafory organizacji", src: "slajd 26", b: [
+      "Organizacja jako:",
+      { ul: ["**maszyna**", "**organizm** (system)", "**mózg** (byt samoorganizujący się)", "**system polityczny**", "**psychiczne więzienie**", "**przepływ i transformacja** (obszar ciągłej zmiany)", "**narzędzie dominacji i wyzysku**", "**pole gry**", "**wolny rynek**", "**sztuczna inteligencja**", "**grupa społeczna**"] }
+    ] },
+    { t: "Tożsamość organizacyjna", src: "slajdy 28–29", b: [
+      "Tożsamość = **identyfikacja, przynależność, zaangażowanie**; podział **in-group vs out-group**.",
+      { table: [
+        ["Brak tożsamości", "Umiarkowana", "Silna tożsamość"],
+        ["perspektywa JA; tendencja do rywalizacji; **próżniactwo grupowe**", "(optimum)", "pozytywne: **spójność grupowa**, **zachowania obywatelskie**; negatywne: **syndrom myślenia grupowego**, **nieetyczne zachowania proorganizacyjne**, **zwiększone wymagania wobec lidera**"]
+      ] }
+    ] }
+  ],
+  notes: ["Sylabus wymienia „Organizacja – metafory i ich konsekwencje”. Slajdy podają tylko listę metafor i grafikę; konsekwencje każdej metafory były zapewne omawiane ustnie albo są w Rożnowskim i Fortunie (2020), rozdz. 14, którego nie mamy."],
+  q: [
+    { p: "Co według slajdów decyduje o motywacji pracowników?", o: ["Wyłącznie wynagrodzenie", "Obraz organizacji w ich umysłach", "Wielkość organizacji", "Liczba szczebli hierarchii"], a: 1, e: "„Obraz organizacji w umysłach pracowników decyduje o ich motywacji.”" },
+    { p: "Negatywną konsekwencją SILNEJ tożsamości organizacyjnej jest:", o: ["Próżniactwo grupowe", "Syndrom myślenia grupowego", "Perspektywa JA", "Tendencja do rywalizacji"], a: 1, e: "Silna tożsamość: myślenie grupowe, nieetyczne zachowania proorganizacyjne, większe wymagania wobec lidera. Próżniactwo grupowe to konsekwencja braku tożsamości." },
+    { p: "Która z metafor organizacji opisuje ją jako byt samoorganizujący się?", o: ["Maszyna", "Organizm", "Mózg", "Pole gry"], a: 2, e: "Mózg – byt samoorganizujący się." }
+  ] },
+{ t: "Motywacja do pracy: wartość pracy i teorie", short: "Pracę można cenić **samą w sobie** (satysfakcja, samonagradzanie) albo jako **środek do celu** (kalkulacja kosztów i zysków). **Motywacja** to mechanizmy uruchamiania, ukierunkowania, podtrzymania i zakończenia zachowania. Teorie motywowania pracowników dzielą się na **teorie potrzeb, celów, sprawiedliwości, oczekiwań i projektowania pracy**. Organizacja może zaspokajać każdy poziom **hierarchii Maslowa**.",
+  cards: [
+    { t: "Wartość pracy", src: "slajd 31", b: [{ table: [
+      ["Praca wartościowa sama w sobie", "Praca jako środek do celu poza nią"],
+      ["satysfakcja i „samonagradzanie”; skłonność do zwiększania wysiłku bez dodatkowych zachęt", "wkład pracy zależy od zysków i nagród; zachowanie jest wypadkową **kalkulacji kosztów i zysków**"]
+    ] }] },
+    { t: "Pięć grup teorii motywowania", src: "slajd 33", b: [{ ul: [
+      "**Teorie potrzeb**",
+      "**Teorie celów**",
+      "**Teorie sprawiedliwości** (porównania z innymi)",
+      "**Teorie oczekiwań** (porównanie ze standardami)",
+      "**Teorie projektowania pracy**"
+    ] }, { note: "Na slajdach są tylko nazwy grup; szczegóły teorii są w Adamiec i Kożusznik (2000), rozdz. 6, którego nie mamy." }] },
+    { t: "Hierarchia Maslowa w organizacji (za: Kożusznik, 2011, s. 51)", src: "slajd 34", b: [{ table: [
+      ["Potrzeba", "Jak organizacja ją zaspokaja"],
+      ["Fizjologiczne", "płace; bezpieczne i przyjemne warunki pracy"],
+      ["Bezpieczeństwa", "programy emerytalne i opieka zdrowotna; gwarancja dłuższego zatrudnienia; kariera wewnątrz organizacji"],
+      ["Afiliacji (przynależności)", "interakcje między pracownikami; udogodnienia socjalne i sportowe; imprezy integracyjne"],
+      ["Szacunku (uznania, prestiżu)", "praca wzmacniająca tożsamość; osiągnięcia, autonomia, odpowiedzialność, kontrola; informacja zwrotna o sukcesie; nagrody (finansowe, rzeczowe, awans, publiczne wyróżnienie)"],
+      ["Samorealizacji", "skłanianie do pełnego zaangażowania, pasji"]
+    ] }] }
+  ],
+  q: [
+    { p: "Która grupa teorii motywowania opiera się na porównaniach z innymi?", o: ["Teorie oczekiwań", "Teorie sprawiedliwości", "Teorie celów", "Teorie projektowania pracy"], a: 1, e: "Teorie sprawiedliwości – porównania z innymi; teorie oczekiwań – porównanie ze standardami." },
+    { p: "Programy emerytalne i gwarancja dłuższego zatrudnienia zaspokajają potrzebę:", o: ["Fizjologiczną", "Bezpieczeństwa", "Afiliacji", "Samorealizacji"], a: 1, e: "To sposoby zaspokajania potrzeby bezpieczeństwa." },
+    { p: "Motywacja jest definiowana jako mechanizmy odpowiedzialne za:", o: ["Tylko uruchomienie zachowania", "Uruchomienie, ukierunkowanie, podtrzymanie i zakończenie zachowania", "Wyłącznie wynik pracy", "Kompetencje pracownika"], a: 1, e: "Cztery elementy: uruchomienie, ukierunkowanie, podtrzymanie, zakończenie." }
+  ] },
+{ t: "Rodzaje motywacji i systemy motywacyjne", short: "Motywacja może dotyczyć **wejścia** do organizacji, **zadań**, **pracy** i **uczestnictwa**. **Motywacja zadaniowa** to „droga do celu”, **systemowa** to motywacja do uczestnictwa. **Wykonanie = kompetencje + motywacja**; w rekrutacji sprawdza się kompetencje i motywację do pracy w ogóle, a w trakcie pracy trzeba podtrzymywać też motywację do pracy **w tej** organizacji.",
+  cards: [
+    { t: "Motywacja zadaniowa i systemowa", src: "slajd 35", b: [{ table: [
+      ["Motywacja zadaniowa – „droga do celu”", "Motywacja systemowa – „do partycypacji, uczestnictwa”"],
+      ["zdolność pracownika do wykonania działania (**kompetencje**); związek działania z oczekiwanym **efektem**; związek efektu z **własnym celem** pracownika", "postrzeganie organizacji jako **atrakcyjnego środowiska** zaspokajającego różne potrzeby; **motywatory pozafinansowe**"]
+    ] }, "Na slajdzie motywacja dzieli się też ze względu na obiekt: **do wejścia, do zadań, do pracy, do uczestnictwa**."] },
+    { t: "Zasady systemów motywacyjnych i wnioski", src: "slajdy 36–37", b: [
+      "Ogólne zasady działania organizacji (systemy motywacyjne): zapewnianie **bezpieczeństwa** (w tym finansowego), **docenianie** osiągnięć, **stymulowanie** do większych wysiłków, umożliwianie **relacji** z innymi, promowanie **zdrowia i dobrostanu**.",
+      { ul: [
+        "Motywacji **nie można bezpośrednio obserwować** – wnioskujemy z zachowań i efektów.",
+        "**Motywacja ≠ wykonanie**; **wykonanie = kompetencje + motywacja**.",
+        "Odróżniamy motywację **do pracy w ogóle** i **do pracy w tej organizacji**.",
+        "W **rekrutacji** organizacja sprawdza: kompetencje (predyspozycje) i motywację do pracy w ogóle.",
+        "**W czasie pracy** organizacja: podnosi kompetencje, podtrzymuje motywację do pracy w ogóle, uruchamia i podtrzymuje motywację do pracy w tej organizacji."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Motywacja systemowa dotyczy:", o: ["Zdolności do wykonania zadania", "Postrzegania organizacji jako atrakcyjnego środowiska i motywatorów pozafinansowych", "Związku efektu z celem pracownika", "Wyłącznie premii"], a: 1, e: "Systemowa = do uczestnictwa: organizacja jako atrakcyjne środowisko, motywatory pozafinansowe." },
+    { p: "Co organizacja powinna sprawdzić w procesie rekrutacji?", o: ["Motywację do pracy w tej organizacji", "Kompetencje i motywację do pracy w ogóle", "Tylko wykształcenie", "Tożsamość organizacyjną"], a: 1, e: "W rekrutacji: kompetencje (predyspozycje) i motywacja do pracy w ogóle. Motywację do pracy w tej organizacji uruchamia się w czasie pracy." },
+    { p: "Zgodnie ze slajdami wykonanie to:", o: ["Motywacja", "Kompetencje + motywacja", "Kompetencje − stres", "Wynagrodzenie + kompetencje"], a: 1, e: "Wykonanie = kompetencje + motywacja; motywacja ≠ wykonanie." }
+  ] }
+],
+bib: [
+  "dr Czerw (2026). *Psychologia pracy i organizacji. Wykład 1: Organizacja i kontekst jej funkcjonowania; Motywacja do pracy* [slajdy]. Uniwersytet SWPS.",
+  "Literatura z sylabusa, której NIE ma w projekcie: Kożusznik, B. (2014). *Zachowania człowieka w organizacji*. PWE (rozdz. 11).",
+  "Rożnowski, B., Fortuna, P. (2020). *Psychologia biznesu*. PWN (rozdz. 1 i 14) – brak w projekcie.",
+  "Strelau, J. (red.) (2000). *Psychologia. Podręcznik akademicki* (t. 3). GWP (rozdz. 50 i 51) – brak w projekcie.",
+  "Adamiec, M., Kożusznik, B. (2000). *Zarządzanie zasobami ludzkimi. Aktor – kreator – inspirator*. Wydawnictwo Akade (rozdz. 6) – brak w projekcie."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>

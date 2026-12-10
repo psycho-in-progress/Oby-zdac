@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizacja jako marka</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f3f1ec; --ink:#1b1a22; --muted:#4a4857; --soft:#6b6878;
+  --line:#e4e1da; --accent:#5b3fa6; --accent-soft:#f1ecfb; --accent-ink:#ffffff;
+  --ok:#2f7a52; --ok-soft:#e3f2ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn-soft:#fff6e0; --warn-line:#e6c36a;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}}
+:root[data-theme="dark"]{
+  --bg:#17161c; --surface:#1f1e25; --sunk:#26252d; --ink:#f1eff6; --muted:#c4c1cf; --soft:#a19eae;
+  --line:#34323d; --accent:#b9a3f0; --accent-soft:#2b2540; --accent-ink:#17161c;
+  --ok:#7fcfa0; --ok-soft:#1d3528; --bad:#ff8a80; --bad-soft:#3a1f1d; --warn-soft:#332b17; --warn-line:#8a7130;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:.3em 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem}
+.meta span+span::before{content:" · ";color:var(--soft)}
+.time{margin-top:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.btn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 13px;font-size:.84rem}
+.btn:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.start{margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.terms td:first-child{font-weight:700;width:34%}
+.tablewrap{overflow-x:auto}
+.callout{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r);padding:12px 14px;font-size:.92rem;margin:16px 0}
+.callout>b:first-child{display:block;margin-bottom:2px}
+section.sec{margin-top:46px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{font-family:var(--f-mono);font-size:.95rem;color:var(--accent);font-weight:500}
+.short{background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.short p{margin:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+details.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 14px;font-weight:600}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .t{display:flex;gap:10px;align-items:baseline}
+details.card summary .t::before{content:"›";color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
+details.card[open] summary .t::before{transform:rotate(90deg)}
+.src{font-family:var(--f-mono);font-size:.72rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body ul,.body ol{padding-left:1.25em;margin:.7em 0}
+.body li{margin:.3em 0}
+.body p{margin:.7em 0}
+.check{margin-top:14px}
+.quiz{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font-family:var(--f-mono);font-size:.75rem;color:var(--soft);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--sunk);border:1.5px solid transparent;border-radius:9px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.expl b{color:var(--ink)}
+.all{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.bib{margin-top:44px}
+.bib h2{font-family:var(--f-display);font-size:1.5rem;margin:0 0 10px}
+.bib ol{padding-left:1.2em;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);line-height:1.55}
+.bib li{margin:.5em 0}
+/* nakładka testu / sesji */
+.overlay{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10}
+.overlay[hidden]{display:none}
+.ov-in{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:10px 0}
+.ov-head b{font-family:var(--f-display);font-size:1.35rem}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prog{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media print{.actions,.check,.all,.overlay{display:none!important} details.card{break-inside:avoid} details.card .body{display:block!important} body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="overlay" id="ov" hidden><div class="ov-in" id="ov-in"></div></div>
+<script>
+const N = ({
+title: "Organizacja jako marka",
+eyebrow: "Psychologia pracy i organizacji · Wykład A. Grochowskiej 3/4",
+meta: ["Slajdy „Wykład 3” A. Grochowskiej (60 slajdów)", "Keller (2014), rozdz. 2 i 3 (s. 65–154)", "sylabus: W4, cz. 1", "zagadnienie 2 z listy egzaminacyjnej"],
+notes: [
+  "To jedyny wykład, do którego **mamy obowiązkową lekturę**: Keller (2014), rozdz. 2 (Kapitał marki bazujący na konsumencie) i rozdz. 3 (Pozycjonowanie marki). Plik to skan; przepuściłam go przez OCR, więc cytaty mogą mieć drobne literówki. W kartach podaję strony książki.",
+  "**Pięć poziomów produktu i marki** slajdy przypisują Kellerowi (2013), ale w rozdz. 2–3, które mamy, tego modelu nie ma (Keller wspomina tylko „poziom ogólnego i oczekiwanego produktu” przy punktach wspólnych). Opisuję go ze slajdów.",
+  "Slajdy powołują się też na de Chernatony (2003), rozdz. 2 (różne sposoby rozumienia marki) i Kotlera (2005), rozdz. 14. **Tych książek nie ma w projekcie**; nie są w sylabusie, ale lista egzaminacyjna pyta o „różne sposoby rozumienia marki (za: de Chernatony, 2003)” – opisuję je ze slajdów."
+],
+terms: [
+  ["Kapitał marki bazujący na konsumencie (CBBE)", "Różnicujący wpływ, jaki wiedza o marce wywiera na reakcje konsumenta na marketing tej marki (Keller)."],
+  ["Wiedza o marce", "Węzeł marki w pamięci z powiązanymi skojarzeniami; dwa komponenty: świadomość marki i wizerunek marki."],
+  ["Wizerunek marki", "Spostrzeżenia na temat marki odzwierciedlone w skojarzeniach zapisanych w pamięci; sieć skojarzeń połączonych z marką."],
+  ["Punkty odróżniające ≠ punkty wspólne", "POD: atrybuty/zalety silnie kojarzone z marką, pozytywne, niedostępne w tym stopniu u konkurencji. POP: skojarzenia niekoniecznie unikalne, dzielone z innymi markami."],
+  ["Osobowość marki", "Konkretny zestaw cech ludzkich, które można przypisać marce (J. Aaker, 1997): szczerość, ekscytacja, kompetencja, wyrafinowanie, szorstkość."]
+],
+sections: [
+{ t: "Różne sposoby rozumienia marki (de Chernatony, 2003)", short: "De Chernatony wymienia **12 sposobów** rozumienia marki: od **logo** i **instrumentu prawnego** po **wizerunek** i **związek**. Prowadząca prosi, by zwracać uwagę na te, które da się interpretować przez **strukturę skojarzeniową** marki. Wszystkie te ujęcia łączy w jednym modelu **Keller**.",
+  cards: [
+    { t: "12 ujęć marki", src: "slajdy 3–30", b: [{ table: [
+      ["Marka jako…", "Istota (i związek ze skojarzeniami)"],
+      ["**Logo**", "znajomość marki buduje sieć skojarzeniową"],
+      ["**Instrument prawny**", "gwarancja ochrony prawnej: prawa własności, ochrona przed naśladowcami; procesy kategoryzacji – odkształcenia od prototypu (Posner i Keele, 1968)"],
+      ["**Firma**", "sieć skojarzeniowa: **dominacja korporacji** (np. Bank Millennium → rachunek, kredyt, lokata) vs **dominacja indywidualnej linii produktów** (Procter & Gamble → Ariel, Pampers, Wick)"],
+      ["**Czynnik ograniczający ryzyko**", "konsument wybiera markę o **najmniejszym ryzyku**, a nie największej użyteczności. Ryzyko: sposobu wykonania, finansowe, czasu, społeczne, psychologiczne → repozycjonowanie skojarzeń; segmentacja według spostrzeganego ryzyka"],
+      ["**Pozycjonowanie**", "konsumenci natychmiast kojarzą markę z **jedną lub kilkoma korzyściami funkcjonalnymi**; korzyści ustalają (badają) **konsumenci, nie menedżerowie**"],
+      ["**Osobowość**", "wartości emocjonalne: „kim byłaby marka, gdyby była człowiekiem?” (J. Aaker); przykłady marek miejsc: Poznań, Berlin, Paryż"],
+      ["**Wiązka wartości**", "funkcjonalnych i emocjonalnych (np. wartości IKEA); odróżnia markę od innych; wartości marki wpływają na zachowania konsumentów; wartość marki mierzą wskaźniki rynkowe (świadomość, postawa, preferencje, intencje, rekomendacje, lojalność) – to one tworzą **kapitał marki**"],
+      ["**Wizja**", "wizja ulepszania świata przyjęta przez menedżerów: intencje twórców (Benetton – harmonia społeczna) vs percepcja odbiorców (Apple – kreatywność)"],
+      ["**Dodawanie wartości**", "dodatkowe korzyści poza podstawowym produktem; daje przewagę i ułatwia wybór"],
+      ["**Wizerunek**", "zestaw skojarzeń nabywanych z czasem przez bezpośrednie lub pośrednie doświadczenie; ujęcie psychologii poznawczej – **sieciowe modele umysłu i pamięci**; zaangażowanie → trwałość sieci → emocje do marki"],
+      ["**Związek**", "personifikacja marki pozwala na „**związki**” z marką: relacja moje cechy i wartości – cechy i wartości marki; lojalność, „kult” marki"],
+      ["**Perspektywa wkładu**", "na slajdzie tylko nazwa"]
+    ] }] }
+  ],
+  q: [
+    { p: "Według ujęcia „marka jako czynnik ograniczający ryzyko” konsument wybiera markę:", o: ["O największej użyteczności", "O najmniejszym spostrzeganym ryzyku", "Najtańszą", "Najbardziej znaną"], a: 1, e: "Wybór marki o mniejszym stopniu ryzyka (wykonania, finansowego, czasu, społecznego, psychologicznego)." },
+    { p: "W ujęciu „marka jako pozycjonowanie” najważniejsze korzyści funkcjonalne powinni ustalać:", o: ["Menedżerowie", "Konsumenci (przez badania)", "Agencje reklamowe", "Prawnicy"], a: 1, e: "Wizerunki w umysłach menedżerów i konsumentów mogą się różnić." },
+    { p: "Które ujęcie marki odwołuje się wprost do sieciowych modeli pamięci?", o: ["Marka jako instrument prawny", "Marka jako wizerunek", "Marka jako wizja", "Marka jako logo"], a: 1, e: "Wizerunek = zestaw skojarzeń; podejście psychologii poznawczej." }
+  ] },
+{ t: "Kapitał marki bazujący na konsumencie (Keller)", short: "Keller definiuje **kapitał marki bazujący na konsumencie (CBBE)** jako **różnicujący wpływ wiedzy o marce na reakcje konsumenta na marketing tej marki**. Siła marki leży w tym, **co tkwi w umysłach konsumentów**. Wiedza o marce to **węzeł w sieci pamięci** ze skojarzeniami; ma dwa komponenty: **świadomość** i **wizerunek**. Kapitał powstaje, gdy konsument zna markę i ma **silne, pozytywne i unikalne** skojarzenia.",
+  cards: [
+    { t: "Definicja i trzy składniki", src: "Keller, s. 66–67", b: [
+      "Marka ma **pozytywny** kapitał, gdy konsumenci lepiej reagują na produkt i promocję, kiedy **marka jest znana**, niż gdy produkt ma fikcyjną nazwę lub jej nie ma; **negatywny** – gdy reagują gorzej.",
+      { ol: [
+        "**Efekt różnicujący** – bez różnic w reakcjach produkt jest „towarem” i konkuruje ceną.",
+        "**Wiedza o marce** – różnice wynikają z tego, czego konsument się dowiedział, co czuł, widział i słyszał.",
+        "**Reakcja konsumenta na marketing** – postrzeganie, preferencje i zachowania (wybór, pamięć reklam, reakcje na promocje, oceny rozszerzeń)."
+      ] },
+      "Przykład: **ślepe testy smaku** piwa – gdy pijący nie znają marki, prawie nie odróżniają piw; gdy znają, ich oceny są wyraźnie różne. Postrzeganie działania produktu zależy od wrażeń o marce.",
+      "**Kapitał marki jako most**: wydatki na marketing to **inwestycje** w wiedzę konsumentów (liczy się **jakość**, a nie ilość pieniędzy), a wiedza o marce wyznacza jej **kierunki na przyszłość** – prawdziwa wartość marki jest w rękach konsumentów."
+    ] },
+    { t: "Wiedza o marce w modelu sieci skojarzeniowej", src: "Keller, s. 69–71; slajdy 31–33 (Keller, 1993)", b: [
+      { ul: [
+        "**Model pamięci sieci skojarzeniowych**: pamięć to sieć **węzłów** (informacje, pojęcia) i **powiązań** (siła skojarzeń). Może zawierać informacje werbalne, wizualne, abstrakcyjne, kontekstowe.",
+        "Wiedza o marce = **węzeł marki** + powiązane skojarzenia → dwa komponenty: **świadomość marki** (siła węzła/śladu w pamięci) i **wizerunek marki** (zestaw skojarzeń).",
+        "Przykład Apple: przyjazny dla użytkownika, kreatywny, edukacja, publikowanie, innowacyjny, iPod, logo."
+      ] },
+      "**Źródła kapitału**: wysoki poziom świadomości i znajomości marki + **silne, pozytywne i unikalne** skojarzenia. Przy decyzjach mało angażujących **wystarczy sama świadomość**."
+    ] },
+    { t: "Korzyści marketingowe silnych marek („Po co produktowi marka?”)", src: "Keller, ilustr. 2.1; slajd 60", b: [{ ul: [
+      "lepsze postrzeganie działania produktu", "większa lojalność", "mniejsza wrażliwość na działania konkurencji", "mniejsza wrażliwość na kryzysy marketingowe", "większe marże", "**mniej elastyczna** reakcja na **podwyżki** cen", "**bardziej elastyczna** reakcja na **obniżki** cen", "większa współpraca handlowa i wsparcie", "większa skuteczność komunikacji marketingowej", "możliwości licencyjne", "więcej możliwości rozszerzania marki"
+    ] }] }
+  ],
+  q: [
+    { p: "Kapitał marki bazujący na konsumencie to:", o: ["Wartość księgowa marki", "Różnicujący wpływ wiedzy o marce na reakcje konsumenta na marketing tej marki", "Suma wydatków na reklamę", "Liczba lojalnych klientów"], a: 1, e: "Definicja Kellera; klucz to wiedza o marce w umysłach konsumentów." },
+    { p: "Dwa komponenty wiedzy o marce według Kellera to:", o: ["Cena i jakość", "Świadomość i wizerunek marki", "Lojalność i zaangażowanie", "Logo i slogan"], a: 1, e: "Świadomość (siła węzła) i wizerunek (skojarzenia)." },
+    { p: "Jak silna marka wpływa na reakcję konsumentów na zmiany cen?", o: ["Bardziej elastyczna na podwyżki, mniej na obniżki", "Mniej elastyczna na podwyżki, bardziej na obniżki", "Bez wpływu", "Mniej elastyczna na obie"], a: 1, e: "Konsumenci silnej marki słabiej reagują na podwyżki, a silniej na obniżki." },
+    { p: "Co pokazują ślepe testy smaku piwa?", o: ["Że konsumenci świetnie odróżniają marki", "Że bez znajomości marki konsumenci prawie nie odróżniają piw, a ze znajomością oceniają je różnie", "Że cena nie ma znaczenia", "Że reklama nie działa"], a: 1, e: "Postrzeganie produktu zależy od wiedzy o marce." }
+  ] },
+{ t: "Świadomość marki i skojarzenia: silne, pozytywne, unikalne", short: "**Świadomość marki** = **rozpoznanie** (potwierdzenie wcześniejszego kontaktu, gdy marka jest wskazówką) + **przywoływanie** (wydobycie marki z pamięci na hasło kategorii, potrzeby lub sytuacji). Ma **głębokość** i **szerokość**. Daje zalety **uczenia się, uwzględniania i wyboru**. **Wizerunek** buduje się skojarzeniami **silnymi, pozytywnymi i unikalnymi – w tej kolejności**.",
+  cards: [
+    { t: "Rozpoznanie, przywoływanie, głębokość i szerokość", src: "Keller, s. 72, 80–82", b: [{ table: [
+      ["Pojęcie", "Znaczenie"],
+      ["**Rozpoznanie marki**", "zdolność potwierdzenia wcześniejszego kontaktu z marką, gdy jest ona wskazówką; ważniejsze, gdy decyzje zapadają **w miejscu zakupu**"],
+      ["**Przywoływanie marki**", "wydobycie marki z pamięci na hasło kategorii, potrzeby albo sytuacji; ważniejsze, gdy decyzje zapadają **z dala od sklepu** (usługi, online)"],
+      ["**Głębokość świadomości**", "prawdopodobieństwo i łatwość, z jaką marka przyjdzie na myśl"],
+      ["**Szerokość świadomości**", "zakres sytuacji zakupu i użycia, w których marka przychodzi na myśl (np. sok „już nie tylko na śniadanie”, zupa Campbell)"]
+    ] }, "Lepiej **rozpoznajemy**, niż **przypominamy** sobie marki. Kategorie są w pamięci uporządkowane **hierarchicznie** (klasa → kategoria → typ → marka), a decyzje często zapadają „z góry na dół”. Czasem lepiej zwiększyć **szerokość** świadomości niż zmieniać postawy (zmiana nastawienia jest trudniejsza niż przypomnienie o marce w nowych sytuacjach)."] },
+    { t: "Trzy zalety świadomości i jej budowanie", src: "Keller, s. 72–74", b: [{ ul: [
+      "**Uczenie się** – świadomość wpływa na tworzenie i siłę skojarzeń; najpierw trzeba ustalić **węzeł marki**.",
+      "**Uwzględnianie** – marka trafia do **zbioru marek rozważanych**; przywołanie jednej marki może **hamować** przypominanie innych (efekt bodźca listy częściowej).",
+      "**Wybór** – przy niskim zaangażowaniu (brak **motywacji** albo **umiejętności** zakupowej; model **ELM**) konsumenci wybierają markę po prostu znaną (heurystyka).",
+      "**Budowanie**: powtarzanie ekspozycji (bardziej dla rozpoznania); dla przywoływania – powiązanie marki z **kategorią i wskazówkami zakupu** (slogan, dżingiel, logo, opakowanie)."
+    ] }] },
+    { t: "Siła, pozytywność, unikalność skojarzeń", src: "Keller, s. 75–78, 85", b: [{ table: [
+      ["Wymiar", "Od czego zależy"],
+      ["**Siła**", "im głębiej myślimy o informacji i łączymy ją z wiedzą o marce, tym silniej; liczy się **znaczenie dla osoby** i **spójność** przekazu w czasie. Najsilniejsze skojarzenia daje **bezpośrednie doświadczenie**; reklama tworzy **najsłabsze**"],
+      ["**Pozytywność**", "atrakcyjność skojarzenia: czy jest **istotne, wyróżniające i wiarygodne**; i czy firma może je zrealizować"],
+      ["**Unikalność**", "trwała przewaga konkurencyjna / „unikalna propozycja sprzedaży”; ale skojarzenia **dzielone** z innymi markami ustalają **członkostwo w kategorii**"]
+    ] }, "Kolejność jest ważna: unikalne skojarzenie nic nie da, jeśli nie jest pozytywne, a pozytywne – jeśli nie jest silne. Skojarzenia zależą też od **kontekstu** (FedEx: kolor opakowania nieważny przy wyborze, ale buduje świadomość)."] }
+  ],
+  q: [
+    { p: "Gdy większość decyzji zapada w sklepie, przy widocznym opakowaniu, ważniejsze jest:", o: ["Przywoływanie marki", "Rozpoznanie marki", "Odbicie marki", "Mantra marki"], a: 1, e: "Rozpoznanie – marka sama jest wskazówką; przywoływanie ważne z dala od punktu sprzedaży." },
+    { p: "Szerokość świadomości marki to:", o: ["Łatwość przypomnienia marki", "Zakres sytuacji zakupu i użycia, w których marka przychodzi na myśl", "Liczba produktów pod marką", "Zasięg reklamy"], a: 1, e: "Głębokość = łatwość i prawdopodobieństwo; szerokość = zakres sytuacji." },
+    { p: "Które źródło tworzy według Kellera najsłabsze skojarzenia?", o: ["Bezpośrednie doświadczenie", "Opinie innych", "Źródła kształtowane przez firmę, np. reklamy", "Własne użytkowanie"], a: 2, e: "Reklamy tworzą najsłabsze skojarzenia i najłatwiej je zmienić." },
+    { p: "W jakiej kolejności muszą być spełnione warunki skojarzeń budujących kapitał marki?", o: ["Unikalne, pozytywne, silne", "Silne, pozytywne, unikalne", "Pozytywne, unikalne, silne", "Kolejność nie ma znaczenia"], a: 1, e: "Silne → pozytywne → unikalne." }
+  ] },
+{ t: "Piramida marki Kellera", short: "Budowanie marki to **cztery kroki** (każdy zależy od poprzedniego): **tożsamość** („Kim jesteś?”) → **znaczenie** („Czym jesteś?”) → **reakcje** („Co z tobą?”) → **związki** („Co z nami?”). Kroki opisuje **sześć elementów**: **wymienianie marki na pierwszym miejscu** (salience), **działanie** i **wyobrażenia**, **opinie** i **odczucia**, **odbicie** (współdźwięczenie, resonance). Lewa strona piramidy to droga **racjonalna**, prawa – **emocjonalna**.",
+  cards: [
+    { t: "Schemat piramidy", src: "Keller, s. 78–79, ilustr. 2.5–2.6; slajdy 35–37 (Keller, 2001)", b: [{ table: [
+      ["Etap (pytanie)", "Element (lewa – racjonalna)", "Element (prawa – emocjonalna)", "Cel etapu"],
+      ["4. **Związki** („Co z nami?”)", "**Odbicie / współdźwięczenie** (resonance)", "", "intensywna, aktywna lojalność"],
+      ["3. **Reakcje** („Co z tobą?”)", "**Opinie** (oceny konsumentów)", "**Odczucia** (uczucia konsumentów)", "pozytywne, dostępne reakcje"],
+      ["2. **Znaczenie** („Czym jesteś?”)", "**Działanie** (prezentowanie się marki)", "**Wyobrażenia** o marce", "silne, pozytywne, unikalne skojarzenia; punkty wspólne i odróżniające"],
+      ["1. **Tożsamość** („Kim jesteś?”)", "**Wymienianie marki na pierwszym miejscu** (salience, rozpoznawanie)", "", "głęboka i szeroka świadomość marki"]
+    ] }, "Na szczycie slajd wskazuje **istotę marki** – może ją wyrazić jedno słowo lub krótkie hasło. Silne marki idą **obiema drogami naraz** (dwoistość: umysł i serce)."] },
+    { t: "Elementy piramidy – podwymiary i znaczenie psychologiczne", src: "Keller, s. 79–91", b: [{ table: [
+      ["Element", "Podwymiary", "Znaczenie psychologiczne i marketingowe"],
+      ["**Wymienianie na pierwszym miejscu**", "identyfikacja kategorii; zaspokajane potrzeby", "świadomość: jak często i łatwo marka jest przywoływana; struktura kategorii w pamięci"],
+      ["**Działanie**", "(1) podstawowe składniki i dodatkowe cechy; (2) niezawodność, trwałość, sprawność; (3) skuteczność, wydajność i **empatia** obsługi; (4) styl i projekt; (5) cena", "zaspokajanie potrzeb **funkcjonalnych**; sedno kapitału to sam produkt"],
+      ["**Wyobrażenia**", "profile użytkowników (demograficzne i psychograficzne); sytuacje kupna i użycia; **osobowość i wartości**; historia, dziedzictwo i doświadczenia", "zaspokajanie potrzeb **psychicznych i społecznych**; abstrakcyjne, nieuchwytne aspekty marki"],
+      ["**Opinie**", "**jakość**; **wiarygodność** (wiedza fachowa, solidność, pozytywne wrażenia); **uwzględnianie** (rozwaga); **wyższość**", "osobiste oceny łączące skojarzenia z działaniem i wyobrażeniami („głowa”)"],
+      ["**Odczucia**", "**ciepło, zabawa, ekscytacja** (doświadczalne, natychmiastowe); **bezpieczeństwo, akceptacja społeczna, szacunek do siebie** (osobiste, trwałe)", "emocjonalne reakcje na markę i jej program („serce”)"],
+      ["**Odbicie (resonance)**", "**lojalność behawioralna**; **przywiązanie** wynikające z nastawienia; **poczucie wspólnoty**; **aktywne zaangażowanie**", "intensywność i aktywność więzi; konsument jako „**apostoł marki**”"]
+    ] }] },
+    { t: "Ważne szczegóły z Kellera", src: "Keller, s. 84–91, 95", b: [{ ul: [
+      "**Osobowość marki** kształtuje każdy element marketingu, ale szczególnie **reklama** (antropomorfizacja, personifikacja, wyobrażenie użytkownika). Konsumenci często wybierają marki o osobowości **spójnej z ich obrazem siebie** (czasem pożądanym, nie rzeczywistym) – bardziej przy produktach używanych **publicznie**; osoby o wysokim **samomonitorowaniu** wybierają marki pasujące do sytuacji.",
+      "**Wiarygodność marki**: czy firma jest (1) **kompetentna**, innowacyjna, liderem (wiedza fachowa), (2) **godna zaufania** (solidność), (3) **zabawna, interesująca, warta czasu** (pozytywne wrażenia).",
+      "**Lojalność behawioralna jest konieczna, ale niewystarczająca** – odbicie wymaga silnego osobistego przywiązania. Samo zadowolenie nie wystarcza (Xerox: klienci dający 4 na 5 sześciokrotnie częściej odchodzili niż ci dający 5).",
+      "Odbicie ma dwa wymiary: **intensywność** (przywiązanie, wspólnota) i **aktywność** (częstość zakupów, działania poza zakupem). Przykłady wspólnot: Harley Owners Group, grupy Apple, Jeep Jamboree.",
+      "**Dwoistość** (racjonalne + emocjonalne) i **bogactwo** (wiele dróg do znaczenia) cechują silne marki; **nie ma drogi na skróty** – często pomija się krok tożsamości."
+    ] }] }
+  ],
+  q: [
+    { p: "Który element piramidy Kellera odpowiada na pytanie „Co z nami?”", o: ["Wymienianie na pierwszym miejscu", "Działanie", "Opinie", "Odbicie (współdźwięczenie)"], a: 3, e: "Związki – odbicie marki: lojalność, przywiązanie, wspólnota, zaangażowanie." },
+    { p: "Wiarygodność marki według Kellera należy do:", o: ["Działania", "Wyobrażeń", "Opinii", "Odczuć"], a: 2, e: "Opinie: jakość, wiarygodność, uwzględnianie, wyższość." },
+    { p: "Profile użytkowników i historia marki to podwymiary:", o: ["Działania", "Wyobrażeń", "Odczuć", "Odbicia"], a: 1, e: "Wyobrażenia: profile użytkowników, sytuacje kupna i użycia, osobowość i wartości, historia i dziedzictwo." },
+    { p: "Które odczucia Keller nazywa osobistymi i trwałymi?", o: ["Ciepło, zabawa, ekscytacja", "Bezpieczeństwo, akceptacja społeczna, szacunek do siebie", "Jakość i wyższość", "Lojalność i wspólnota"], a: 1, e: "Pierwsze trzy są doświadczalne i natychmiastowe, kolejne trzy osobiste i trwałe." },
+    { p: "Prawa strona piramidy Kellera reprezentuje drogę:", o: ["Racjonalną", "Emocjonalną", "Cenową", "Prawną"], a: 1, e: "Lewa (działanie, opinie) – racjonalna; prawa (wyobrażenia, odczucia) – emocjonalna." },
+    { p: "Empatia obsługi to podwymiar:", o: ["Działania marki", "Odczuć", "Odbicia", "Opinii"], a: 0, e: "Działanie: skuteczność, wydajność i empatia obsługi." }
+  ] },
+{ t: "Osobowość marki (J. Aaker)", short: "**Osobowość marki** to zestaw cech ludzkich przypisywanych marce (**J. Aaker, 1997**). Pięć wymiarów: **szczerość, ekscytacja, kompetencja, wyrafinowanie, szorstkość**. Polska adaptacja skali ma **42 określenia** (Cichowska i in., 2003). Osobowość marki może być **podobna** do osobowości konsumenta albo ją **uzupełniać**.",
+  cards: [
+    { t: "Pięć wymiarów osobowości marki", src: "slajdy 38–40 (Aaker, 1997); Keller, s. 84", b: [{ table: [
+      ["Wymiar", "Przykładowe cechy (slajd / Keller)"],
+      ["**Szczerość**", "mocno stąpająca po ziemi, uczciwa, zdrowa, pogodna (praktyczny, szczery, zdrowy, wesoły)"],
+      ["**Ekscytacja**", "śmiała, uduchowiona, pomysłowa, nowoczesna (pełen werwy, na czasie)"],
+      ["**Kompetencja**", "godna zaufania, inteligentna, odnosząca sukces (niezawodny)"],
+      ["**Wyrafinowanie**", "z wyższej klasy, czarująca"],
+      ["**Szorstkość**", "lubiąca aktywność na powietrzu, twarda (traperski, surowy)"]
+    ] }, "Narzędzie: kwestionariusz **42 określeń** ocenianych na skali 1–5 („wyobraź sobie, że marka jest osobą”), część pozycji punktowana odwrotnie; polska adaptacja: Cichowska, Kowalska, Pyka i Traczyk (2003)."] },
+    { t: "Przykład: osobowość marek miast (Kaczmarek, 2013)", src: "slajdy 41–43", b: [
+      "Badanie studentów z Warszawy, Gdańska, Poznania i Wrocławia, **N = 104**. Najsilniejsze cechy marki **Poznań**: **ekscytacja** (imprezy, Malta, „Miasto doznań”) i **kompetencja** (targi, MTP, przedsiębiorczość, intelekt). Są w pewnej sprzeczności („**twórcze napięcie**”), ale uzupełniają się i tworzą **synergię** – istotą marki są „kontrasty, a raczej synergia”.",
+      "**Mapy poznawcze** marek miast (skalowanie wielowymiarowe) ze skojarzeniowego indeksu podobieństwa wyglądają inaczej dla studentów z Poznania i z Warszawy."
+    ] },
+    { t: "Osobowość marki a osobowość konsumenta", src: "slajd 17 wykładu o segmentacji; Keller, s. 84–85", b: [{ table: [
+      ["Podobieństwo", "Uzupełnianie"],
+      ["marka ma takie cechy jak konsument; konsumenci wybierają marki spójne z obrazem siebie (rzeczywistym lub pożądanym)", "marka kompensuje brak danych cech u konsumenta – „uwodzi” go"]
+    ] }] }
+  ],
+  q: [
+    { p: "Który wymiar NIE należy do osobowości marki J. Aaker?", o: ["Szczerość", "Ekscytacja", "Neurotyczność", "Szorstkość"], a: 2, e: "Pięć wymiarów: szczerość, ekscytacja, kompetencja, wyrafinowanie, szorstkość." },
+    { p: "Cechy „godna zaufania, inteligentna, odnosząca sukces” to wymiar:", o: ["Szczerości", "Kompetencji", "Wyrafinowania", "Ekscytacji"], a: 1, e: "Kompetencja." },
+    { p: "Najsilniejsze cechy marki Poznań w badaniu Kaczmarek (2013) to:", o: ["Szczerość i szorstkość", "Ekscytacja i kompetencja", "Wyrafinowanie i szczerość", "Kompetencja i szorstkość"], a: 1, e: "Ekscytacja i kompetencja – w twórczym napięciu, dające synergię." }
+  ] },
+{ t: "Pozycjonowanie marki", short: "**Pozycjonowanie** to projektowanie oferty i wizerunku tak, by zajmowały **jasne i istotne miejsce w umysłach** klientów. Psychologicznie: budowanie **struktury skojarzeniowej** – maksymalnie **przybliżyć markę do konsumenta i oddalić od konkurencji**, tworząc **mapę poznawczą** (skalowanie wielowymiarowe). Keller: trzeba ustalić **ramę odniesienia** (rynek docelowy, konkurencja) oraz **punkty wspólne i odróżniające**, a esencję ująć w **mantrze marki**.",
+  cards: [
+    { t: "Pozycjonowanie ze skojarzeń (slajdy)", src: "slajdy 34, 36 (Keller, 2013; Kim i Oh, 2020)", b: [{ ul: [
+      "Tworzenie wartości marki = budowanie jej **struktury skojarzeniowej** w umysłach konsumentów.",
+      "Cel: **przybliżyć markę do konsumenta i oddalić od konkurencji** → produkty marki są **najbardziej preferowane** w kategorii. Środek: **kształtowanie skojarzeń**.",
+      "Podstawą są skojarzenia **silne, pozytywne i wyjątkowe** (points-of-difference): cechy, które konsument kojarzy z marką i jest przekonany, że **nie znajdzie ich w takim samym stopniu** u konkurencji.",
+      "Pozycjonowanie to **tworzenie mapy poznawczej** w umyśle konsumenta; ta struktura kieruje preferencjami i wyborami. Określenie **podobieństwa znaczeniowego i percepcyjnego** między markami → **skalowanie wielowymiarowe** → strategia.",
+      "**Możliwości interpretacyjne**: na mapie widać, które marki konsument uważa za podobne, gdzie jest „**marka idealna**” i jak daleko od niej jest nasza (np. mapy miast u Kaczmarek)."
+    ] }] },
+    { t: "Rama odniesienia, punkty wspólne i odróżniające (Keller, rozdz. 3)", src: "Keller, s. 116–129", b: [
+      "Pozycjonowanie wymaga wiedzy: **(1) kto jest klientem docelowym, (2) kim są główni rywale, (3) w czym marka jest podobna do konkurencji, (4) czym się różni.**",
+      { table: [
+        ["Pojęcie", "Treść"],
+        ["**Rynek docelowy**", "segmentacja: opisowa (demograficzna, psychograficzna, geograficzna) lub **behawioralna** (status użytkownika, stopień i okazje użycia, lojalność, poszukiwane korzyści – najbardziej przydatna). Kryteria segmentu: rozpoznawalność, rozmiar, dostępność, elastyczność reakcji; nadrzędnie – opłacalność"],
+        ["**Punkty odróżniające (POD)**", "atrybuty lub zalety silnie kojarzone z marką, oceniane pozytywnie, niedostępne w tym samym zakresie u konkurencji; mogą dotyczyć działania lub wizerunku; pokrewne pojęcia: **USP** (unikalna propozycja sprzedaży) i **SCA** (trwała przewaga konkurencyjna)"],
+        ["**Punkty wspólne (POP) kategorii**", "warunki konieczne (nie wystarczające) uznania marki za członka kategorii; „bilet wstępu” (np. bank musi mieć bankomaty)"],
+        ["**Punkty wspólne (POP) konkurencyjne**", "skojarzenia **niwelujące punkty odróżniające konkurencji** (Miller Lite: „świetny smak” jako POP + „mniej sycące” jako POD)"]
+      ] },
+      "Dla POP wystarczy „**strefa tolerancji**” – marka ma być „wystarczająco dobra”. Zalecenie: najpierw poinformować o **przynależności do kategorii**, potem pokazać POD.",
+      "**Kryteria atrakcyjności POD** (z punktu widzenia konsumenta): **znaczenie, charakterystyczność, wiarygodność**. **Kryteria wykonalności** (firma): **realność, zrozumiałość, trwałość**.",
+      "Gdy POP i POD się wykluczają (np. smak vs kalorie): **oddziel atrybuty** (dwie kampanie), **wykorzystaj kapitał innej jednostki** (osoba, marka, wydarzenie), **przedefiniuj związek** (Apple: łatwy = naprawdę używany = potężny). Pozycjonowanie z czasem pogłębia się przez **laddering** (np. wg hierarchii Maslowa)."
+    ] },
+    { t: "Główne skojarzenia i mantra marki", src: "Keller, s. 136–141, 146–147", b: [{ ul: [
+      "**Mapa mentalna marki** – wszystkie skojarzenia i reakcje danego rynku („Co przychodzi ci do głowy, kiedy myślisz o tej marce?”).",
+      "**Główne skojarzenia marki** – 5–10 najważniejszych abstrakcyjnych skojarzeń; podstawa POP i POD.",
+      "**Mantra marki** – „serce i dusza” marki: **3–5 słów** oddających esencję pozycjonowania, głównie dla **pracowników i partnerów** (internal branding). Elementy: **funkcja marki + modyfikator opisowy + modyfikator emocjonalny**. Nike: „**autentyczne sportowe działanie**”; Disney: „**wesoła rodzinna rozrywka**” (Disney odrzucił np. fundusz powierniczy). Dobra mantra **komunikuje, upraszcza, inspiruje**.",
+      "**Audyt marki** = **inwentaryzacja** (profil wszystkich elementów marki i marketingu) + **rozpoznanie** (badanie wiedzy konsumentów)."
+    ] }] }
+  ],
+  q: [
+    { p: "Na czym polega pozycjonowanie marki ze skojarzeń?", o: ["Na obniżaniu ceny", "Na kształtowaniu skojarzeń tak, by przybliżyć markę do konsumenta i oddalić od konkurencji w jego mapie poznawczej", "Na zwiększaniu liczby reklam", "Na zmianie logo"], a: 1, e: "Pozycjonowanie to budowanie struktury skojarzeniowej / mapy poznawczej." },
+    { p: "Jaka metoda statystyczna służy do tworzenia map poznawczych marek?", o: ["Analiza wariancji", "Skalowanie wielowymiarowe", "Regresja logistyczna", "Test chi-kwadrat"], a: 1, e: "Skalowanie wielowymiarowe na podstawie podobieństwa marek." },
+    { p: "Punkty wspólne kategorii to:", o: ["Skojarzenia unikalne dla marki", "Warunki konieczne, ale niewystarczające, by marka była uznana za członka kategorii", "Skojarzenia niwelujące przewagę konkurenta", "Mantra marki"], a: 1, e: "POP kategorii – „bilet wstępu”; POP konkurencyjne niwelują POD rywali." },
+    { p: "Które kryteria POD ocenia się z punktu widzenia konsumenta?", o: ["Realność, zrozumiałość, trwałość", "Znaczenie, charakterystyczność, wiarygodność", "Cena, jakość, dostępność", "Siła, liczba, spójność"], a: 1, e: "Atrakcyjność (konsument): znaczenie, charakterystyczność, wiarygodność. Wykonalność (firma): realność, zrozumiałość, trwałość." },
+    { p: "Mantra marki Disney to:", o: ["„Autentyczne sportowe działanie”", "„Wesoła rodzinna rozrywka”", "„Jedzenie, znajomi, zabawa”", "„Think. Feel. Drive.”"], a: 1, e: "Nike – autentyczne sportowe działanie; McDonald’s – food, folks, fun." }
+  ] },
+{ t: "Pięć poziomów produktu i marki", short: "Keller (2013) opisuje **pięć poziomów** produktu: **podstawowe korzyści**, **poziom rodzajowy**, **oczekiwany**, **rozszerzony (dodatkowe właściwości)** i **potencjalny**. Poziom rodzajowy daje **punkty wspólne** (skojarzenia **rodzajowe**), poziom rozszerzony – **punkty odróżniające** (skojarzenia **markowe i osobiste**). Pozycjonowanie marki produktu to zdefiniowanie **dodatkowych właściwości jako cech wyróżniających**.",
+  cards: [
+    { t: "Pięć poziomów", src: "slajd 44 (Keller, 2013)", b: [{ table: [
+      ["Poziom", "Opis", "Rodzaj skojarzeń"],
+      ["1. **Podstawowe korzyści** (core benefit)", "kluczowe potrzeby konsumenta, które produkt spełnia", ""],
+      ["2. **Rodzajowy** (generic product)", "podstawowa wersja z właściwościami niezbędnymi i wspólnymi dla wszystkich marek tego rodzaju", "**punkty wspólne** (points-of-parity) → skojarzenia **rodzajowe**"],
+      ["3. **Oczekiwany** (expected product)", "cechy, których konsumenci oczekują, rozważając zakup", ""],
+      ["4. **Rozszerzony / dodatkowe właściwości** (augmented)", "dodatkowe cechy odróżniające od konkurencji", "**punkty odróżniające** → skojarzenia **markowe i osobiste**"],
+      ["5. **Potencjalny** (potential)", "cechy, których produkt jeszcze nie ma, a mogą być dodane", ""]
+    ] }] },
+    { t: "Zastosowanie w strategii: rodzaje cech różnicujących", src: "slajdy 45–46", b: [{ ul: [
+      "**Cechy percepcyjne** – np. kolor: Coca-Cola – czerwony, Play – fioletowy.",
+      "**Cechy oparte na korzyściach lub wizerunku** – Volvo – bezpieczeństwo; Merci – wdzięczność.",
+      "**Cechy symboliczne** (często niewidoczne) – tradycja, dziedzictwo, kultura.",
+      "W strukturze skojarzeniowej umysłu wyróżnia się skojarzenia **markowe**, **rodzajowe** i **osobiste** (przykład Żywca: markowe – „z historią”, „marka z tradycją”; rodzajowe – schłodzone, jasne, orzeźwiające; osobiste – mecz, spotkanie z kolegami, wakacje)."
+    ] }] }
+  ],
+  q: [
+    { p: "Który poziom produktu dostarcza punktów odróżniających?", o: ["Podstawowe korzyści", "Rodzajowy", "Rozszerzony (dodatkowe właściwości)", "Potencjalny"], a: 2, e: "Augmented – dodatkowe cechy odróżniające; rodzajowy daje punkty wspólne." },
+    { p: "Kojarzenie Coca-Coli z kolorem czerwonym to cecha różnicująca:", o: ["Percepcyjna", "Symboliczna", "Oparta na korzyściach", "Rodzajowa"], a: 0, e: "Kolor to cecha percepcyjna." },
+    { p: "„Schłodzone, jasne, orzeźwiające” w skojarzeniach do piwa to skojarzenia:", o: ["Markowe", "Rodzajowe", "Osobiste", "Symboliczne"], a: 1, e: "Odnoszą się do produktu (kategorii), nie do marki." }
+  ] },
+{ t: "Skojarzeniowa struktura marki: marki znane i nieznane, utrata kontroli", short: "**Wiedza o marce → sieć skojarzeń → wizerunek**; **wartość marki** to silne, pozytywne i różnicujące skojarzenia w pamięci. **Marki znane** mają rozbudowaną, łatwo dostępną sieć i są **odporne na kontekst**, ale konsument **traci czujność**. Przy **markach nieznanych** jest większa czujność i wysiłek. Badania Grochowskiej i in. (2021): **utrata kontroli** (bezradność) zmienia sieć skojarzeń – więcej skojarzeń **rodzajowych**, mniej **markowych i osobistych**.",
+  cards: [
+    { t: "Marki znane i nieznane", src: "slajdy 47–49", b: [{ table: [
+      ["Marki znane", "Marki nieznane"],
+      ["sieć skojarzeniowa silnie rozbudowana i **łatwo dostępna**; struktury dobrze utrwalone; większa wiedza = większa **odporność na informacje kontekstowe**; różnicowanie „łatwo dostępne” → konsument **nie wkłada wysiłku i traci czujność** w selekcji informacji", "**większa czujność** i lepsze różnicowanie między markami; **większy wysiłek poznawczy**"]
+    ] }, "Źródła: Anderson (1983); Keller (1993); Campbell i Keller (2003); Wänke, Bless i Schwarz (1998) i in."] },
+    { t: "Badania: czy brak kontroli zmienia strukturę skojarzeń marki?", src: "slajdy 50–59 (Grochowska, Gąsiorowska i Hajda, 2021)", b: [
+      "**Badanie 1** (N = 60): manipulacja **poczuciem kontroli vs utraty kontroli** (wspomnienie autobiograficzne sytuacji konsumenckiej) → wolne skojarzenia do marki piwa (np. Żywiec, 1 min) → ocena jakości → podobieństwo par marek (1–10), marki **znane i nieznane**. **Badanie 2** (N = 60): zamiast manipulacji **skala bezradności konsumenckiej** (30 stwierdzeń, np. „Gubię się w natłoku informacji”).",
+      { ul: [
+        "W braku kontroli **silniejsza aktywacja cech rodzajowych**, mniej skojarzeń **markowych** niż rodzajowych, **mniej skojarzeń osobistych**.",
+        "Utrata kontroli → więcej skojarzeń **percepcyjnych** (zielona butelka, schłodzone piwo), mniej znaczeniowych → sieć na poziomie **produktu**, a nie marki → **utrudniona komunikacja marketingowa**. Osoby bez kontroli „trzymają się tego, co widzą”.",
+        "Mniej skojarzeń osobistych → trudniej włączyć markę do sieci (skojarzenia osobiste łączą się z **pamięcią autobiograficzną**).",
+        "Wniosek: skuteczną strategię trzeba budować na skojarzeniach **powszechnych** (**mapa konsensusu**, Zaltman, 2003; John i in., 2006)."
+      ] }
+    ] }
+  ],
+  q: [
+    { p: "Dlaczego przy markach znanych konsument może tracić czujność?", o: ["Bo nie lubi tych marek", "Bo różnicowanie jest łatwo dostępne i nie wkłada wysiłku poznawczego", "Bo nie ma wiedzy o nich", "Bo są drogie"], a: 1, e: "Znana sieć jest dostępna automatycznie; przy nieznanych markach rośnie czujność i wysiłek." },
+    { p: "Jak utrata kontroli zmienia skojarzenia do marki (Grochowska i in., 2021)?", o: ["Więcej skojarzeń markowych i osobistych", "Więcej skojarzeń rodzajowych/percepcyjnych, mniej markowych i osobistych", "Brak zmian", "Więcej skojarzeń emocjonalnych"], a: 1, e: "Bezradni trzymają się tego, co widzą: sieć na poziomie produktu, nie marki." },
+    { p: "Na jakich skojarzeniach warto budować strategię marketingową według wniosków z badań?", o: ["Na osobistych", "Na powszechnych (mapa konsensusu)", "Na negatywnych", "Na rodzajowych"], a: 1, e: "Skojarzenia osobiste różnią się między ludźmi; strategia musi opierać się na wspólnych." }
+  ] }
+],
+bib: [
+  "Grochowska, A. (2026). *Psychologia pracy i organizacji. Wykład 3: Organizacja jako marka* [slajdy]. Uniwersytet SWPS.",
+  "Keller, K.L. (2014). *Strategiczne zarządzanie marką*. Wolters Kluwer SA. Rozdz. 2: Kapitał marki bazujący na konsumencie; rozdz. 3: Pozycjonowanie marki (s. 65–154) [skan, w projekcie].",
+  "Grochowska, A., Gąsiorowska, M., Hajda, P. (2021). Does a lack of control alter associative structure of brands? W: M.K.J. Waiguny, S. Rosengren (red.), *Advances in Advertising Research* (t. XI). Springer [cytowane na slajdach, brak w projekcie].",
+  "Aaker, J. (1997). Dimensions of brand personality. *Journal of Marketing Research*, 34, 347–356 [cytowane na slajdach].",
+  "Poza sylabusem, cytowane na slajdach, brak w projekcie: de Chernatony, L. (2003). *Marka: wizja i tworzenie marki*. GWP (rozdz. 2, s. 32–66); Kotler, P. (2005). *Marketing*. Rebis (rozdz. 14, s. 421–438)."
+]
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// lekki markdown: **pogrubienie**, *kursywa*
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+
+function block(b){
+  if (typeof b === "string") return `<p>${md(b)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol${b.start ? ` start="${b.start}"` : ""}>${b.ol.map(x => `<li>${md(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.note) return `<div class="callout"><b>Uwaga</b>${md(b.note)}</div>`;
+  return "";
+}
+
+const allQ = [];
+N.sections.forEach((s, si) => s.q.forEach((q, qi) => allQ.push({ ...q, si, id: si + "-" + qi })));
+
+function qHtml(q, num){
+  return `<div class="q" data-q="${q.id}"><span class="qn">Pytanie ${num}</span><p class="qt">${md(q.p)}</p>
+    ${q.o.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(97 + i)}) ${md(o)}</button>`).join("")}
+    <p class="expl" hidden></p></div>`;
+}
+
+function render(){
+  const words = document.body.innerText ? 0 : 0;
+  let h = `<header><div class="eyebrow">${esc(N.eyebrow)}</div><h1>${esc(N.title)}</h1>
+    <div class="meta">${N.meta.map(m => `<span>${md(m)}</span>`).join("")}</div>
+    <div class="time" id="time"></div>
+    <div class="actions"><button class="btn" data-act="test">Test z tego materiału</button><button class="btn ghost" data-act="sesja">Tryb sesji</button></div></header>`;
+  (N.notes || []).forEach(n => h += `<div class="callout"><b>Uwaga</b>${md(n)}</div>`);
+  h += `<section class="start"><p class="label">Pojęcia na start</p><div class="tablewrap"><table class="terms"><tbody>${N.terms.map(t => `<tr><td>${md(t[0])}</td><td>${md(t[1])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  N.sections.forEach((s, si) => {
+    const qs = allQ.filter(q => q.si === si);
+    h += `<section class="sec" id="s${si + 1}"><h2><span class="n">${String(si + 1).padStart(2, "0")}</span>${md(s.t)}</h2>
+      <div class="short"><p class="label">W skrócie</p><p>${md(s.short)}</p></div>
+      ${s.cards.map(c => `<details class="card"><summary><span class="t">${md(c.t)}</span><span class="src">${esc(c.src)}</span></summary><div class="body">${c.b.map(block).join("")}</div></details>`).join("")}
+      ${(s.notes || []).map(n => `<div class="callout"><b>Uwaga</b>${md(n)}</div>`).join("")}
+      ${qs.length ? `<div class="check"><button class="btn small ghost" data-act="sec" data-si="${si}">Sprawdź tę sekcję (${qs.length})</button><div class="quiz" id="quiz-${si}" hidden></div></div>` : ""}
+    </section>`;
+  });
+  h += `<div class="all"><button class="btn" data-act="test">Sprawdź cały wykład (${allQ.length})</button></div>`;
+  h += `<section class="bib"><h2>Bibliografia</h2><ol>${N.bib.map(b => `<li>${md(b)}</li>`).join("")}</ol></section>`;
+  document.getElementById("app").innerHTML = h;
+  const w = document.getElementById("app").textContent.split(/\s+/).length;
+  document.getElementById("time").textContent = "ok. " + Math.max(5, Math.round(w / 170)) + " min czytania · " + allQ.length + " pytań";
+}
+
+function answer(qEl, i){
+  const q = allQ.find(x => x.id === qEl.dataset.q); if (!q || qEl.dataset.done) return false;
+  qEl.dataset.done = "1";
+  qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); });
+  const e = qEl.querySelector(".expl"); e.hidden = false;
+  e.innerHTML = `<b>${i === q.a ? "Dobrze." : "Poprawna odpowiedź: " + String.fromCharCode(97 + q.a) + ")."}</b> ${md(q.e)}`;
+  return i === q.a;
+}
+
+const ov = document.getElementById("ov"), ovIn = document.getElementById("ov-in");
+let sesja = null;
+function openTest(){
+  ovIn.innerHTML = `<div class="ov-head"><b>Test z tego materiału</b><span class="score" id="sc">0 / ${allQ.length}</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="quiz">${allQ.map((q, k) => qHtml(q, k + 1)).join("")}</div>`;
+  sesja = { mode: "test", ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; ov.scrollTop = 0;
+}
+function openSesja(){
+  const order = allQ.map(q => q.id).sort(() => Math.random() - .5);
+  sesja = { mode: "sesja", order, k: 0, ok: 0, n: 0 };
+  ov.hidden = false; document.body.style.overflow = "hidden"; drawSesja();
+}
+function drawSesja(){
+  const s = sesja; const done = s.k >= s.order.length;
+  let h = `<div class="ov-head"><b>Tryb sesji</b><span class="score">${s.ok} / ${s.n} dobrze</span><button class="btn small ghost" data-act="close">Zamknij</button></div>
+    <div class="prog"><i style="width:${Math.round(s.k / s.order.length * 100)}%"></i></div>`;
+  if (done) h += `<div class="q"><p class="qt">Koniec. Wynik: ${s.ok} z ${s.n}.</p><div class="nav"><button class="btn" data-act="sesja">Jeszcze raz</button></div></div>`;
+  else { const q = allQ.find(x => x.id === s.order[s.k]); h += qHtml(q, (s.k + 1) + " z " + s.order.length) + `<p class="meta" style="margin-top:8px">Sekcja ${q.si + 1}: ${md(N.sections[q.si].t)}</p><div class="nav"><span></span><button class="btn" data-act="next" hidden>Dalej</button></div>`; }
+  ovIn.innerHTML = h; ov.scrollTop = 0;
+}
+function closeOv(){ ov.hidden = true; ovIn.innerHTML = ""; document.body.style.overflow = ""; sesja = null; }
+
+document.addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const qEl = opt.closest(".q"); const right = answer(qEl, Number(opt.dataset.i));
+    if (sesja && ov.contains(qEl)) {
+      sesja.n++; if (right) sesja.ok++;
+      if (sesja.mode === "test") document.getElementById("sc").textContent = sesja.ok + " dobrze z " + sesja.n + " (" + allQ.length + " pytań)";
+      else { ovIn.querySelector(".score").textContent = sesja.ok + " / " + sesja.n + " dobrze"; const nx = ovIn.querySelector('[data-act="next"]'); if (nx) { nx.hidden = false; nx.focus(); } }
+    }
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "test") openTest();
+  else if (act === "sesja") openSesja();
+  else if (act === "close") closeOv();
+  else if (act === "next") { sesja.k++; drawSesja(); }
+  else if (act === "sec") {
+    const si = Number(a.dataset.si); const box = document.getElementById("quiz-" + si);
+    if (box.hidden) { box.innerHTML = allQ.filter(q => q.si === si).map((q, k) => qHtml(q, k + 1)).join(""); box.hidden = false; a.textContent = "Ukryj pytania"; }
+    else { box.hidden = true; box.innerHTML = ""; a.textContent = `Sprawdź tę sekcję (${allQ.filter(q => q.si === si).length})`; }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeOv(); });
+render();
+</script>
+</body>
+</html>
