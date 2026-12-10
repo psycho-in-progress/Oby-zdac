@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychologia poznawcza · notatki egzaminacyjne</title>
+<meta name="claude:search" content="Notatki egzaminacyjne z psychologii poznawczej, ułożone według zagadnień z sylabusa: osiem wykładów i osiem ćwiczeń. Każde zagadnienie to rozwijana karta z punktami, tabelami i oznaczeniem źródła; na górze lista braków w materiałach do uzupełnienia. Spokojna strona do nauki z wyszukiwarką, w stylu opracowania na egzamin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojne opracowanie do nauki, gęste, ale czytelne
+   IDEA: zeszyt z notatkami na egzamin, karta na każde zagadnienie z sylabusa
+   PICTURE: spis W1–W8 / C1–C8 i lista braków jako mapa całości
+   COLOUR and TYPE: prawie biały, ciemny granat, fioletowy akcent; Playfair + Source Sans, mono na źródła
+   LAYOUT: jedna kolumna do czytania, przyklejony pasek nawigacji */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#14151c);--sunk:light-dark(#f2f1f6,#1d1e28);--line:light-dark(#e3e1ea,#2e2f3c);--ink:light-dark(#121a2c,#e8e8ef);--mut:light-dark(#3d4556,#b4b6c4);--acc:light-dark(#5b3a9e,#c3a8f5);--accs:light-dark(#efe9fa,#2a2340);--brak:light-dark(#9c2a1e,#ff9d8f);--braks:light-dark(#fbeeec,#3a2020);--uw:light-dark(#7a5a00,#f2cf6b);--uws:light-dark(#fbf5e3,#352d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:44px 0 18px}
+.eb{font:600 14px/1.3 "Source Sans 3",sans-serif;color:var(--acc);margin:0 0 6px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+.meta{color:var(--mut);margin:12px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:10px 0;align-items:center}
+.bar a{flex:none;text-decoration:none;font:600 14px/1 "Source Sans 3",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:40px;text-align:center}
+.bar a:hover,.bar a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.bar .sep{width:1px;height:22px;background:var(--line);flex:none}
+.find{display:flex;gap:8px;margin:18px 0 0}
+.find input{flex:1;font:16px "Source Sans 3",sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.find input:focus{outline:2px solid var(--acc);outline-offset:1px}
+#hits{color:var(--mut);font-size:14px;margin:6px 0 0;min-height:20px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0;background:var(--sunk)}
+.box h3{font:600 20px/1.2 "Playfair Display",serif;margin:0 0 8px}
+.box ul{padding-left:18px;margin:8px 0}.box li{margin:7px 0}
+.gw{font-style:italic;color:var(--mut)}
+.box details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.blk{padding:40px 0 10px;border-top:1px solid var(--line);margin-top:28px}
+h2{font-size:clamp(26px,3.6vw,34px)}
+.num{color:var(--acc)}
+.lead{background:var(--accs);border-radius:12px;padding:14px 18px;margin:16px 0}
+.lead .k{display:block;font-weight:700;color:var(--acc);font-size:14px;margin-bottom:2px}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin:4px 0 8px}
+button{font:600 14px "Source Sans 3",sans-serif;color:var(--acc);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc)}
+.card{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+.card summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:18px;list-style:none;display:flex;gap:10px}
+.card summary::before{content:"+";color:var(--acc);font-weight:700;width:12px;flex:none}
+.card[open] summary::before{content:"−"}
+.card[open] summary{border-bottom:1px solid var(--line)}
+.card .body{padding:4px 18px 12px}
+.card li{margin:4px 0}
+.src{font:12.5px/1.3 "JetBrains Mono",ui-monospace,monospace;color:var(--mut);background:var(--sunk);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--sunk)}
+.tw{overflow-x:auto}
+.call{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:16px}
+.call.brak{background:var(--braks);border-left:4px solid var(--brak)}.call.brak b:first-child{color:var(--brak)}
+.call.uwaga{background:var(--uws);border-left:4px solid var(--uw)}.call.uwaga b:first-child{color:var(--uw)}
+.hide{display:none}
+mark{background:light-dark(#fde68a,#6b5a12);color:inherit}
+footer{color:var(--mut);font-size:14px;padding:40px 0 60px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}.card summary{font-size:16.5px;padding:12px 14px}.card .body{padding:2px 14px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p style="margin:0 0 18px"><a href="../../index.html">← Atlas studiów</a></p>
+<p class="eb">Psychologia poznawcza · notatki egzaminacyjne</p>
+<h1>Wszystkie zagadnienia z sylabusa, wykład po wykładzie</h1>
+<p class="meta">8 wykładów (Maruszewski) i 8 ćwiczeń (Nęcka i in., Sternberg, Jagodzińska, Kennedy). Egzamin: test jednokrotnego wyboru, 26 pytań po 2 pkt + 4 po 1 pkt = 56 pkt, zalicza 29 pkt. Obejmuje wykłady, ćwiczenia i lektury. Wszystko opracowane wyłącznie z materiałów w projekcie.</p>
+</header>
+</div>
+<nav><div class="wrap bar"><a href="#w1" title="Czym zajmuje się psychologia poznawcza?">W1</a><a href="#w2" title="W jaki sposób spostrzegamy świat?">W2</a><a href="#w3" title="Natura i funkcje uwagi">W3</a><a href="#w4" title="Rozumienie pamięci – zdolność czy proces?">W4</a><a href="#w5" title="Czym jest wyobraźnia?">W5</a><a href="#w6" title="Czym są pojęcia, jak są tworzone?">W6</a><a href="#w7" title="Czym jest myślenie?">W7</a><a href="#w8" title="Strategie rozwiązywania problemów">W8</a><a href="#c1" title="Psychologia poznawcza w relacji do innych dziedzin psychologii">C1</a><a href="#c2" title="Spostrzeganie">C2</a><a href="#c3" title="Uwaga">C3</a><a href="#c4" title="Pamięć">C4</a><a href="#c5" title="Pojęcia i schematy poznawcze">C5</a><a href="#c6" title="Myślenie, rozwiązywanie problemów i podejmowanie decyzji">C6</a><a href="#c7" title="Poznawcza psychologia starzenia się">C7</a><a href="#c8" title="Rola emocji w procesach poznawczych">C8</a><span class="sep"></span><a href="#braki">Braki</a><a href="#zrodla">Źródła</a></div></nav>
+<div class="wrap">
+<div class="find"><input id="q" type="search" placeholder="Szukaj w notatkach, np. Stroop, schemat, Wason…" aria-label="Szukaj w notatkach"></div>
+<p id="hits"></p>
+
+<div class="box" id="braki">
+<h3>Braki do znalezienia (13)</h3>
+<p>Tych tematów lub lektur nie ma w materiałach w projekcie. W notatkach są zaznaczone na czerwono w miejscu, którego dotyczą.</p>
+<ul><li><a href="#w2">W2</a> <span class="gw">Deficyty percepcji: agnozje:</span> Ogólnego omówienia <strong>agnozji</strong> (rodzaje, definicja) nie ma w żadnym materiale w projekcie. Jest tylko prozopagnozja i przypadki pacjentów z zaburzeniami identyfikacji. Maruszewski r. 2 (w Twoim opracowaniu) też nie zawiera agnozji. Do sprawdzenia: wykład (slajdy) albo inne wydanie podręcznika.</li><li><a href="#w4">W4</a> <span class="gw">Teorie zapominania:</span> <strong>Wyparcie</strong> jako teoria zapominania nie jest omówione w żadnym materiale w projekcie (słowo pojawia się tylko przy myślach intruzywnych). Do uzupełnienia z Maruszewskiego r. 4–5 (oryginał) albo wykładu.</li><li><a href="#w8">W8</a> <span class="gw">Problemy decyzyjne:</span> Maruszewski r. 9 (w Twoim opracowaniu) nie ma osobnego podrozdziału o <strong>problemach decyzyjnych</strong>. Powyżej zebrałam to, co jest w materiałach (głównie Nęcka z ćwiczeń 6). Jeśli wykład 8 miał własne slajdy o decyzjach, ich nie ma w projekcie.</li><li><a href="#c3">C3</a> <span class="gw">Zależność efektu Stroopa od zdolności czytania:</span> W materiałach nie ma badań nad efektem Stroopa u <strong>dzieci uczących się czytać</strong> ani wprost nad „zdolnością czytania”. Jest tylko kompetencja językowa i dwujęzyczność (Tzelgov i Henik). Jeśli na ćwiczeniach były inne badania, ich nie ma w projekcie.</li><li><a href="#c5">C5</a> <span class="gw">Uczenie się pojęć metodą różnicową; pojęcia matrycowe u Lewickiego:</span> Określenia <strong>„metoda różnicowa”</strong> nie ma w żadnym materiale. Najbliżej jest paradygmat recepcji Lewickiego z informacją zwrotną (uczenie się przez odróżnianie egzemplarzy od nie-egzemplarzy). Warto sprawdzić w książce, czy chodzi o to.</li><li><a href="#c5">C5</a> <span class="gw">Schemat jako relacja pomiędzy pojęciami:</span> <strong>Brakuje s. 128–135 Nęcki</strong>: teoria schematów, ram, planów, scen i tematów, złożone struktury sieciowe i podsumowanie rozdziału. To jest właśnie zagadnienie „schemat jako relacja pomiędzy pojęciami”. Plik urywa się w połowie zdania na s. 127.</li><li><a href="#c6">C6</a> <span class="gw">Podejmowanie decyzji:</span> W pliku Nęcki brakuje m.in. <strong>s. 464–471</strong> (teoria modeli umysłowych Johnsona-Lairda), <strong>s. 488–501</strong> (typy problemów, teoria Newella i Simona), <strong>s. 514–527</strong> (fazy rozwiązywania problemów) i <strong>s. 542–571</strong> (heurystyki sądów). Sylabus wymaga s. 542–551, więc ten fragment trzeba uzupełnić z książki. Heurystyki masz z Maruszewskiego (W7).</li><li><a href="#c7">C7</a> <span class="gw">cały blok:</span> <strong>Brak obu lektur</strong> do tych ćwiczeń: Jagodzińska (2013), rozdz. 14, s. 445–468, i Kennedy (2010). Poniżej jest tylko to, co jest w Twoich notatkach z zajęć. Do znalezienia.</li><li><a href="#c7">C7</a> <span class="gw">Kontrola hamowania, uwaga, szybkość przetwarzania:</span> O <strong>kontroli hamowania</strong> i <strong>szybkości przetwarzania</strong> u osób starszych materiały nie mówią nic poza zdaniem o uwadze. To zapewne treść Jagodzińskiej i Kennedy'ego.</li><li><a href="#c7">C7</a> <span class="gw">Koncepcje wyjaśniające:</span> Inne koncepcje wyjaśniające (np. teorie spowolnienia, deficytu hamowania, zasobów) nie występują w materiałach. Jeśli są w lekturach, trzeba je dopisać.</li><li><a href="#c8">C8</a> <span class="gw">cały blok:</span> <strong>Brak Maruszewskiego, rozdz. 10</strong> w projekcie. Poniżej zebrałam wątki o emocjach rozsiane po innych rozdziałach i Twoich notatkach. Rozdział 10 jest do znalezienia.</li><li><a href="#c8">C8</a> <span class="gw">Emocje w kodowaniu i wydobywaniu; świadkowie zdarzeń:</span> O <strong>zaangażowaniu emocjonalnym świadków a trafności pamięci</strong> materiały mówią tylko pośrednio (pamięć tunelowa, sugestia). Właściwy fragment jest zapewne w Maruszewskim r. 10.</li><li><a href="#c8">C8</a> <span class="gw">Afekt pozytywny a twórcze rozwiązywanie problemów:</span> Konkretnych badań nad afektem pozytywnym i twórczym rozwiązywaniem problemów (np. procedur, wyników) w materiałach nie ma.</li></ul>
+<details><summary>Rozbieżności i brakujące strony (11)</summary><ul><li><a href="#w3">W3</a> <span class="gw">Zasada przetargu między szybkością a poprawnością:</span> Ten punkt jest w Twoich notatkach z wykładu opisany za Nęcką (rozdz. 6). W Maruszewskim r. 3 (w Twoim opracowaniu) nie znalazłam osobnego podrozdziału o przetargu.</li><li><a href="#w6">W6</a> <span class="gw">Teorie prototypów:</span> <strong>Wymiar pionowy i poziomy.</strong> W Twoich notatkach z wykładu: wymiar <strong>poziomy</strong> = stopień ogólności, <strong>pionowy</strong> = typowość. U Nęcki i Maruszewskiego jest odwrotnie: <strong>pionowy</strong> = poziomy ogólności (nadrzędny – podstawowy – podrzędny), <strong>poziomy</strong> = typowość w obrębie jednego poziomu. Na egzamin warto przyjąć wersję z podręczników i ewentualnie dopytać prowadzącą.</li><li><a href="#c1">C1</a> <span class="gw">Czas reakcji i liczba błędów jako wyznaczniki sprawności:</span> Plik Nęcki ma w nazwie „s. 33–36”, ale zawiera s. 34–39. Brakuje <strong>s. 33</strong> (początek wątku Piageta, definicja asymilacji) i s. 40.</li><li><a href="#c2">C2</a> <span class="gw">Czytanie:</span> Strony w plikach nie pokrywają się z sylabusem (prawdopodobnie inne wydanie Nęcki). Plik „s. 259–266, 269–279, 291–297” zawiera s. 276–285, 288–299; twarze i czytanie są w pliku z uwagą (s. 312–318). Brakuje s. 300–311 (teorie percepcji: postaciowa, wzorców, cech, obliczeniowa Marra, ekologiczna Gibsona). Gibsona i Gestalt masz z Maruszewskiego (W2).</li><li><a href="#c3">C3</a> <span class="gw">Hamowanie jako mechanizm kontroli poznawczej:</span> Plik ma w nazwie strony z sylabusa, ale zawiera s. 178–187, 240–245, 248–259 i 312–319 (prawdopodobnie inne wydanie). Brakuje <strong>s. 246–247</strong> (środek podrozdziału o automatyzacji i nabywaniu wprawy) oraz dalszej części rozdz. 5 o teoriach uwagi (s. 188–239).</li><li><a href="#c4">C4</a> <span class="gw">Poziomy przetwarzania w eksperymencie Craika i Lockharta:</span> Sylabus wymienia „eksperyment Craika i Lockharta”; w Nęcce operacjonalizację opisuje badanie <strong>Craika i Tulvinga (1975)</strong>. Craik i Lockhart (1972) to autorzy samej teorii.</li><li><a href="#c4">C4</a> <span class="gw">Efekt podobieństwa fonologicznego i efekt długości słowa:</span> Plik ma w nazwie „s. 266–268, 299–330, 341–349”, ale zawiera s. 284–287, 320–355 i 362–371. Brakuje <strong>s. 356–361</strong> (dalszy ciąg modelu Cowana, długotrwała pamięć robocza Ericssona i Kintscha, początek pamięci prospektywnej). Maruszewski r. 5 jest kompletny.</li><li><a href="#c5">C5</a> <span class="gw">Uczenie się pojęć metodą różnicową; pojęcia matrycowe u Lewickiego:</span> <strong>Błędy abstrakcji</strong> opisane są różnie. Opracowanie Nęcki: błąd abstrakcji pozytywnej = pominięcie cechy istotnej (wieloryb jako ryba), negatywnej = uznanie nieistotnej cechy za istotną (pszczoła jako ptak). Twoje notatki z wykładu ujmują to inaczej (pomijanie różnic / podobieństw). Sprawdź w książce.</li><li><a href="#c5">C5</a> <span class="gw">Schemat jako relacja pomiędzy pojęciami:</span> Plik ma w nazwie „s. 92–119”, ale zawiera s. 98–127 (prawdopodobnie inne wydanie).</li><li><a href="#c6">C6</a> <span class="gw">Rozumowanie warunkowe w zadaniu selekcyjnym Wasona:</span> Maruszewski opisuje wersję z kartami A, D, 4, 7 (poprawnie A i 7), Nęcka wersję A, G, 6, 9 (poprawnie A i 9). Zasada ta sama: samogłoska + karta, która może obalić regułę.</li><li><a href="#c6">C6</a> <span class="gw">Podejmowanie decyzji:</span> Strony w pliku (420–431, 436–463, 472–487, 502–513, 528–541, 572–581) nie odpowiadają stronom z sylabusa (prawdopodobnie inne wydanie).</li></ul></details>
+</div>
+
+<div class="box" id="zrodla">
+<h3>Skąd są notatki</h3>
+<p>Szare etykiety przy punktach mówią, z którego pliku pochodzi informacja.</p>
+<div class="tw"><table><tr><td><span class="src">Maruszewski, rozdz. 1–5, 7–9</span></td><td>Maruszewski, T. <i>Psychologia poznawcza</i> (rozdziały wskazane w sylabusie). Twoje opracowania rozdziałów (pliki maruszewski-r1 … r9).</td></tr><tr><td><span class="src">Nęcka, …</span></td><td>Nęcka, E. i in. (2020). <i>Psychologia poznawcza</i>. Twoje notatki i opracowania z fragmentów (pliki necka-…).</td></tr><tr><td><span class="src">Sternberg, rozdz. 1</span></td><td>Sternberg, R. J. (2001). <i>Psychologia poznawcza</i>. Twoje notatki z rozdz. 1.</td></tr><tr><td><span class="src">notatki z zajęć</span></td><td>Twoje „Poznawcza – notatki na egzamin” (wykłady i ćwiczenia).</td></tr></table></div>
+</div>
+
+<section class="blk" id="w1"><p class="eb">Wykład 1 · Maruszewski, rozdz. 1</p><h2><span class="num">W1</span> Czym zajmuje się psychologia poznawcza?</h2><div class="lead"><span class="k">W skrócie</span>Psychologia poznawcza bada <strong>nabywanie, przetwarzanie i wykorzystywanie informacji</strong>, czyli tworzenie <strong>reprezentacji</strong> i operacje na nich. Procesy poznawcze definiuje się przez <strong>enumerację</strong> (spostrzeganie, uwaga, pamięć, wyobraźnia, myślenie, rozwiązywanie problemów). Umowny początek dyscypliny to <strong>konferencja w MIT, 1956</strong>. Nie ma jednego paradygmatu, raczej zbiór <strong>mikroparadygmatów</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Podstawowe założenia paradygmatu poznawczego</summary><div class="body"><ul>
+<li><strong>Reynolds i Flagg (1983): osiem wspólnych założeń</strong> <span class="src">Maruszewski, rozdz. 1</span>:
+  1. <strong>Ograniczona pojemność</strong> systemu → informacje podlegają <strong>selekcji</strong> (ograniczenie nie jest sztywne, strategie się zmieniają).
+  2. <strong>Wybór strategii przetwarzania pod kontrolą świadomości</strong>; świadomość działa jak „detektor trudności” (Langer; Vallacher i Wegner). Od lat 70. widać jednak, że wiele procesów jest nieintencjonalnych.
+  3. <strong>Strategie po wielokrotnym użyciu tworzą stabilne struktury</strong> (np. ustalony kierunek ruchów oczu przy czytaniu; reklama: ważne treści w prawym górnym rogu).
+  4. <strong>Umysł jest względnie spójnym systemem</strong> z procesami kontroli (uwaga, metapoznanie, np. metapamięć).
+  5. <strong>System jest wielopoziomowy</strong> (np. w języku: poziom fonologiczny, składniowy, semantyczny).
+  6. <strong>Przetwarzanie na każdym poziomie zależy od kontekstu</strong> (np. <strong>pamięć tunelowa</strong> w sytuacji traumatycznej).
+  7. <strong>Poziomy przetwarzania są interakcyjne</strong>, nie autonomiczne.
+  8. <strong>Procesy poznawcze są aktywne</strong> (reprezentacje tworzone odpowiednio do zadania).</li>
+<li>Nie wszystkie punkty akceptują wszyscy badacze <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li>Z wykładu: przetwarzanie informacji = <strong>manipulowanie reprezentacjami</strong> (umysł operuje na „kopiach” świata). Reprezentacje: <strong>słowa</strong> (kod werbalny), <strong>obrazy</strong> (kod niewerbalny), <strong>sądy o relacjach</strong> (kod propozycjonalny) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Przedmiot zainteresowań psychologii poznawczej</summary><div class="body"><ul>
+<li><strong>Definicja:</strong> dział psychologii zajmujący się procesami <strong>nabywania, przetwarzania i wykorzystywania informacji</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li>Brak jednej definicji procesów poznawczych → definicja przez <strong>enumerację</strong>: spostrzeganie, uwaga, pamięć, wyobraźnia, myślenie, rozwiązywanie problemów (język bywa traktowany jako odrębna struktura) <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Rozumienie szerokie vs wąskie</strong> <span class="src">Maruszewski, rozdz. 1</span>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Szerokie</th>
+<th>Wąskie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procesy poznawcze to…</td>
+<td>sposoby, w jakie człowiek odbiera i rozumie świat</td>
+<td>przetwarzanie informacji</td>
+</tr>
+<tr>
+<td>Źródło</td>
+<td>Markus (1993), Frijda (1988)</td>
+<td>podejście przetwarzania informacji, metafora komputerowa</td>
+</tr>
+<tr>
+<td>Interpretacja</td>
+<td>decyduje o zachowaniu i emocjach</td>
+<td>służy porównaniu danych i dalszemu przetwarzaniu</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Autor (Maruszewski) skłania się ku rozumieniu <strong>szerokiemu</strong>: procesy poznawcze są <strong>służebne wobec podmiotu</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Metafora komputerowa</strong> (mózg = komputer, procesy = programy) ma ograniczone zastosowanie; Neisser (1976): umysł nie działa jak komputer <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Imperializm poznawczy</strong> (Zajonc): rozciąganie paradygmatu przetwarzania informacji na kolejne dziedziny <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Poznanie społeczne – 8 właściwości:</strong> procesy dotyczą otoczenia stworzonego przez ludzi; <strong>zasada wzajemności</strong>; zawsze obejmuje <strong>Ja</strong>; uwzględnia <strong>autoprezentację</strong> innych; <strong>wnioskowanie o intencjach</strong>; ludzie zmieniają się szybciej niż obiekty fizyczne; trafność trudna do sprawdzenia; zawsze <strong>schematyzacja</strong> <span class="src">Maruszewski, rozdz. 1</span> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Narodziny i rozwój dyscypliny</summary><div class="body"><ul>
+<li><strong>Prekursorzy:</strong> Kartezjusz, empiryści brytyjscy (Berkeley, Hume, Mill: spostrzeżenia, „blade kopie”, transformacje kopii), <strong>Ebbinghaus</strong> (1885), w behawioryzmie <strong>Tolman</strong> (1948, <strong>mapa poznawcza</strong>, <strong>uczenie się latentne</strong> bez wzmocnienia), Köhler, <strong>Hebb</strong> (1949) <span class="src">Maruszewski, rozdz. 1</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>1956, MIT</strong> – umowny początek rewolucji poznawczej <span class="src">Maruszewski, rozdz. 1</span>:</li>
+<li><strong>Chomsky</strong> – język, krytyka Skinnera, <strong>LAD</strong> (wrodzony mechanizm nabywania języka),</li>
+<li><strong>Miller</strong> – pamięć krótkotrwała <strong>7 ± 2</strong> (kęsy, <em>chunks</em>),</li>
+<li><strong>Newell i Simon</strong> – symulacja komputerowa, AI (Logic Theorist, GPS, <strong>heurystyka środków i celów</strong>),</li>
+<li><strong>Bruner, Goodnow i Austin</strong> – strategie tworzenia pojęć.</li>
+<li><strong>Neisser:</strong> 1967 <em>Cognitive psychology</em> (nadaje dziedzinie nazwę i przedmiot) → 1976 <em>Cognition and reality</em> (<strong>cykl percepcyjny</strong>, aktywny umysł, krytyka niskiej trafności ekologicznej) → 1994 <strong>modułowa budowa umysłu</strong> (system bezpośredniej percepcji, percepcji społecznej, rozpoznawania i reprezentacji) <span class="src">Maruszewski, rozdz. 1</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Lata 80.:</strong> badania ekologiczne pamięci, <strong>koneksjonizm</strong> (przetwarzanie równoległe i rozproszone, Rumelhart i McClelland, 1986), <strong>neuronauka poznawcza</strong>, <strong>social cognition</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Rok</th>
+<th>Wydarzenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1879</td>
+<td>pierwsza katedra psychologii (Lipsk)</td>
+</tr>
+<tr>
+<td>1885</td>
+<td>Ebbinghaus, <em>O pamięci</em></td>
+</tr>
+<tr>
+<td>1948</td>
+<td>Tolman, mapy poznawcze</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>MIT; Miller 7 ± 2</td>
+</tr>
+<tr>
+<td>1962</td>
+<td>Kuhn, pojęcie paradygmatu</td>
+</tr>
+<tr>
+<td>1967</td>
+<td>Neisser, <em>Cognitive psychology</em></td>
+</tr>
+<tr>
+<td>1968</td>
+<td>Atkinson i Shiffrin, model magazynowy</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>Baddeley i Hitch, pamięć operacyjna</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Rumelhart i McClelland, PDP</td>
+</tr>
+</tbody>
+</table></div></details><details class="card"><summary>Kluczowe dylematy psychologii poznawczej</summary><div class="body"><ul>
+<li><strong>Laboratorium vs życie:</strong> wyniki laboratoryjne trzeba sprawdzać w warunkach naturalnych (alkohol u płetwonurków, telefon w samochodzie: Redelmeier i Tibshirani; Strayer i Johnston) → <strong>trafność ekologiczna</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Czy istnieje paradygmat (Kuhn)?</strong> Raczej <strong>mikroparadygmaty</strong>, rozdrobnienie (przykład: precyzyjne modele efektu Stroopa nie mówią nic o ogólnych regułach); dwie drogi rozwoju: humanistyczna i przyrodnicza <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Poznanie czy emocje pierwsze?</strong> Lazarus (prymat poznania) vs Zajonc (prymat emocji) <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Spory wg Sternberga</strong> (z ćwiczeń, warto znać): racjonalizm vs empiryzm; struktury vs procesy; ogólność vs specyficzność; trafność wnioskowania przyczynowego vs trafność ekologiczna; badania podstawowe vs stosowane; dziedziczność vs środowisko <span class="src">Sternberg, rozdz. 1</span>.</li>
+</ul></div></details><details class="card"><summary>Pojęcie procesu przetwarzania informacji</summary><div class="body"><ul>
+<li><strong>Przetwarzanie informacji</strong> = analizowanie i ewentualne przekształcanie napływających danych tak, by można je wykorzystać do tworzenia nowej wiedzy lub programowania działania <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li>Przykład: impulsy z siatkówki same nic nie znaczą; przetwarzanie zaczyna się, gdy zinterpretujemy je jako <strong>węża</strong> albo <strong>linę</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Przetwarzanie sekwencyjne vs równoległe i rozproszone:</strong> Atkinson i Shiffrin (1968) – informacja przechodzi kolejno przez magazyny; Rumelhart i McClelland (1986) – sieci neuronalne; Cowan (1995) – pamięć operacyjna to aktywna część pamięci trwałej <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li>Wskaźniki procesów: <strong>czas reakcji i poprawność</strong>; techniki obrazowania: PET i fMRI (dobra rozdzielczość przestrzenna), EEG (czasowa); <strong>technika subtrakcji</strong> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+</ul></div></details></section><section class="blk" id="w2"><p class="eb">Wykład 2 · Maruszewski, rozdz. 2</p><h2><span class="num">W2</span> W jaki sposób spostrzegamy świat?</h2><div class="lead"><span class="k">W skrócie</span><strong>Spostrzeganie</strong> to proces tworzenia reprezentacji przedmiotu na podstawie danych ze zmysłów i, w pewnych przypadkach, z pamięci. Jest <strong>aktywne</strong>, trwa w czasie i ma <strong>fazy</strong>. Łączy przetwarzanie <strong>oddolne</strong> (od danych) i <strong>odgórne</strong> (od wiedzy i oczekiwań); rozpoznanie to <strong>kategoryzacja</strong> (Bruner).</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Podstawowa terminologia i charakterystyka spostrzegania</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Znaczenie</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bodziec dystalny</strong></td>
+<td>obiekt poza organizmem</td>
+<td>grający instrument</td>
+</tr>
+<tr>
+<td><strong>Bodziec proksymalny</strong></td>
+<td>bodziec w kontakcie z receptorem</td>
+<td>obraz na siatkówce, drgania błony bębenkowej</td>
+</tr>
+<tr>
+<td><strong>Wrażenie</strong></td>
+<td>odzwierciedlenie jednej cechy (barwa, wysokość dźwięku)</td>
+<td>czerwień</td>
+</tr>
+<tr>
+<td><strong>Spostrzeżenie</strong></td>
+<td>obraz całego przedmiotu (także z wielu zmysłów)</td>
+<td>jabłko</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Łańcuch: bodziec dystalny → proksymalny → kodowanie (impulsy) → wrażenie → dekodowanie w korze → spostrzeżenie <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Recepcja sensoryczna</strong> (nieświadoma, odbiór) ≠ <strong>percepcja umysłowa</strong> (świadoma integracja i interpretacja) <span class="src">notatki z zajęć</span>.</li>
+<li>Zmysły <strong>bliskie</strong> (kontaktowe: smak, dotyk, węch) vs <strong>dalekie</strong> (telereceptory: wzrok, słuch) <span class="src">notatki z zajęć</span>.</li>
+<li>Za mało bodźców → <strong>deprywacja sensoryczna</strong> (halucynacje); za dużo → przeciążenie, potrzebna selekcja <span class="src">notatki z zajęć</span>.</li>
+<li>Bruner: nie tylko widzimy, ale <strong>patrzymy</strong>; spostrzeganie jest też procesem ruchowym (eksploracja, ruchy oczu) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Spór <strong>asocjacjonizm</strong> (Wundt, Titchener: prymat części, prawa kojarzenia) vs <strong>psychologia postaci</strong> (Wertheimer, Koffka, Köhler: prymat całości, wrodzone zasady organizacji: bliskość, podobieństwo, wspólna droga, dobra kontynuacja, symetria; <strong>figura i tło</strong>, Rubin 1921) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul></div></details><details class="card"><summary>Etapy procesu spostrzegania</summary><div class="body"><p>Cztery fazy wg Maruszewskiego <span class="src">Maruszewski, rozdz. 2</span>:
+1. <strong>Rejestracja sensoryczna</strong> – detektory cech, pamięć sensoryczna (Sperling, 1960); dane niedostępne świadomości.
+2. <strong>Ocena emocjonalna</strong> – struktury podkorowe (wzgórze, ciało migdałowate): zbliżanie/unikanie (Öhman). „Szybka droga” LeDoux: bodźce są oznakowane emocjonalnie, <strong>zanim dotrą do kory</strong>.
+3. <strong>Rozpoznanie (semantyczna)</strong> – porównanie z kategoriami w pamięci (Bruner).
+4. <strong>Znaczenie metaforyczne</strong> – indywidualny, przenośny sens (oporniki w stanie wojennym).</p>
+<ul>
+<li>Fazy identyfikacji obiektu (z wykładu, za Nęcką): <strong>recepcja danych → odzwierciedlenie stymulacji → klasyfikacja percepcyjna → semantyczna → leksykalna (nazwa)</strong> <span class="src">notatki z zajęć</span>.</li>
+<li>Neurobiologia: udana identyfikacja = zmiany w <strong>paśmie gamma</strong> (EEG) w okolicach potylicznych; fMRI: boczna kora potyliczna, dolny płat skroniowy, <strong>zakręt wrzecionowaty</strong> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Percepcja jako rozpoznawanie i kategoryzacja</summary><div class="body"><ul>
+<li><strong>Bruner:</strong> spostrzeganie = <strong>kategoryzacja</strong> (poszukiwanie kategorii, do której najlepiej pasuje bodziec) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Trzy poziomy: <strong>detektory cech</strong> (kategoryzacja sensoryczna; żaba – Lettvin 1959; <strong>Pandemonium</strong> Selfridge'a), <strong>schematy</strong> (kategoryzacja w pamięci; Bartlett 1932; prototypy: Posner i Keele), <strong>konfrontacja</strong> jednych z drugimi <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Posner (litery):</strong> identyczność fizyczna (AA) rozpoznawana ok. <strong>80 ms</strong> szybciej niż nominalna (Aa); to koszt przełożenia kodu wzrokowego na nominalny <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Koncepcja modeli</strong> (porównanie z wzorcem: egzemplarz lub prototyp) vs <strong>koncepcja cech</strong> (porównanie cech) – obie opisują spostrzeganie jako kategoryzację <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Gotowość percepcyjna</strong> = łatwość użycia kategorii; rośnie z częstością doświadczeń, konsekwencjami społecznymi, <strong>torowaniem</strong>, monopolem kategorii, integracją, konsekwencjami motywacyjnymi <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Obronność percepcyjna</strong> = obniżona gotowość wobec bodźców zagrażających (Bruner i Postman, 1947: słowa tabu wymagały dłuższej ekspozycji). Paradoks (Allport): by uniknąć rozpoznania, trzeba rozpoznać → rozwiązanie: ocena emocjonalna jest szybsza niż rozpoznanie. <strong>Subcepcja</strong> (Lazarus i McCleary, 1951) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul></div></details><details class="card"><summary>Spostrzeganie jako proces oddolny i odgórny</summary><div class="body"><ul>
+<li><strong>Bottom-up</strong> dominuje, gdy dane są pełne; <strong>top-down</strong>, gdy informacja jest niepełna (polityk na zdjęciu o grubym rastrze) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Oddolnie: bodziec → uwaga → detektory cech → magazyny sensoryczne → identyfikacja dzięki pamięci trwałej <span class="src">notatki z zajęć</span>.</li>
+<li>Dowody odgórności: <strong>stałość spostrzegania, nastawienie, złudzenia, kontekst</strong> <span class="src">notatki z zajęć</span> <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Cykl percepcyjny Neissera:</strong> schemat → kieruje → eksploracja → pobiera → informacja → modyfikuje schemat. Yarbus (1967): różne pytania → różne trajektorie ruchów oczu <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Percepcja pośrednia (konstruktywizm)</strong> vs <strong>bezpośrednia (Gibson, 1979)</strong> <span class="src">Maruszewski, rozdz. 2</span>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pośrednia</th>
+<th>Bezpośrednia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teza</td>
+<td>poznajemy własne reprezentacje</td>
+<td>informacja w otoczeniu wystarcza</td>
+</tr>
+<tr>
+<td>Procesy</td>
+<td>top-down</td>
+<td>bottom-up</td>
+</tr>
+<tr>
+<td>Odwzorowanie</td>
+<td>homomorficzne (wiele bodźców → 1 kategoria)</td>
+<td>izomorficzne (1 bodziec → 1 spostrzeżenie)</td>
+</tr>
+<tr>
+<td>Pojęcia</td>
+<td>schematy</td>
+<td><strong>szyk optyczny, niezmienniki, afordancje</strong>, przepływ optyczny</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Rochat (1999):</strong> bezpośrednia opisuje wczesne fazy, konstruktywizm późniejsze <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul></div></details><details class="card"><summary>Złudzenia i błędy percepcji</summary><div class="body"><ul>
+<li>Złudzenia powstają, gdy wiedza, doświadczenie i nastawienie zniekształcają odbiór <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Figury niemożliwe</strong> (trójkąt Penrose'a, Escher): naruszenie konwencji przedstawiania 3D na płaszczyźnie <span class="src">notatki z zajęć</span> <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Kontekst:</strong> złudzenie <strong>Ebbinghausa</strong> (koła tej samej wielkości wyglądają inaczej); znak „13” vs „B” <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Figury dwuznaczne</strong> (sześcian Neckera, schodki Schrödera, waza Rubina) – widzimy jedną interpretację naraz <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Siatka Hermanna</strong> – hamowanie boczne; <strong>złudzenie Kanizsy</strong> (kontur subiektywny) <span class="src">notatki z zajęć</span> <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Nastawienie:</strong> rysunek „szczur czy mężczyzna” (Bugelski i Alampay, 1961: po serii zwierząt 100% widzi szczura, w grupie kontrolnej 81% mężczyznę) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Pareidolia</strong> (twarze w chmurach) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Stałości percepcyjne</summary><div class="body"><p><strong>Stałość spostrzegania</strong> = spostrzeżenie nie zmienia się (lub zmienia mniej) mimo zmian bodźca proksymalnego <span class="src">Maruszewski, rozdz. 2</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Rodzaj</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kształtu</td>
+<td>otwierane drzwi dają trapez, widzimy prostokąt</td>
+</tr>
+<tr>
+<td>wielkości</td>
+<td>człowiek z 2 m i z 20 m</td>
+</tr>
+<tr>
+<td>jasności</td>
+<td>węgiel w słońcu nadal czarny (liczy się stosunek do otoczenia)</td>
+</tr>
+<tr>
+<td>barwy</td>
+<td>pomidor w niebieskim świetle nadal czerwony</td>
+</tr>
+</tbody>
+</table></div></details><details class="card"><summary>Wkład spostrzegania w kierowanie zachowaniem</summary><div class="body"><ul>
+<li>Spostrzeżenie zawiera właściwości percepcyjne <strong>i znaczenie przedmiotu dla jednostki</strong> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Szybka droga emocjonalna uruchamia proste programy zachowania (<strong>walcz lub uciekaj</strong>, Cannon 1932); szybko, ale mniej precyzyjnie <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Afordancje</strong> (Gibson): otoczenie „oferuje” działania (łóżko – spanie, schody – wchodzenie) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Cykl Neissera</strong>: spostrzeganie jest elementem sterowania zachowaniem, nie samoistnym procesem; tłumaczy, czemu ludzie żyją w różnych „światach subiektywnych” <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Ślepowidzenie</strong> (uszkodzenie V1): pacjent „nie widzi”, a omija przeszkody → brak świadomości widzenia ≠ brak przetwarzania <span class="src">notatki z zajęć</span>.</li>
+<li>Percepcja w kontekście społecznym: <strong>efekt halo</strong>, Pigmalion, Golem, samospełniające się proroctwo <span class="src">notatki z zajęć</span>.</li>
+<li>Percepcja bezpośrednia świata wewnętrznego (emocje): wskaźniki z interoreceptorów, proprioreceptorów, introspekcji (Buck, 1994); emocje pierwotne vs wtórne (Damasio) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul></div></details><details class="card"><summary>Deficyty percepcji: agnozje</summary><div class="body"><ul>
+<li><strong>Prozopagnozja:</strong> niezdolność rozpoznawania twarzy (także własnej) przy zachowanym rozpoznawaniu obiektów i osób po głosie; uszkodzenia <strong>prawej półkuli</strong>; <strong>FFA</strong> (zakręt wrzecionowaty) reaguje selektywnie na twarze <span class="src">notatki z zajęć</span> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Pacjenci z wybiórczymi zaburzeniami faz identyfikacji (HJA, JB; Humphreys i Riddoch, 1987) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> Ogólnego omówienia <strong>agnozji</strong> (rodzaje, definicja) nie ma w żadnym materiale w projekcie. Jest tylko prozopagnozja i przypadki pacjentów z zaburzeniami identyfikacji. Maruszewski r. 2 (w Twoim opracowaniu) też nie zawiera agnozji. Do sprawdzenia: wykład (slajdy) albo inne wydanie podręcznika.</div></div></details></section><section class="blk" id="w3"><p class="eb">Wykład 3 · Maruszewski, rozdz. 3</p><h2><span class="num">W3</span> Natura i funkcje uwagi</h2><div class="lead"><span class="k">W skrócie</span><strong>Uwaga</strong> to system odpowiedzialny za <strong>selekcję informacji</strong> i ochronę przed przeładowaniem systemu poznawczego. Jest ograniczona. Główne teorie: <strong>selekcji</strong> (Broadbent, Treisman) i <strong>zasobów</strong> (Kahneman). <strong>Świadomość ≠ uwaga</strong> (świadomość jest wynikiem działania uwagi).</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Mechanizm selekcji na różnych etapach przetwarzania</summary><div class="body"><ul>
+<li><strong>Broadbent (1958), filtr „wszystko albo nic”:</strong> wąskie gardło po analizie cech fizycznych → <strong>selekcja wczesna</strong> <span class="src">Maruszewski, rozdz. 3</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Deutsch i Deutsch:</strong> <strong>selekcja późna</strong> (po analizie znaczenia; własne imię w efekcie cocktail party) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Treisman (1960, 1964): filtr osłabiający</strong> – kanał nieśledzony jest osłabiony, nie zablokowany; priorytety stałe i chwilowe <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Cherry (1953):</strong> słuchanie dychotyczne i <strong>podążanie (shadowing)</strong>; z komunikatu ignorowanego rozpoznaje się płeć spikera, nie treść <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Lavie, teoria obciążenia percepcyjnego:</strong> duże obciążenie → wczesna selekcja (słaby priming); małe → późna (silniejszy priming) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Bodźce dystynktywne / cechy priorytetowe:</strong> ruch (zawsze), kolor i głębia (jeśli wyraziste) <span class="src">notatki z zajęć</span> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Funkcje uwagi: selekcja bodźców, ukierunkowanie procesów, określanie zasobów, podtrzymywanie zaangażowania. <strong>Uwaga intensywna</strong> (wąska, głęboka) vs <strong>ekstensywna</strong> (szeroka, płytka) (Kolańczyk) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Mrugnięcie uwagi</strong> – brak wykrycia drugiego bodźca 100–450 ms po pierwszym <span class="src">Maruszewski, rozdz. 3</span>.</li>
+</ul></div></details><details class="card"><summary>Zasada przetargu między szybkością a poprawnością</summary><div class="body"><ul>
+<li><strong>Efekt przetargu (speed–accuracy trade-off):</strong> nie da się jednocześnie maksymalizować szybkości i poprawności; płytsza analiza → szybciej, więcej błędów; głębsza → wolniej, poprawniej. To podstawowa zasada <strong>elastycznego filtru uwagi</strong> <span class="src">notatki z zajęć</span> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Model przewodników uwagi:</strong> cechy priorytetowe dają silne pobudzenie i szybkie, ale mniej dokładne przeszukiwanie; koniunkcja cech – wolniej, poprawniej <span class="src">notatki z zajęć</span>.</li>
+<li>Neuronalnie: Bogacz – wzrost podstawowej aktywacji neuronów (kora motoryczna); Heitz i Schall – wzmocnienie sygnału i osłabienie szumu <span class="src">notatki z zajęć</span>.</li>
+<li>Automatyzacja redukuje przetarg <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Ten punkt jest w Twoich notatkach z wykładu opisany za Nęcką (rozdz. 6). W Maruszewskim r. 3 (w Twoim opracowaniu) nie znalazłam osobnego podrozdziału o przetargu.</div></div></details><details class="card"><summary>Przeszukiwanie pola percepcyjnego</summary><div class="body"><ul>
+<li>Aktywne poszukiwanie bodźca o <strong>nieznanym miejscu i czasie</strong> <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Treisman i Gelade (1980):</strong> przeszukiwanie <strong>proste</strong> (jedna cecha) – równoległe, czas niezależny od liczby elementów; <strong>koniunkcyjne</strong> – szeregowe, <strong>efekt wielkości zbioru</strong> <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Teoria integracji cech (Treisman, 1986):</strong> uwaga jako „klej” łączący cechy <span class="src">Maruszewski, rozdz. 3</span>.</li>
+</ul></div></details><details class="card"><summary>Czujność (detekcja sygnału)</summary><div class="body"><ul>
+<li><strong>Czujność:</strong> zdolność wykrywania specyficznych bodźców w dłuższym okresie; spada przy monotonii i przy negatywnych oczekiwaniach <span class="src">Maruszewski, rozdz. 3</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Mackworth (1948), test zegara:</strong> podwójny skok wskazówki, 2 h; ok. <strong>25% pominięć po 30 min</strong> (Maruszewski); Nęcka: błędy pojawiają się po ok. <strong>45 min</strong> <span class="src">Maruszewski, rozdz. 3</span> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Teoria detekcji sygnałów:</strong> trafienie, <strong>fałszywy alarm</strong>, <strong>pominięcie</strong>, prawidłowe odrzucenie. Czynniki: stosunek sygnału do szumu, <strong>macierz wypłat</strong> (przykład lekarza diagnozującego czerniaka), oczekiwania <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>CPT:</strong> długi czas, rzadkie sygnały, płytka selekcja <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+</ul></div></details><details class="card"><summary>Podzielność uwagi: paradygmat podwójnego zadania</summary><div class="body"><ul>
+<li><strong>Kahneman (1973):</strong> jedna <strong>pula zasobów</strong>; zależy od trudności zadania, pobudzenia i polityki alokacji → interferencja zasobowa <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Gopher i Navon (1979) / Allport:</strong> <strong>zasoby specyficzne dla modalności</strong> → interferencja strukturalna przy tym samym kanale <span class="src">Maruszewski, rozdz. 3</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Spelke, Hirst i Neisser (1976):</strong> trening zadania podwójnego (czytanie + pisanie dyktanda) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Hunt i Lansman (1982): punkt załamania</strong> jako miara podzielności <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Przerzutność</strong> (konstrukt) ≠ <strong>przełączanie zadań</strong> (obserwacja); Jersild – koszty przełączania <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Procesy automatyczne i kontrolowane</summary><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Automatyczne</th>
+<th>Kontrolowane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Świadomość</td>
+<td>bez</td>
+<td>świadome</td>
+</tr>
+<tr>
+<td>Przebieg</td>
+<td>równoległy, szybki</td>
+<td>sekwencyjny, wolny</td>
+</tr>
+<tr>
+<td>Kiedy</td>
+<td>zadania przeuczone</td>
+<td>zadania nowe i trudne</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Posner i Snyder (1975); Schneider i Shiffrin (1977); podział nie jest ostry (doświadczony kierowca rozmawiający podczas jazdy) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Efekt Stroopa</strong> – interferencja automatycznego czytania z nazywaniem koloru <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Działanie balistyczne</strong> – po uruchomieniu nie da się go zatrzymać <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Bezrefleksyjność (Langer):</strong> posługiwanie się gotowymi kategoriami; eksperyment z ksero; <strong>przedwczesne związanie poznawcze</strong> <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Efekt rykoszetu (Wegner, 1987):</strong> tłumienie myśli zwiększa jej częstość (proces wykonawczy + monitorujący) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li>Teorie automatyzacji: integrowanie procedur (Anderson; LaBerge i Samuels) vs <strong>teoria egzemplarzy (Logan, 1988)</strong> <span class="src">Maruszewski, rozdz. 3</span>.</li>
+</ul></div></details><details class="card"><summary>Neurobiologiczne podłoże uwagi</summary><div class="body"><ul>
+<li><strong>Odruch orientacyjny</strong> (Sokołow) – uwaga niespecyficzna, reakcja na nowość <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Indukcja ujemna</strong> (Pawłow) i <strong>dominanta</strong> (Uchtomski) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Układ siatkowaty</strong> – wybiórcze pobudzenie okolic kory <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li><strong>Trójkąt uwagowy (LaBerge):</strong> ekspresja (kora tylna i przednia), <strong>wzmacnianie (wzgórze)</strong>, <strong>kontrola (kora czołowa)</strong> <span class="src">Maruszewski, rozdz. 3</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Z wykładu: uwaga w obszarze czołowym kory, pogarsza się z wiekiem; przy multitaskingu słabnie przedni zakręt obręczy <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Uwaga a świadomość</summary><div class="body"><ul>
+<li>Uwaga jest tylko <strong>częściowo świadoma</strong>; świadomość jest zawsze wynikiem działania uwagi, ale nie trzeba świadomości, by zwrócić na coś uwagę <span class="src">notatki z zajęć</span>.</li>
+<li>Zaburzenia uwagi (ADHD, zmęczenie, lęk, depresja) to nie zaburzenia świadomości <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Globalna przestrzeń robocza (Baars):</strong> świadomość = scena teatru, uwaga = reflektor, systemy eksperckie = widownia <span class="src">Maruszewski, rozdz. 3</span>.</li>
+<li>Przetwarzanie przeduwagowe (Corteen i Wood, 1972) <span class="src">Maruszewski, rozdz. 3</span>.</li>
+</ul></div></details></section><section class="blk" id="w4"><p class="eb">Wykład 4 · Maruszewski, rozdz. 4 i 5</p><h2><span class="num">W4</span> Rozumienie pamięci – zdolność czy proces?</h2><div class="lead"><span class="k">W skrócie</span>Pamięć można rozumieć jako <strong>zdolność</strong> (cecha jednostki), <strong>magazyn</strong> (model Atkinsona i Shiffrina) albo <strong>proces</strong> (kodowanie → przechowywanie → wydobywanie). Alternatywy dla magazynów: <strong>pamięć operacyjna</strong> (Baddeley; Cowan) i <strong>poziomy przetwarzania</strong> (Craik i Lockhart). Zapominanie: <strong>zanik, interferencja, utrata dostępu</strong>; jest <strong>adaptacyjne</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Pamięć jako zdolność, magazyn, proces</summary><div class="body"><ul>
+<li><strong>Zdolność:</strong> właściwość jednostki, duże różnice indywidualne, składnik inteligencji (psychologia praktyczna) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Proces:</strong> uniwersalne fazy kodowania, przechowywania, odtwarzania (psychologia poznawcza) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Magazyn:</strong> model Atkinsona i Shiffrina (1968) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul></div></details><details class="card"><summary>Typologie pamięci</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Podział</th>
+<th>Rodzaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>czas przechowania</td>
+<td>sensoryczna – krótkotrwała – trwała</td>
+</tr>
+<tr>
+<td>Tulving</td>
+<td><strong>epizodyczna</strong> („pamiętam”, autonoetyczna) – <strong>semantyczna</strong> („wiem”, noetyczna) – <strong>proceduralna</strong> (anoetyczna)</td>
+</tr>
+<tr>
+<td>Squire</td>
+<td><strong>deklaratywna</strong> (semantyczna + epizodyczna) – <strong>niedeklaratywna</strong>: warunkowanie, torowanie, proceduralna, habituacja i sensytyzacja</td>
+</tr>
+<tr>
+<td>Schacter i Graf</td>
+<td><strong>jawna</strong> (świadome wydobycie) – <strong>ukryta</strong> (wpływ bez świadomości, np. priming)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>⚠ Deklaratywna ≠ jawna: deklaratywna to forma przechowania (Squire), jawna to sposób wydobycia (Schacter i Graf) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Pamięć <strong>autobiograficzna</strong>: łączy epizodyczną i semantyczną; hierarchia <strong>Conwaya</strong> (okresy życia → zdarzenia ogólne → specyficzne) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Klasyczny wielomagazynowy model pamięci</summary><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sensoryczna</th>
+<th>Krótkotrwała</th>
+<th>Trwała</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pojemność</td>
+<td>ok. 18 elementów</td>
+<td>7 ± 2 (Miller) / 80 bitów (Lehrl i Fischer)</td>
+<td>praktycznie nieograniczona</td>
+</tr>
+<tr>
+<td>Czas</td>
+<td>ok. 0,5 s</td>
+<td>15–18 s (Petersonowie)</td>
+<td>praktycznie nieograniczony</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>wzrokowy, słuchowy</td>
+<td>akustyczny, wzrokowo-przestrzenny, semantyczny</td>
+<td>głównie semantyczny</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pamięć <strong>ikoniczna</strong>: większa pojemność, krótszy czas; <strong>echoiczna</strong>: mniejsza pojemność, dłuższy czas (2–4 s) <span class="src">Maruszewski, rozdz. 4</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Dowody odrębności STM i LTM: <strong>krzywa pozycyjna</strong> (efekt pierwszeństwa = LTM, świeżości = STM; Glanzer) i dane neuropsychologiczne (Shallice i Warrington, 1970; Warrington, 1982) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Kęs (chunk)</strong> – subiektywna jednostka informacji; grupowanie pokonuje ograniczenie pojemności (trening SF: 80 cyfr) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul></div></details><details class="card"><summary>Badanie Sperlinga nad pamięcią ikoniczną</summary><div class="body"><ul>
+<li><strong>Sperling (1960):</strong> krótka ekspozycja planszy liter; <strong>odtwarzanie całościowe</strong> → 4–5 liter; <strong>częściowe</strong> (ton wskazuje rząd) → niemal wszystkie litery z rzędu → w pamięci jest więcej, ale <strong>szybko zanika</strong> <span class="src">Maruszewski, rozdz. 4</span> <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Maskowanie wsteczne</strong> (Averbach i Coriell, 1961): późniejszy bodziec (ok. 100 ms) zaciera wcześniejszy <span class="src">Maruszewski, rozdz. 4</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Di Lollo (1980): obraz zanika już od pojawienia się bodźca; Haber (1983) krytykował pamięć ikoniczną <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul></div></details><details class="card"><summary>Alternatywy: pamięć operacyjna i poziomy przetwarzania</summary><div class="body"><ul>
+<li><strong>Baddeley i Hitch (1974):</strong> <strong>centralny system wykonawczy</strong> (nie magazyn, zarządza) + <strong>pętla fonologiczna</strong> (magazyn fonologiczny + pętla artykulacyjna) + <strong>szkicownik wzrokowo-przestrzenny</strong> (+ wewnętrzny skryba) + <strong>bufor epizodyczny</strong> (dodany 2000) <span class="src">Maruszewski, rozdz. 5</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Cowan:</strong> pamięć operacyjna = <strong>aktywna część pamięci trwałej</strong>, ognisko uwagi ok. <strong>4 elementy</strong>, bez modułów <span class="src">Maruszewski, rozdz. 5</span>.</li>
+<li><strong>Craik i Lockhart (1972):</strong> liczy się <strong>głębokość przetwarzania</strong>, nie magazyn; płytkie (cechy fizyczne) → głębokie (znaczenie). Powtórki <strong>podtrzymujące</strong> vs <strong>pogłębiające (elaboracyjne)</strong>. <strong>Efekt autoreferencji</strong> <span class="src">Maruszewski, rozdz. 5</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Ośrodki Broki (artykulacja; przypomina pętlę artykulacyjną) i Wernickego (rozumienie; przypomina magazyn fonologiczny) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Fazy procesu pamięciowego: kodowanie, przechowywanie, wydobywanie</summary><div class="body"><ul>
+<li><strong>Tulving:</strong> percepcja → kodowanie → przechowywanie → <strong>rekodowanie</strong> → wydobywanie → decyzja → zachowanie. Proces <strong>cykliczny</strong>: <strong>mały cykl</strong> (eksploracja, łączenie z wiedzą) i <strong>duży cykl</strong> (wydobyte zachowanie staje się nowym bodźcem) <span class="src">Maruszewski, rozdz. 4</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Kodowanie</strong> (automatyczne) ≠ <strong>zapamiętywanie</strong> (kontrolowane, psychologiczne) <span class="src">Maruszewski, rozdz. 5</span>.</li>
+<li>Przechowywanie: <strong>konsolidacja</strong> (ślad wrażliwy na zakłócenia przez krótki czas), <strong>rekonsolidacja</strong> po ponownym wzbudzeniu; schematy (Bartlett, <em>Wojna duchów</em>: asymilacja i zniekształcenia) <span class="src">Maruszewski, rozdz. 5</span>.</li>
+<li>Wydobywanie: <strong>przypominanie</strong> (seryjne, swobodne, z podpowiedziami) vs <strong>rozpoznawanie</strong>. Loftusowie: dwie fazy; Tulving: jeden proces zależny od wskazówek. <strong>Zasada specyficzności kodowania</strong> (Tulving i Thomson, 1973) <span class="src">Maruszewski, rozdz. 5</span>.</li>
+<li>Dysocjacje: <strong>nieświadomy plagiat</strong> (przypominanie bez rozpoznania), <strong>paramnezja</strong> (rozpoznanie bez przypominania), <strong>déjà vu</strong>, <strong>jamais vu</strong> <span class="src">Maruszewski, rozdz. 5</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Pamięć tunelowa: silne pobudzenie zawęża uwagę <span class="src">Maruszewski, rozdz. 5</span>.</li>
+</ul></div></details><details class="card"><summary>Różnice w informacjach, operacjach i wykorzystaniu rodzajów pamięci</summary><div class="body"><ul>
+<li><strong>Epizodyczna vs semantyczna:</strong> zdarzenia z osobistej przeszłości, organizacja czasowa, „pamiętam” vs wiedza o świecie, organizacja pojęciowa, „wiem” <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Świadek w sądzie korzysta z <strong>epizodycznej</strong>; semantyczna dopuszczana tylko u biegłego <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Proceduralna:</strong> „wiedza jak”, ujawnia się w działaniu, nie w słowach (poradnik „tenis w weekend” niewiele daje) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Mechanizmy wydobycia (Tulving): <strong>synergia</strong> (epizodyczna), <strong>rozwijanie</strong> (semantyczna); <strong>HERA</strong> – asymetria półkul przy kodowaniu i wydobywaniu <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Krótkotrwała: kodowanie akustyczne (Conrad, 1964) i wzrokowo-przestrzenne; trwała: semantyczne (Sachs, 1967: pamiętamy treść, nie formę) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul></div></details><details class="card"><summary>Teorie zapominania</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Teoria</th>
+<th>Istota</th>
+<th>Badania</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zanik śladu</strong></td>
+<td>ślad słabnie z czasem</td>
+<td>Waugh i Norman (1965); Baddeley i Scott (1971)</td>
+</tr>
+<tr>
+<td><strong>Interferencja</strong></td>
+<td>informacje się zakłócają</td>
+<td>Brown (1958), Petersonowie (1959)</td>
+</tr>
+<tr>
+<td>– proaktywna</td>
+<td>stare utrudnia nowe</td>
+<td>uwalnianie od hamowania proaktywnego (Wickens, 1963)</td>
+</tr>
+<tr>
+<td>– retroaktywna</td>
+<td>nowe utrudnia stare</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Utrata dostępu</strong></td>
+<td>informacja jest, ale nie da się jej wydobyć</td>
+<td>efekt końca języka</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Współcześnie w STM działają <strong>i zanik, i interferencja</strong> <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>STM: interferencja przez podobieństwo <strong>akustyczne</strong>; LTM: przez podobieństwo <strong>semantyczne</strong> <span class="src">notatki z zajęć</span>.</li>
+<li>Krzywa zapominania (Ebbinghaus), permastore (Bahrick: hiszpański po dziesiątkach lat), Linton: ok. 6% zdarzeń autobiograficznych rocznie <span class="src">Maruszewski, rozdz. 5</span> <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> <strong>Wyparcie</strong> jako teoria zapominania nie jest omówione w żadnym materiale w projekcie (słowo pojawia się tylko przy myślach intruzywnych). Do uzupełnienia z Maruszewskiego r. 4–5 (oryginał) albo wykładu.</div></div></details><details class="card"><summary>Adaptacyjność utraty informacji</summary><div class="body"><ul>
+<li><strong>Zapominanie jest procesem adaptacyjnym</strong>: ludzie pozbawieni możliwości zapominania są nieszczęśliwi <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Szereszewski</strong> (Łuria): genialna pamięć i synestezja przeszkadzały mu w rozmowie, nie zapamiętywał słów abstrakcyjnych; nadmiar informacji był przykry <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Przenoszenie do pamięci trwałej jest wolne, bo informacja musi być włączona w istniejące struktury wiedzy <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li><strong>Zapominanie przez przypominanie</strong> (przypominanie jednych informacji osłabia dostęp do innych) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Neurobiologiczne podłoże pamięci</summary><div class="body"><ul>
+<li><strong>Hipokamp:</strong> kodowanie informacji deklaratywnych (Zola-Morgan i Squire, 1990) i utrwalanie w pamięci trwałej (Squire, 1986) <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Uszkodzenie lewego płata potylicznego → zaburzona STM, LTM nienaruszona (Shallice i Warrington); uszkodzenia skroniowe → odwrotnie (Warrington); przypadek <strong>Clive'a Wearinga</strong> <span class="src">Maruszewski, rozdz. 4</span>.</li>
+<li>Mechanizmy synaptyczne (z wykładu): <strong>nowe synapsy</strong> (kolce dendrytyczne), <strong>wzmocnienie istniejących połączeń – LTP</strong> (podstawa LTM), zmiana pobudliwości neuronów; <strong>glutaminian</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Sen:</strong> teoria aktywnej konsolidacji (Feld i Diekelmann) – w nocy mózg odtwarza ślady i przenosi je do kory; drzemka sprzyja utrwalaniu <span class="src">notatki z zajęć</span>.</li>
+<li>Amnezja <strong>wsteczna</strong> (utrata wspomnień sprzed urazu) vs <strong>następcza</strong> (brak nowych wspomnień) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details></section><section class="blk" id="w5"><p class="eb">Wykład 5 · Maruszewski, rozdz. 7</p><h2><span class="num">W5</span> Czym jest wyobraźnia?</h2><div class="lead"><span class="k">W skrócie</span><strong>Wyobrażenie</strong> to umysłowy obraz rzeczywistości, podobny do spostrzeżenia, ale pojawiający się <strong>pod nieobecność obiektu</strong>. Spór o naturę reprezentacji: <strong>stanowisko obrazowe (analogowe)</strong> (Shepard, Kosslyn) vs <strong>propozycjonalne</strong> (Pylyshyn). Dowody: <strong>rotacje mentalne</strong> i <strong>skanning umysłowy</strong>. <strong>Paivio</strong>: dwa kody (werbalny i obrazowy).</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Pojęcie i przedmiot reprezentacji umysłowej</summary><div class="body"><ul>
+<li><strong>Wyobraźnia</strong> – zdolność tworzenia wyobrażeń (także „pole”, na którym się pojawiają) <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Wyobrażenie</strong> – może być wydobywane z pamięci albo konstruowane z jej elementów <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Operacje na wyobrażeniach zachodzą w <strong>pamięci roboczej</strong> (szkicownik – obrazy, pętla – „wewnętrzny głos”, bufor – scena, system wykonawczy – kieruje) <span class="src">notatki z zajęć</span>.</li>
+<li>Wyobraźnia <strong>wzrokowa</strong> odpowiada na pytanie „<strong>co?</strong>”, <strong>przestrzenna</strong> na „<strong>gdzie?</strong>” (Ungerleider i Mishkin) – inne struktury mózgu <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Izomorfizm I rzędu</strong> – odwzorowanie części obiektu; <strong>II rzędu</strong> – odwzorowanie relacji (mapa: Gdańsk na północ od Krakowa) <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Rola wyobrażeń w sporze o naturę reprezentacji</summary><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Stanowisko obrazowe</th>
+<th>Stanowisko propozycjonalne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autorzy</td>
+<td>Shepard, <strong>Kosslyn</strong></td>
+<td><strong>Pylyshyn</strong></td>
+</tr>
+<tr>
+<td>Teza</td>
+<td>wyobrażenia mają charakter analogowy, quasi-obrazowy</td>
+<td>wyobrażenia to produkt uboczny; reprezentacje = zbiory twierdzeń (sądów)</td>
+</tr>
+<tr>
+<td>Słabość</td>
+<td>ryzyko <strong>homunkulusa</strong> (kto ogląda obraz?)</td>
+<td>opisy byłyby bardzo kosztowne pamięciowo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Kosslyn:</strong> reprezentacja <strong>głęboka</strong> (opis strukturalny w pamięci trwałej) i <strong>płytka</strong> (quasi-obraz w buforze wzrokowym) <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Zarzut <strong>wiedzy ukrytej (tacit knowledge)</strong>: badani zachowują się „jak przy wyobrażeniach”, bo wiedzą, czego się oczekuje <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Teoria aktywnej percepcji</strong> (Neisser, Thomas): wyobrażenie powstaje, gdy procedura percepcyjna działa bez obiektu <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Neuroobrazowanie</strong> jako „nieoczekiwane rozwiązanie”: przy wyobrażaniu aktywne są pierwszorzędowe pola wzrokowe (Le Bihan; Farah), płaty skroniowe (Roland i Friberg) → wspiera stanowisko obrazowe <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Hipoteza funkcjonalnej ekwiwalencji</strong> percepcji i wyobraźni: podobna organizacja i podobne efekty (czasy reakcji, błędy) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Paradygmat rotacji mentalnych i skanningu umysłowego</summary><div class="body"><ul>
+<li><strong>Rotacje (Shepard i Metzler, 1971; Cooper i Shepard, 1973):</strong> czas rośnie <strong>liniowo z kątem</strong> (0–180°); nie zależy od złożoności figury płaskiej; występuje u pawianów; u niewidomych od urodzenia (Marmor i Zaback) <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Skanning (Kosslyn, Ball i Reiser, 1978, mapa wyspy):</strong> <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span></li>
+<li><strong>efekt odległości</strong> – im dalej, tym dłużej,</li>
+<li><strong>efekt złożoności</strong> – złożona scena dłużej,</li>
+<li><strong>efekt wielkości</strong> – mały obiekt dłużej („ziarnistość”).</li>
+<li>Intons-Peterson (1980): wyobrażona cięższa piłka porusza się wolniej <span class="src">notatki z zajęć</span>.</li>
+<li>Brooks (1967): kroczenie w wyobraźni <span class="src">Maruszewski, rozdz. 7</span>.</li>
+</ul></div></details><details class="card"><summary>Cechy wyobrażeń</summary><div class="body"><ul>
+<li><strong>Odtwórcze</strong> (obraz czegoś znanego; skrajnie <strong>ejdetyczne</strong>) vs <strong>twórcze</strong> (sfinks, pegaz) <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Obrazy ejdetyczne:</strong> lokalizacja nie zmienia się przy ruchu oczu; ok. 8% dzieci 7–12 lat, 0,1% dorosłych (Haber) ≠ <strong>obrazy następcze</strong> (przesuwają się z oczami) <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>Halucynacje</strong> (wyobrażenia brane za rzeczywistość, błąd źródła; dominują słuchowe) vs <strong>pseudohalucynacje</strong> <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Podziały z wykładu: wg zmysłu, kodu (mono-/polimorficzne), czasu (reproduktywne/antycypacyjne), dziedziny, charakteru (konkretne/abstrakcyjne); <strong>wyobrażenia surogatowe</strong> u niewidomych <span class="src">notatki z zajęć</span>.</li>
+<li>Na jawie dominuje <strong>modalność wzrokowa</strong>, w snach także <strong>kinestezja</strong> <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Wyobraźnia to proces <strong>odgórny</strong> (bez bodźca), oparty na percepcji, pamięci, myśleniu <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Teoria podwójnego kodowania Paivio</summary><div class="body"><ul>
+<li>Dwa niezależne, ale powiązane systemy: <strong>werbalny</strong> (jednostki: <strong>logogeny</strong>, Morton) i <strong>obrazowy</strong> (<strong>imageny</strong>), połączone relacjami referencyjnymi <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Obraz + słowo = <strong>dwa ślady</strong> → lepsza pamięć; słowa konkretne pamiętane lepiej niż abstrakcyjne; <strong>efekt dominacji przetwarzania obrazowego</strong> <span class="src">notatki z zajęć</span>.</li>
+<li>Mnemotechniki: <strong>metoda miejsc</strong>, <strong>wyobrażenia interakcyjne</strong>, <strong>słowa-wieszaki</strong> <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li>Uczenie się par: przy 700 parach ok. 95% trafnych rozpoznań <span class="src">Maruszewski, rozdz. 7</span>.</li>
+</ul></div></details><details class="card"><summary>Wzajemne relacje między słowem a obrazem</summary><div class="body"><ul>
+<li><strong>Trzy kody (Maruszewski i Ścigała):</strong> obrazowy, werbalny, <strong>semantyczny</strong> (abstrakcyjny, hierarchiczny); przejścia <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>:</li>
+<li>obraz ↔ słowo: <strong>werbalizacja / wizualizacja</strong>,</li>
+<li>obraz ↔ znaczenie: <strong>symbolizacja / desymbolizacja</strong>,</li>
+<li>słowo ↔ znaczenie: <strong>semantyzacja / desemantyzacja</strong>.</li>
+<li>Osgood: trzeci kod (znaczenie); <strong>efekt odległości symbolicznej</strong> (łatwiej porównać słoń–pies niż koń–krowa) <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Rola obrazów w innych procesach: rozwiązywanie problemów (rachmistrze, zapałki, Einstein, Kekulé), emocje (<strong>rezonans afektywny</strong>), <strong>symulacje mentalne</strong> (sport, terapia, uzależnienia, PTSD) <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details></section><section class="blk" id="w6"><p class="eb">Wykład 6 · Maruszewski, rozdz. 8</p><h2><span class="num">W6</span> Czym są pojęcia, jak są tworzone?</h2><div class="lead"><span class="k">W skrócie</span><strong>Pojęcie</strong> to reprezentacja umysłowa zbioru obiektów, zawierająca ich istotne właściwości (Smith i Medin, 1981). <strong>Kategoria</strong> to grupa obiektów, które pojęcie reprezentuje. Teorie podobieństwa: <strong>klasyczna</strong> (cechy definicyjne), <strong>probabilistyczna / prototypowa</strong> (typowość, podobieństwo rodzinne), <strong>egzemplarzowa</strong> (zapamiętane przykłady); nowsze: <strong>pojęcia jako teorie naiwne</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Pojęcie, kategoria, egzemplarz</summary><div class="body"><ul>
+<li><strong>Pojęcie</strong> = reprezentacja; <strong>kategoria</strong> = grupa obiektów, której reprezentacją jest pojęcie; <strong>egzemplarz</strong> = konkretny przedstawiciel kategorii (≠ prototyp) <span class="src">Maruszewski, rozdz. 8</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Schemat poznawczy</strong> = scenariusz typowej sytuacji (np. kolacja) <span class="src">notatki z zajęć</span>.</li>
+<li>Struktura: <strong>koniunkcja</strong> („i”: kwadrat) lub <strong>dysjunkcja</strong> („lub”: róża; problem dla teorii klasycznej) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Pojęcia ogólne</strong> (cała klasa) vs <strong>jednostkowe</strong> („moja matka”); <strong>abstrakcja</strong> = pomijanie różnic i wyodrębnianie cech wspólnych <span class="src">Maruszewski, rozdz. 8</span>.</li>
+</ul></div></details><details class="card"><summary>Istota, rodzaje i funkcje poznawcze pojęć</summary><div class="body"><ul>
+<li><strong>Rodzaje kategorii:</strong> naturalne, sztuczne, nominalne (Medin, Lynch i Solomon, 2000); taksonomiczne, <strong>zorientowane na cel</strong>, <strong>ad hoc</strong> (Barsalou) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Pojęcia matrycowe</strong> (ścisłe, skończona lista cech, np. trójkąt) vs <strong>naturalne</strong> (rozmyte, typowość) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Funkcje pojęć</strong> <span class="src">Maruszewski, rozdz. 8</span>:
+  1. klasyfikacja i <strong>redukcja różnorodności</strong> (uwarunkowana kulturowo; Hirschfeld),
+  2. <strong>rozumienie i wyjaśnianie</strong> (pająk na ręce),
+  3. <strong>wnioskowanie</strong> („papierowy tygrys”),
+  4. <strong>komunikacja</strong> (pośrednie uczenie się).</li>
+<li>Pojęcia prowadzą też do tendencyjności: <strong>Tajfel i Wilkes (1963)</strong> – wyrównywanie różnic w obrębie kategorii, wyolbrzymianie między kategoriami <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li>Zasada <strong>„skąpca poznawczego”</strong> (ekonomia) <span class="src">notatki z zajęć</span>.</li>
+<li>Spór o <strong>uniwersalia</strong>: nominaliści vs realiści <span class="src">Maruszewski, rozdz. 8</span>.</li>
+</ul></div></details><details class="card"><summary>Cechy definicyjne a cechy charakterystyczne</summary><div class="body"><ul>
+<li><strong>Definicyjne</strong> – konieczne i wystarczające, tworzą rdzeń pojęcia; <strong>charakterystyczne</strong> – typowe, zwiększają prawdopodobieństwo przynależności („typowy ptak lata”) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Istota pojęcia (core)</strong> – abstrakcyjne właściwości określające relacje do innych pojęć ≠ <strong>procedura identyfikacyjna</strong> – cechy pozwalające zaliczyć obiekt (lekarz rozpoznaje chorobę po objawach) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Dwuetapowa kategoryzacja</strong> (Smith, Shoben i Rips, 1974): porównanie całościowe → szczegółowe (cechy definicyjne) <span class="src">notatki z zajęć</span> <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+</ul></div></details><details class="card"><summary>Klasyczne teorie pojęć</summary><div class="body"><ul>
+<li>Pojęcie = reprezentacja <strong>wszystkich istotnych (definicyjnych) właściwości</strong> wspólnych wszystkim egzemplarzom; <strong>ostre granice</strong>, stabilność <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Lewicki (1960–1968):</strong> reakcja wybiórczo-ogólna; <strong>abstrakcja pozytywna</strong> (wyodrębnianie cech istotnych) i <strong>negatywna</strong> (pomijanie nieistotnych); pojęcie sztuczne „klipiec”; style testowania hipotez (konsekwentni, półkonsekwentni, chaotyczni, odwróceni) <span class="src">Maruszewski, rozdz. 8</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Efekt zagnieżdżenia:</strong> pojęcie podrzędne zawiera cechy nadrzędnego plus własne (czworobok → kwadrat) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li>Krytyka: działa dla pojęć matrycowych (nauka), nie wyjaśnia naturalnych; problem pojęć dysjunktywnych; nie uwzględnia zmian rozwojowych (Piaget, akomodacja) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Teorie prototypów</summary><div class="body"><ul>
+<li><strong>Prototyp</strong> = najczystszy przykład przynależności: egzemplarz najbardziej typowy lub reprezentacja (średnia arytmetyczna – Posner i Keele; wartość modalna – Neumann; ideał) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Efekt typowości:</strong> ludzie zgadzają się co do typowości; typowe egzemplarze szybciej wydobywane, uczone i wymieniane jako pierwsze; liczba 5 „bardziej typowa” niż 31 (Armstrong, Gleitman i Gleitman) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Podobieństwo rodzinne</strong> (Wittgenstein; Rosch i Mervis, 1975: meble, suma wag cech) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Poziom podstawowy (Rosch)</strong>: środkowy, uprzywilejowany poznawczo; u ekspertów przesuwa się w dół (Johnson i Mervis, 1997) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li>Prototypy u noworodków (Walton i Bower, 1993) <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li>Krytyka: prototyp to reprezentacja, nie istniejący egzemplarz; ograniczone do pojęć konkretnych (obrona: emocje) <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> <strong>Wymiar pionowy i poziomy.</strong> W Twoich notatkach z wykładu: wymiar <strong>poziomy</strong> = stopień ogólności, <strong>pionowy</strong> = typowość. U Nęcki i Maruszewskiego jest odwrotnie: <strong>pionowy</strong> = poziomy ogólności (nadrzędny – podstawowy – podrzędny), <strong>poziomy</strong> = typowość w obrębie jednego poziomu. Na egzamin warto przyjąć wersję z podręczników i ewentualnie dopytać prowadzącą.</div></div></details><details class="card"><summary>Teorie egzemplarzowe</summary><div class="body"><ul>
+<li>Pojęcie = reprezentacja <strong>jednego lub kilku egzemplarzy</strong> (Medin i Schaffer, 1978); abstrakcja zachodzi <strong>przy odtwarzaniu</strong>, nie przy nabywaniu <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Efekt pierwszeństwa:</strong> decyzja zależy od pierwszego napotkanego egzemplarza (Cohen, 1983; chihuahua vs bernardyn) <span class="src">Maruszewski, rozdz. 8</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Krytyka: mało ekonomiczna, sztywna <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Pojęcia jako teorie naiwne</strong> (Murphy i Medin; Medin i Wattenmaker – pociągi wschód/zachód vs legalne/przemytnicze): kategorię wyznacza zasada wyjaśniająca, nie samo podobieństwo <span class="src">Maruszewski, rozdz. 8</span>.</li>
+<li><strong>Integracja (podsumowanie rozdziału):</strong> kod obrazowy ↔ pogląd egzemplarzowy; kod werbalny ↔ prototypowy; kod abstrakcyjny ↔ teorie naiwne <span class="src">Maruszewski, rozdz. 8</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Teoria</th>
+<th>Struktura</th>
+<th>Nabywanie</th>
+<th>Najlepiej wyjaśnia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>klasyczna</td>
+<td>cechy definicyjne</td>
+<td>abstrakcja + testowanie hipotez</td>
+<td>pojęcia matrycowe</td>
+</tr>
+<tr>
+<td>probabilistyczna</td>
+<td>cechy definicyjne + charakterystyczne</td>
+<td>abstrahowanie</td>
+<td>naturalne</td>
+</tr>
+<tr>
+<td>prototypów</td>
+<td>prototyp</td>
+<td>doświadczanie typowych egzemplarzy</td>
+<td>naturalne, konkretne</td>
+</tr>
+<tr>
+<td>egzemplarzy</td>
+<td>zapamiętane egzemplarze</td>
+<td>doświadczanie</td>
+<td>naturalne, konkretne</td>
+</tr>
+</tbody>
+</table></div></details></section><section class="blk" id="w7"><p class="eb">Wykład 7 · Maruszewski, rozdz. 9</p><h2><span class="num">W7</span> Czym jest myślenie?</h2><div class="lead"><span class="k">W skrócie</span>Myślenie to <strong>operowanie symbolami</strong> i tworzenie <strong>modelu rzeczywistości</strong> (Craik, 1943). Dwa potoczne założenia (myślenie jest świadome i kontrolowane) bywają fałszywe. Rozumowanie bywa <strong>dedukcyjne</strong> (trafność) lub <strong>indukcyjne</strong> (siła). Ludzie używają <strong>heurystyk</strong> (Tversky i Kahneman), które przyspieszają sądy, ale prowadzą do błędów.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Charakterystyka ludzkiego myślenia</summary><div class="body"><ul>
+<li>Myślenie = tworzenie modelu rzeczywistości przez reprezentacje i czynności sensomotoryczne <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Potoczne założenia: myślenie jest <strong>świadome</strong> i <strong>kontrolowane</strong>; obalają je <strong>myśli intruzywne</strong> (Wegner, 1989) i rozwiązania, które „same przychodzą” <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Rola języka:</strong> behawioryzm (Watson: myślenie = ciche mówienie; kuraryzacja Smitha i in., 1947, to obaliła) vs myślenie przed językiem (Köhler, Wygotski); <strong>Fodor (1983):</strong> język i spostrzeganie to <strong>moduły</strong> (zamknięte informacyjnie), myślenie – nie <span class="src">Maruszewski, rozdz. 9</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Myślenie łączy procesy <strong>świadome</strong> (selekcja pomysłów, pamięć robocza) i <strong>nieświadome</strong> (generowanie, intuicja) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Typy myślenia</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Podział</th>
+<th>Rodzaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ukierunkowanie</td>
+<td><strong>autystyczne</strong> (nieukierunkowane, marzenia) vs <strong>ukierunkowane</strong> (rozwiązywanie problemów)</td>
+</tr>
+<tr>
+<td>Berlyne (wykład)</td>
+<td><strong>realistyczne</strong> (reproduktywne, produktywne, krytyczne) vs <strong>autystyczne</strong></td>
+</tr>
+<tr>
+<td>nowość (Nęcka 1997)</td>
+<td><strong>produktywne</strong> (nowe dla podmiotu) vs <strong>reproduktywne</strong></td>
+</tr>
+<tr>
+<td>sytuacja</td>
+<td><strong>źle określona</strong> vs <strong>dobrze określona</strong> (jeden cel → <strong>konwergencyjne</strong>; wiele celów → <strong>dywergencyjne</strong>)</td>
+</tr>
+<tr>
+<td>ocena społeczna</td>
+<td><strong>twórcze</strong> (nowe i wartościowe) vs <strong>odtwórcze</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Funkcje myślenia autystycznego: motywacyjna, kompensacyjna, treningowa, samowiedza <span class="src">notatki z zajęć</span>.</li>
+<li>Rozwój (Piaget): sensoryczno-motoryczne → przedoperacyjne → operacji konkretnych → formalnych; <strong>postformalne</strong> (dialektyczne) <span class="src">notatki z zajęć</span>.</li>
+<li>Modele: <strong>deskryptywne</strong> (jak myślimy), <strong>preskryptywne</strong> (jak zalecamy), <strong>normatywne</strong> (jak poprawnie) <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Rozumowanie dedukcyjne i indukcyjne</summary><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Dedukcja</th>
+<th>Indukcja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kierunek</td>
+<td>od ogółu do szczegółu</td>
+<td>od szczegółu do ogółu</td>
+</tr>
+<tr>
+<td>nowa informacja we wniosku</td>
+<td>nie</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>ocena</td>
+<td><strong>trafność dedukcyjna</strong> (niemożliwe, by przesłanki były prawdziwe, a wniosek fałszywy)</td>
+<td><strong>siła indukcyjna</strong> (mało prawdopodobne, ale możliwe)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Rozumowanie</strong> (Galotti, 1989): przekształcanie przesłanek tak, by wyprowadzić wniosek <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Wnioskowanie warunkowe: <strong>modus ponens</strong> (p→q, p ∴ q), <strong>modus tollens</strong> (p→q, ¬q ∴ ¬p) – poprawne; <strong>negacja poprzednika</strong> i <strong>afirmacja następnika</strong> – błędne <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Zadanie selekcyjne Wasona:</strong> karty A, D, 4, 7 → poprawnie <strong>A i 7</strong>; wersja z piwem i colą (Griggs i Cox, 1982) rozwiązywana dużo lepiej; <strong>schemat przyzwolenia</strong> (Cheng i Holyoak, 1985) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Rozumowanie <strong>formalne vs codzienne</strong> (przesłanki niejawne, wiele odpowiedzi, brak procedury) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+</ul></div></details><details class="card"><summary>Błędy rozumowania i ich przyczyny</summary><div class="body"><ul>
+<li><strong>Efekt potwierdzania (belief bias)</strong> – łatwiej akceptujemy wnioski zgodne z przekonaniami (Evans, Barston i Pollard, 1983) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Tendencja do szukania przykładów potwierdzających</strong> (błąd konfirmacji) <span class="src">Maruszewski, rozdz. 9</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Efekt atmosfery</strong>, faworyzacja konkluzji negatywnej i szczegółowej (sylogizmy) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Błędne wynikanie</strong> (korelacja ≠ przyczynowość), <strong>korelacja pozorna</strong> <span class="src">notatki z zajęć</span>.</li>
+<li>Przyczyny: <strong>egzaptacja</strong> (mechanizmy praktyczne używane do zadań abstrakcyjnych), dysonans przy przyznaniu się do błędu, efekty treści <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Racjonalność ekologiczna</strong>: umysł radzi sobie lepiej w realnych sytuacjach; krytyka badań laboratoryjnych (Cohen; Tetlock; Gigerenzer) <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Kultura (Nisbett): Zachód analityczny, Wschód holistyczny <span class="src">Maruszewski, rozdz. 9</span>.</li>
+</ul></div></details><details class="card"><summary>Heurystyki (reprezentatywności, dostępności, zakotwiczenia, symulacji)</summary><div class="body"><p>Osiem heurystyk wg Maruszewskiego (za Tverskym i Kahnemanem) <span class="src">Maruszewski, rozdz. 9</span> <span class="src">notatki z zajęć</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Heurystyka</th>
+<th>Na czym polega</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>reprezentatywności</strong></td>
+<td>ocena przez podobieństwo do typowego członka zbioru (ignorowanie wielkości próby)</td>
+<td>okulary → „pewnie mądry”</td>
+</tr>
+<tr>
+<td><strong>dostępności</strong></td>
+<td>częstsze wydaje się to, co łatwo przywołać</td>
+<td>po katastrofie samolot wydaje się groźny</td>
+</tr>
+<tr>
+<td><strong>złudzenie gracza</strong></td>
+<td>mała próba ma przypominać populację (szczególny przypadek reprezentatywności)</td>
+<td>po 3 orłach „musi być reszka”</td>
+</tr>
+<tr>
+<td><strong>zakotwiczenia</strong></td>
+<td>oszacowanie zależy od podanej wartości wyjściowej</td>
+<td>buty za 1200 zł, potem 600 zł „tanio”</td>
+</tr>
+<tr>
+<td><strong>wglądu wstecznego</strong></td>
+<td>„wiedziałem, że tak będzie” (Fischhoff)</td>
+<td>po przegranym meczu</td>
+</tr>
+<tr>
+<td><strong>symulacji</strong></td>
+<td>ocena na podstawie łatwości wyobrażenia scenariusza</td>
+<td>„wyobraziłem sobie, że się zgniewasz”</td>
+</tr>
+<tr>
+<td><strong>ignorowanie prawdopodobieństw bezwarunkowych</strong></td>
+<td>pomijanie częstości bazowej</td>
+<td>test 99% przy chorobie 1:1000</td>
+</tr>
+<tr>
+<td><strong>ignorowanie koniunkcji prawdopodobieństw</strong></td>
+<td>A i B ocenione jako bardziej prawdopodobne niż A</td>
+<td>problem Lindy</td>
+</tr>
+</tbody>
+</table></div></details></section><section class="blk" id="w8"><p class="eb">Wykład 8 · Maruszewski, rozdz. 9</p><h2><span class="num">W8</span> Strategie rozwiązywania problemów</h2><div class="lead"><span class="k">W skrócie</span><strong>Problem</strong> to luka między stanem początkowym a docelowym bez gotowej drogi (Newell i Simon). Rozwiązywanie ma <strong>cykl siedmiu faz</strong> (Sternberg, 1996). Strategie: <strong>losowe (algorytm)</strong>, <strong>heurystyczne</strong>, <strong>oparte na bliskości</strong> (ciepło–zimno, wspinaczka, analiza środków i celów), <strong>analogia</strong>. Przeszkody: <strong>fiksacja funkcjonalna, nastawienie, sztywność</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Cykl rozwiązywania problemów</summary><div class="body"><p>Siedem faz (Sternberg, 1996) <span class="src">Maruszewski, rozdz. 9</span> <span class="src">notatki z zajęć</span>:
+1. <strong>wykrycie problemu</strong> (trudne, bo widzimy otoczenie jako uporządkowane),
+2. <strong>określenie problemu i reprezentacja</strong>,
+3. <strong>konstruowanie strategii</strong>,
+4. <strong>organizacja informacji</strong>,
+5. <strong>alokacja zasobów</strong>,
+6. <strong>kontrola postępu</strong>,
+7. <strong>ocena końcowa</strong>.
+- Proces jest <strong>cykliczny</strong> (po ocenie wracamy do wcześniejszych faz) <span class="src">Maruszewski, rozdz. 9</span>.
+- Pod wpływem <strong>stresu</strong> ludzie wybierają proste strategie <span class="src">Maruszewski, rozdz. 9</span>.</p></div></details><details class="card"><summary>Ustrukturalizowanie problemu</summary><div class="body"><ul>
+<li>Problem (Newell i Simon): <strong>stan początkowy, stan docelowy, brak gotowego rozwiązania</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Problemy źle określone:</strong> maksymalna niejasność; Reitman (1965) – stopniowe <strong>domykanie</strong> problemu; trzeba ustalić kryteria (wartości) → element motywacyjny <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Duncker (1945), problem promieniowania:</strong> rozwiązania ogólne → funkcjonalne → specyficzne <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li><strong>Trudność problemu = wielkość jego przestrzeni</strong> (zamek z 5-cyfrowym szyfrem: 100 000 kombinacji, ok. 277 h) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+</ul></div></details><details class="card"><summary>Przeszkody i ułatwienia w rozwiązywaniu problemów</summary><div class="body"><ul>
+<li><strong>Przeszkody:</strong> <strong>fiksacja funkcjonalna</strong> (przedmiot tylko w typowej funkcji), <strong>sztywność myślenia</strong> (schemat formalno-strukturalny, perseweratywny), <strong>błędne nastawienie</strong> (transfer negatywny), <strong>mechanizacja myślenia</strong>, <strong>inercja mentalna</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Ułatwienia:</strong> <strong>przeformułowanie problemu</strong> (restrukturyzacja, <strong>wgląd</strong>, „aha!”), przezwyciężenie ukrytych <strong>fałszywych założeń</strong>, <strong>transfer pozytywny</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Analogia (Duncker; Gick i Holyoak):</strong> problem twierdzy → problem guza; transfer zależy od podpowiedzi (ok. 90% przy wskazaniu podobieństwa, ok. 30% spontanicznie, ok. 8% bez analogii – wartości odczytane z ryciny) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Biela: analogia = podobieństwo <strong>relacji</strong> w dwóch dziedzinach (Franklin i piorunochron) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+</ul></div></details><details class="card"><summary>Rola algorytmów i heurystyk w rozwiązywaniu problemów</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Strategia</th>
+<th>Opis</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>przeszukiwanie losowe / algorytm</strong></td>
+<td>sprawdzanie wszystkich kombinacji; gwarantuje rozwiązanie, ale czasochłonne</td>
+<td>anagram BATUSOU (5040 kombinacji)</td>
+</tr>
+<tr>
+<td><strong>przeszukiwanie heurystyczne</strong></td>
+<td>wykorzystanie informacji z problemu, własne reguły; bez gwarancji, ekonomicznie</td>
+<td>mechanik dopytuje o stukanie; Gauss: 101 × 50</td>
+</tr>
+<tr>
+<td><strong>ciepło–zimno</strong></td>
+<td>informacja o bliskości celu</td>
+<td>mechanik nasłuchuje silnika</td>
+</tr>
+<tr>
+<td><strong>wspinaczka (hill climbing)</strong></td>
+<td>każdy krok w górę; ryzyko lokalnego szczytu</td>
+<td>niewidomy na górze</td>
+</tr>
+<tr>
+<td><strong>analiza środków i celów</strong></td>
+<td>podcele; czasem trzeba się oddalić od celu</td>
+<td><strong>wieża z Hanoi</strong> (7 ruchów, ruchy paradoksalne)</td>
+</tr>
+<tr>
+<td><strong>analogia</strong></td>
+<td>przeniesienie relacji z innej dziedziny</td>
+<td>twierdza → guz</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Schmuck (1990): szybciej przetwarzający łatwiej tworzą heurystyki <span class="src">Maruszewski, rozdz. 9</span>.</li>
+</ul></div></details><details class="card"><summary>Problemy decyzyjne</summary><div class="body"><ul>
+<li>W problemach źle określonych pierwotna <strong>decyzja</strong> zależy od tego, które wartości uznamy za najważniejsze (np. czas vs czystość środowiska) <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Heurystyki sądów (W7) wpływają na decyzje; <strong>heurystyka symulacji</strong> jest zaangażowana w decyzje <span class="src">Maruszewski, rozdz. 9</span>.</li>
+<li>Z ćwiczeń (Nęcka): <strong>klasyczna teoria decyzji</strong> (zysk × prawdopodobieństwo), <strong>SEU</strong>, model kompensacyjny, <strong>strategia zadowolenia (Simon)</strong>, <strong>eliminacja wg aspektów (Tversky)</strong>, <strong>take the best</strong> (Gigerenzer), <strong>efekt obramowania</strong> (azjatycka epidemia: 72% vs 28%; 22% vs 78%) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> Maruszewski r. 9 (w Twoim opracowaniu) nie ma osobnego podrozdziału o <strong>problemach decyzyjnych</strong>. Powyżej zebrałam to, co jest w materiałach (głównie Nęcka z ćwiczeń 6). Jeśli wykład 8 miał własne slajdy o decyzjach, ich nie ma w projekcie.</div></div></details></section><section class="blk" id="c1"><p class="eb">Ćwiczenia 1 · Nęcka i in. (2020), s. 33–36; Sternberg (2001), s. 23–31</p><h2><span class="num">C1</span> Psychologia poznawcza w relacji do innych dziedzin psychologii</h2><div class="lead"><span class="k">W skrócie</span>Poznaniem zajmuje się wiele dyscyplin, które łączy <strong>kognitywistyka</strong> (6 dyscyplin, raport Sloane'a 1978). Psychologowie badają poznanie czterema grupami metod (<strong>Allport, 1996</strong>): obserwacja, eksperyment laboratoryjny, badania kliniczne, symulacja komputerowa (+ neuroobrazowanie). Podstawą jest <strong>eksperyment</strong>, a głównymi wskaźnikami <strong>czas reakcji i poprawność (liczba błędów)</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Psychologia poznawcza a inne dziedziny badań nad poznaniem</summary><div class="body"><ul>
+<li><strong>Piaget:</strong> schemat, <strong>asymilacja / akomodacja</strong>, aktywność podmiotu, <strong>konstruktywizm</strong>; G. Kelly: człowiek jako „badacz z ulicy” <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li>Inspiracje: Chomsky, teoria informacji (Shannon i Weaver, 1949), cybernetyka (Wiener, 1948), komputery, filozofia umysłu (Fodor, Dennett, Churchland – powrót problematyki świadomości) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Epistemologia</strong> (filozoficzna teoria poznania) ≠ <strong>filozofia umysłu</strong> (problem psychofizyczny, <strong>qualia</strong>) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Sztuczna inteligencja:</strong> wersja inżynieryjna (użyteczność) vs poznawcza (naśladowanie człowieka) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Kognitywistyka:</strong> filozofia, psychologia, językoznawstwo, informatyka, antropologia, neuronauka („sześciokąt”, 11 obszarów między dyscyplinami, np. neuropsychologia, psycholingwistyka) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Paradygmat (Kuhn):</strong> uznany sposób uprawiania nauki (co i jak badać), np. behawioryzm vs kognitywizm <span class="src">notatki z zajęć</span>.</li>
+<li>Sternberg: psychologia poznawcza = jak ludzie spostrzegają, uczą się, zapamiętują i myślą; nurty wcześniejsze: strukturalizm (Wundt), funkcjonalizm (James, Dewey), asocjacjonizm, behawioryzm; <strong>nauka poznawcza</strong> = psych. poznawcza + psychobiologia + AI + filozofia + lingwistyka + antropologia <span class="src">Sternberg, rozdz. 1</span>.</li>
+</ul></div></details><details class="card"><summary>Przegląd metod badających zjawiska poznawcze</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Zaleta</th>
+<th>Wada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>eksperyment laboratoryjny</strong></td>
+<td>wnioski przyczynowe, kontrola</td>
+<td>sztuczność, trudne uogólnianie</td>
+</tr>
+<tr>
+<td><strong>badania psychobiologiczne</strong> (post mortem, lezje, obrazowanie, zwierzęta)</td>
+<td>„twarde” wskaźniki</td>
+<td>trudno uogólnić z uszkodzonych mózgów</td>
+</tr>
+<tr>
+<td><strong>techniki samoopisowe</strong> (protokół werbalny)</td>
+<td>wgląd introspekcyjny</td>
+<td>brak dostępu do procesów nieświadomych, zniekształcenia</td>
+</tr>
+<tr>
+<td><strong>studia przypadków</strong></td>
+<td>bogate dane o jednostce</td>
+<td>brak uogólnialności</td>
+</tr>
+<tr>
+<td><strong>obserwacja naturalistyczna</strong></td>
+<td><strong>trafność ekologiczna</strong></td>
+<td>brak kontroli, wpływ obserwatora</td>
+</tr>
+<tr>
+<td><strong>symulacje komputerowe i AI</strong></td>
+<td>precyzyjne testowanie hipotez</td>
+<td>maszyna ≠ człowiek</td>
+</tr>
+<tr>
+<td><span class="src">Sternberg, rozdz. 1</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Allport (1996): <strong>obserwacja</strong> (analiza błędów; samoopis, studium przypadku), <strong>eksperyment laboratoryjny</strong>, <strong>badania kliniczne</strong> („eksperyment natury”, np. hipokamp, starzenie się), <strong>symulacja komputerowa</strong> (model = teoria tylko prawdopodobna: ten sam wynik ≠ ten sam mechanizm) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Neuroobrazowanie:</strong> PET (ukrwienie) i fMRI (zużycie tlenu) – lokalizacja funkcji, słaba rozdzielczość czasowa <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li>Komputer: łatwe dla maszyny (mnożenie) jest trudne dla człowieka, a łatwe dla człowieka (twarz przyjaciela) trudne dla maszyny <span class="src">Sternberg, rozdz. 1</span>.</li>
+</ul></div></details><details class="card"><summary>Eksperyment: mocne i słabe strony</summary><div class="body"><ul>
+<li>Manipulacja <strong>zmienną niezależną</strong>, pomiar <strong>zależnej</strong>, <strong>losowy przydział</strong> → wnioski przyczynowe <span class="src">Sternberg, rozdz. 1</span>.</li>
+<li><strong>Korelacja</strong> (–1…+1) pokazuje tylko związek; wiek nie może być zmienną eksperymentalną w sensie ścisłym <span class="src">Sternberg, rozdz. 1</span>.</li>
+<li>Cykl: teoria → hipoteza → eksperyment → <strong>istotność statystyczna</strong> → weryfikacja teorii <span class="src">Sternberg, rozdz. 1</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Mocne strony: kontrola bodźców i czasu, precyzja. Słabe: sztuczność, uproszczone zadania, „naiwni” badani, trudność uogólniania; <strong>trafność wnioskowania przyczynowego vs trafność ekologiczna</strong> (zwykle jedna kosztem drugiej) <span class="src">Nęcka, rozdz. 1</span> <span class="src">Sternberg, rozdz. 1</span>.</li>
+</ul></div></details><details class="card"><summary>Czas reakcji i liczba błędów jako wyznaczniki sprawności</summary><div class="body"><ul>
+<li><strong>Średni czas reakcji</strong> = czas potrzebny na <strong>prawidłową</strong> odpowiedź; poprawność mierzy się osobno (% maksymalnego wyniku) <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Wskaźniki chronometryczne:</strong> średni, maksymalny, minimalny czas reakcji, zmienność <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li><strong>Poziom wykonania zadania</strong> odzwierciedla jakość przetwarzania informacji i jest podstawą analizy w każdej metodzie <span class="src">Nęcka, rozdz. 1</span>.</li>
+<li>Przykład: zadanie decyzji leksykalnej (Meyer i Schvaneveldt, 1971) <span class="src">Sternberg, rozdz. 1</span>.</li>
+<li>Związek z <strong>przetargiem szybkość–poprawność</strong> (W3) <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Plik Nęcki ma w nazwie „s. 33–36”, ale zawiera s. 34–39. Brakuje <strong>s. 33</strong> (początek wątku Piageta, definicja asymilacji) i s. 40.</div></div></details></section><section class="blk" id="c2"><p class="eb">Ćwiczenia 2 · Nęcka i in., s. 259–266; 269–279; 291–297</p><h2><span class="num">C2</span> Spostrzeganie</h2><div class="lead"><span class="k">W skrócie</span>Percepcja to aktywna interpretacja danych zmysłowych, łącząca procesy <strong>oddolne</strong> (detektory cech, magazyny sensoryczne, wskazówki głębi) i <strong>odgórne</strong> (stałość, nastawienie, złudzenia, kontekst). W praktyce widać to w <strong>rozpoznawaniu twarzy</strong> (system holistyczny) i <strong>czytaniu</strong> (fiksacje, efekt przewagi słowa).</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Spostrzeganie jako proces oddolny</summary><div class="body"><ul>
+<li>Recepcja sensoryczna (pasywna) → percepcja umysłowa (aktywna) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Detektory cech:</strong> im bliżej kory, tym bardziej złożone (Hubel i Wiesel) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Magazyny sensoryczne:</strong> ikoniczny i echoiczny <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Wskazówki głębi:</strong> okulomotoryczne (akomodacja), monokularne (perspektywa linearna, cień, kontrast, faktura, względna pozycja, znajomość wielkości, <strong>paralaksa ruchowa</strong>), binokularne (konwergencja, <strong>dysparacja / stereopsja</strong>) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Identyfikacja obiektu:</strong> klasyfikacja percepcyjna → semantyczna → leksykalna (Humphreys i Bruce; pacjenci HJA, JB); <strong>geony</strong> Biedermana (36 kształtów; przy 100 ms lepiej rozpoznawane obiekty niekompletne niż zniekształcone) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Posner i Mitchell (1967):</strong> kategoryzacja liter: +80 ms (nominalna), +160 ms (kategorialna) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+</ul></div></details><details class="card"><summary>Spostrzeganie jako proces odgórny; złudzenia percepcyjne</summary><div class="body"><ul>
+<li><strong>Stałość</strong> wielkości, kształtu, jasności i barwy <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Nastawienie percepcyjne (New Look, Bruner):</strong> Bugelski i Alampay (1961) – szczur czy łysy mężczyzna (100% vs 81%) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Złudzenia:</strong> figury niemożliwe (Penrose, Escher), <strong>złudzenie Kanizsy</strong> (kontur subiektywny) <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li><strong>Kontekst (Palmer, 1975):</strong> obiekt pasujący do sceny kuchni rozpoznany w &gt;80%, neutralny &gt;60%, niepasujący ok. 40% <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+<li>Naiwne koncepcje percepcji (metafora aparatu fotograficznego) odrzucono, bo trwałe zapisy zmysłowe byłyby <strong>nieekonomiczne</strong> <span class="src">Nęcka, percepcja i pamięć trwała</span>.</li>
+</ul></div></details><details class="card"><summary>Rozpoznawanie ludzkiej twarzy</summary><div class="body"><ul>
+<li><strong>Prozopagnozja</strong> (prawa półkula; FFA) <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Farah (1992):</strong> system <strong>analityczny</strong> (cechy; zwykłe obiekty) i <strong>holistyczny</strong> (twarze) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Koncepcja modeli</strong> (Ellis, 1975; <strong>normalizacja</strong>: rotacje, skalowanie) vs <strong>koncepcja cech</strong> (Ellis, Shepherd, Davies: najpierw włosy i oczy; twarze znane – cechy wewnętrzne, nieznane – zewnętrzne) <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Relacje między cechami:</strong> twarze z mieszanych połówek (Young i in., 1987), <strong>efekt odwrócenia</strong> (Valentine, 1988; Yin, 1978), zmiana odległości oczu (Tanaka i Sengco, 1997) <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Ewolucyjnie łatwiej o fałszywie pozytywne rozpoznanie niż o nierozpoznanie bliskiej osoby <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Czytanie</summary><div class="body"><ul>
+<li><strong>Fiksacje</strong> ok. 4 na sekundę (200–225 ms), <strong>sakkady</strong> 25–30 ms; <strong>tłumienie sakkadowe</strong> (w czasie ruchu oka brak odbioru) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Asymetria wokół punktu fiksacji</strong> – większy obszar w kierunku czytania (3:1; hebrajski odwrotnie; Rayner, Well, Pollatsek, 1980) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Poprzedzanie percepcyjne</strong> (Evett i Humphreys) – litery w polu parafowealnym wstępnie przetworzone → element <strong>oddolny</strong> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Efekt przewagi słowa nad literami</strong> (Reicher, 1969) i odczytanie „sring” → element <strong>odgórny</strong> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Szwed: osoby widzące uczone Braille'a używały kory wzrokowej (plastyczność) <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Strony w plikach nie pokrywają się z sylabusem (prawdopodobnie inne wydanie Nęcki). Plik „s. 259–266, 269–279, 291–297” zawiera s. 276–285, 288–299; twarze i czytanie są w pliku z uwagą (s. 312–318). Brakuje s. 300–311 (teorie percepcji: postaciowa, wzorców, cech, obliczeniowa Marra, ekologiczna Gibsona). Gibsona i Gestalt masz z Maruszewskiego (W2).</div></div></details></section><section class="blk" id="c3"><p class="eb">Ćwiczenia 3 · Nęcka i in., s. 168–174; 223–225; 229–239; 243–246</p><h2><span class="num">C3</span> Uwaga</h2><div class="lead"><span class="k">W skrócie</span>Pięć aspektów uwagi ma swoje paradygmaty badawcze. Kontrola poznawcza obejmuje <strong>automatyzację</strong> i <strong>hamowanie</strong>. <strong>Efekt Stroopa</strong> to interferencja automatycznego czytania z nazywaniem koloru: <strong>mały efekt = silna kontrola</strong>. Hamowanie bada się m.in. <strong>sygnałem stopu, flankerami i poprzedzaniem negatywnym</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Podstawowe paradygmaty badawcze uwagi</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>Paradygmat</th>
+<th>Badania</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>selekcja źródła</td>
+<td><strong>dychotyczna prezentacja, podążanie</strong></td>
+<td>Cherry (1953), Broadbent, Treisman</td>
+</tr>
+<tr>
+<td>przeszukiwanie pola</td>
+<td>cel wśród dystraktorów</td>
+<td>Treisman i Gelade (1980)</td>
+</tr>
+<tr>
+<td>przedłużona koncentracja</td>
+<td><strong>test zegara, CPT</strong></td>
+<td>Mackworth (1948)</td>
+</tr>
+<tr>
+<td>podzielność</td>
+<td>zadania jednoczesne, <strong>punkt załamania</strong></td>
+<td>Hunt i Lansman (1982)</td>
+</tr>
+<tr>
+<td>przerzutność</td>
+<td><strong>przełączanie zadań</strong> (+6 / –3)</td>
+<td>Jersild (1927)</td>
+</tr>
+<tr>
+<td><span class="src">Nęcka, uwaga i kontrola</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></details><details class="card"><summary>Zadanie Stroopa: klasyczne i zmodyfikowane</summary><div class="body"><ul>
+<li><strong>Pomiar:</strong> RT (niespójny) – RT (spójny), czasem proporcja <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Stroop (1935):</strong> czytanie słów niespójnych dłuższe tylko o 23 ms (nieistotnie); <strong>nazywanie koloru</strong> dłuższe o <strong>470 ms</strong>; po 8 dniach treningu efekt zmalał o 336 ms i pojawił się <strong>odwrócony efekt Stroopa</strong> (308 ms), który potem zanikł (52 ms) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Logan i Zbrodoff (1998):</strong> przy 80% bodźców spójnych efekt większy niż przy 80% konfliktowych → automatyzm <strong>nie jest całkowicie balistyczny</strong> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Odmiany:</strong> emocjonalny (Williams, Mathews, MacLeod, 1996), rozproszony (Kahneman i Chajczyk, 1983), figuralny (Navon, 1977), kierunkowy (Shilling i in., 2002); w wykładzie także numeryczny. Wersje nie korelują ze sobą <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Interpretacja: procesy automatyczne i kontrolowane</summary><div class="body"><ul>
+<li>Właściwości procesów automatycznych (Logan): <strong>autonomiczne, podlegają kontroli, ograniczone pamiętanie, brak introspekcji, bezwysiłkowe</strong> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Teoria rywalizacji egzemplarzy (Logan):</strong> automatyzacja = gromadzenie egzemplarzy bodziec–reakcja w pamięci <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Stadia nabywania wprawy: <strong>poznawcze → asocjacyjne → autonomiczne</strong>; minusy automatyzacji: <strong>deproceduralizacja</strong>, <strong>transfer negatywny</strong> <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Automatyczność i kontrola to <strong>dwa aspekty</strong> dobrze wyuczonego zachowania, nie przeciwieństwa <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+</ul></div></details><details class="card"><summary>Zależność efektu Stroopa od zdolności czytania</summary><div class="body"><ul>
+<li><strong>Tzelgov i Henik (1995):</strong> wielkość efektu zależy od <strong>ogólnej kompetencji językowej</strong>; u dwujęzycznych efekt jest <strong>największy w języku ojczystym</strong> <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Trening w nazywaniu kolorów osłabia efekt i może go odwrócić (Stroop, 1935) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> W materiałach nie ma badań nad efektem Stroopa u <strong>dzieci uczących się czytać</strong> ani wprost nad „zdolnością czytania”. Jest tylko kompetencja językowa i dwujęzyczność (Tzelgov i Henik). Jeśli na ćwiczeniach były inne badania, ich nie ma w projekcie.</div></div></details><details class="card"><summary>Hamowanie jako mechanizm kontroli poznawczej</summary><div class="body"><ul>
+<li><strong>Hamowanie</strong> = blokowanie pobudzeń, które wywołałyby reakcje konkurencyjne; konstrukt <strong>niejednorodny</strong>, lokalizacja w <strong>płatach czołowych</strong>; jedna z trzech funkcji wykonawczych (hamowanie, pamięć robocza, giętkość) <span class="src">Nęcka, uwaga i kontrola</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Sygnał stopu</strong> (teoria rywalizacji go/stop): stop ogólny &lt; <strong>stop-zmiana</strong> (+46 ms) &lt; <strong>stop selektywny</strong> (+99 ms) (De Jong i in., 1995) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Efekt flankerów (Eriksen i Eriksen, 1974):</strong> podobne i bliskie dystraktory wydłużają RT <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Tłumienie dystraktora / poprzedzanie negatywne</strong> (Neill; Tipper): ignorowany bodziec, który staje się celem, jest przetwarzany wolniej (ok. 1 s) <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>PRP</strong> – opóźnienie drugiej reakcji <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li>Kontrola <strong>proaktywna</strong> (Azja Wschodnia) vs <strong>reaktywna</strong> (Zachód) <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Plik ma w nazwie strony z sylabusa, ale zawiera s. 178–187, 240–245, 248–259 i 312–319 (prawdopodobnie inne wydanie). Brakuje <strong>s. 246–247</strong> (środek podrozdziału o automatyzacji i nabywaniu wprawy) oraz dalszej części rozdz. 5 o teoriach uwagi (s. 188–239).</div></div></details></section><section class="blk" id="c4"><p class="eb">Ćwiczenia 4 · Nęcka i in., s. 266–268; 299–330; 341–349; Maruszewski, rozdz. 5</p><h2><span class="num">C4</span> Pamięć</h2><div class="lead"><span class="k">W skrócie</span>Pamięć krótkotrwała ma małą pojemność (<strong>7 ± 2</strong>; u Cowana ok. 4), kodowanie głównie <strong>fonologiczne</strong> i szybko zapomina (<strong>Brown–Peterson</strong>: &lt;50% po ok. 7 s). <strong>Zadanie Sternberga</strong> sugerowało przeszukiwanie <strong>sekwencyjne i wyczerpujące</strong> (ok. 38 ms na element). Krzywa pozycyjna: <strong>pierwszeństwo</strong> (LTM) i <strong>świeżość</strong> (STM). <strong>Craik i Tulving</strong> zoperacjonalizowali poziomy przetwarzania pytaniami.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Pojemność, zapominanie, wydobywanie i kody STM</summary><div class="body"><ul>
+<li><strong>Pojemność:</strong> 7 ± 2 jednostki (Miller); <strong>grupowanie</strong> zmienia organizację materiału, nie powiększa magazynu (Simon, 1974) <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Zapominanie:</strong> <strong>Brown (1958), Peterson i Peterson (1959)</strong> – 3 spółgłoski + odliczanie trójkami wstecz (blokuje powtarzanie) → &lt;50% po ok. 7 s; <strong>Murdock (1961)</strong>: 1 słowo &gt;80% po 18 s, 3 słowa jak sylaby. Przyczyny: zanik, interferencja, przekierowanie uwagi (Reitman, 1974) <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Kody:</strong> fonologiczny (Conrad), wzrokowo-przestrzenny, epizodyczny <span class="src">Nęcka, pamięć</span>.</li>
+<li>Magazyny sensoryczne: <strong>Sperling (1960)</strong> – całość 4–5 liter, częściowe ok. 70% (przy przerwie 100–500 ms prawie 100%); maskowanie wsteczne ≥100 ms <span class="src">Nęcka, pamięć</span>.</li>
+</ul></div></details><details class="card"><summary>Zadanie Sternberga: rodzaje przeszukiwania</summary><div class="body"><ul>
+<li><strong>Procedura (1966, 1969):</strong> zbiór 1–6 cyfr, potem cyfra testowa: „czy była w zbiorze?” <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Wynik:</strong> RT = 397,2 + 37,9 × wielkość zbioru (ok. <strong>38 ms na element</strong>) → przeszukiwanie <strong>sekwencyjne</strong>; brak różnicy między próbami pozytywnymi i negatywnymi → <strong>wyczerpujące</strong> <span class="src">Nęcka, pamięć</span> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>seryjne (sekwencyjne)</strong></td>
+<td>jeden element naraz</td>
+</tr>
+<tr>
+<td><strong>równoległe</strong></td>
+<td>wszystkie jednocześnie</td>
+</tr>
+<tr>
+<td><strong>wyczerpujące</strong></td>
+<td>sprawdza cały zbiór, nawet po znalezieniu celu</td>
+</tr>
+<tr>
+<td><strong>samokończące się</strong></td>
+<td>kończy po znalezieniu celu</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>⚠ Krytyka: model równoległy z ograniczonymi zasobami też przewiduje liniowy wzrost; późniejsze badania (efekt pozycji) podważyły wyczerpujący charakter. Townsend: możliwe przeszukiwanie równoległe <span class="src">Nęcka, pamięć</span> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+</ul></div></details><details class="card"><summary>Efekt pierwszeństwa i efekt świeżości</summary><div class="body"><ul>
+<li><strong>Glanzer i Cunitz (1966):</strong> 15 słów, odtwarzanie po 0, 10 lub 30 s → <strong>pierwszeństwo</strong> (transfer do LTM) odporne na odroczenie, <strong>świeżość</strong> (STM) znika już po 10 s <span class="src">Nęcka, pamięć</span>.</li>
+<li>Selektywne zniesienie jednego efektu przy zachowaniu drugiego (<strong>podwójna dysocjacja</strong>) = argument za odrębnością STM i LTM <span class="src">Nęcka, pamięć</span>.</li>
+</ul></div></details><details class="card"><summary>Poziomy przetwarzania w eksperymencie Craika i Lockharta</summary><div class="body"><ul>
+<li><strong>Poziomy:</strong> płytki (cechy fizyczne, np. wielkie litery), pośredni (fonologiczny, rym), głęboki (semantyczny) <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Operacjonalizacja przez pytania (Craik i Tulving, 1975):</strong> <span class="src">Nęcka, pamięć</span></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pytanie o</th>
+<th>Czas decyzji</th>
+<th>Odtworzenia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strukturę (litery)</td>
+<td>614 ms</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>fonemy (rym)</td>
+<td>689 ms</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>kategorię</td>
+<td>711 ms</td>
+<td>91%</td>
+</tr>
+<tr>
+<td>pasowanie do zdania</td>
+<td>746 ms</td>
+<td>96%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Hyde i Jenkins:</strong> liczy się głębokość, nie intencja uczenia się (68% vs 39%) <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Efekt autoreferencji</strong> (Rogers i in.) <span class="src">Nęcka, pamięć</span>.</li>
+<li>Krytyka: brak niezależnej miary głębokości (<strong>błędne koło</strong>), model opisowy <span class="src">Nęcka, pamięć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Sylabus wymienia „eksperyment Craika i Lockharta”; w Nęcce operacjonalizację opisuje badanie <strong>Craika i Tulvinga (1975)</strong>. Craik i Lockhart (1972) to autorzy samej teorii.</div></div></details><details class="card"><summary>Efekt podobieństwa fonologicznego i efekt długości słowa</summary><div class="body"><ul>
+<li><strong>Podobieństwo fonologiczne (Conrad, 1963; Baddeley, 1966):</strong> więcej błędów dla elementów o podobnym brzmieniu → STM koduje <strong>brzmienie</strong>, nie znaczenie <span class="src">Nęcka, pamięć</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Długość słowa (Baddeley, Thomson i Buchanan, 1975):</strong> krótkie słowa zapamiętywane lepiej; utrzymamy tyle, ile wypowiemy w myślach w ok. <strong>2 s</strong>; liczy się <strong>czas artykulacji</strong>, nie liczba sylab <span class="src">Nęcka, pamięć</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Ellis i Hennelly (1980):</strong> dzieci walijskie (dłuższe liczebniki) gorzej liczą w pamięci <span class="src">Nęcka, pamięć</span>.</li>
+<li><strong>Tłumienie artykulacyjne</strong> (powtarzanie „la-la” / „the”) blokuje pętlę i znosi te efekty <span class="src">Nęcka, pamięć</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Pętla fonologiczna = magazyn fonologiczny (ok. 2 s) + pętla artykulacyjna <span class="src">Nęcka, pamięć</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Plik ma w nazwie „s. 266–268, 299–330, 341–349”, ale zawiera s. 284–287, 320–355 i 362–371. Brakuje <strong>s. 356–361</strong> (dalszy ciąg modelu Cowana, długotrwała pamięć robocza Ericssona i Kintscha, początek pamięci prospektywnej). Maruszewski r. 5 jest kompletny.</div></div></details></section><section class="blk" id="c5"><p class="eb">Ćwiczenia 5 · Nęcka i in., s. 92–119</p><h2><span class="num">C5</span> Pojęcia i schematy poznawcze</h2><div class="lead"><span class="k">W skrócie</span>Teoria klasyczna opisuje pojęcie przez <strong>cechy definicyjne</strong> i tłumaczy nabywanie przez <strong>abstrakcję i testowanie hipotez</strong> (Lewicki). Rosch pokazała <strong>organizację prototypową</strong>: wymiar <strong>pionowy</strong> (poziomy ogólności) i <strong>poziomy</strong> (typowość); poziom <strong>podstawowy</strong> jest uprzywilejowany.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Cechy reprezentacji pojęciowej w ujęciu klasycznym</summary><div class="body"><ul>
+<li>Pojęcie = <strong>syntetyczny opis klasy</strong> desygnatów; cechy istotne = <strong>konieczne i wystarczające</strong> (definicyjne) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Pojęcia podrzędne zawierają cechy nadrzędnych + własne <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Matrycowe</strong> (ostre granice, wszystkie desygnaty jednakowo dobre) vs <strong>naturalne</strong> (rozmyte, typowość); trójkąt bywa matrycowy dla matematyka, naturalny dla laika <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Pojęcia są <strong>trwałe, amodalne</strong>, służą <strong>ekonomii poznawczej</strong> (Rosch i in., 1976) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Krytyka: tylko pojęcia sztuczne; pojęcia dysjunktywne; nierówna waga cech; elastyczność pojęć <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+</ul></div></details><details class="card"><summary>Uczenie się pojęć metodą różnicową; pojęcia matrycowe u Lewickiego</summary><div class="body"><ul>
+<li><strong>Paradygmat recepcji:</strong> badany ogląda obiekty z informacją, czy należą do kategorii, i formułuje hipotezy (≠ <strong>paradygmat selekcji</strong>, gdzie sam wybiera bodźce) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Lewicki (1960, 1968):</strong> sztuczne pojęcie <strong>„klipiec”</strong> – 3 cechy istotne (kształt zewnętrzny, wewnętrzny, wypełnienie figury wewnętrznej); badani potrzebowali <strong>4–5 serii</strong>; im więcej cech różnicujących, tym wolniej (Wetherick, 1968) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Badani testują <strong>hipotezy o pojedynczych cechach</strong> i stosują <strong>abstrakcję pozytywną</strong> (cecha istotna) lub <strong>negatywną</strong> (nieistotna) → Lewicki łączy teorię abstrakcji z teorią testowania hipotez <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Trzy grupy:</strong> nie uczą się; klasyfikują, ale nie definiują; klasyfikują i definiują (<strong>ok. 20%</strong>). Łatwiej poprawnie klasyfikować niż zdefiniować <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Strategie:</strong> konsekwentni, półkonsekwentni, chaotyczni, odwróceni; testowanie hipotez preferuje tylko 38% <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Pojęcia <strong>jawne</strong> (testowanie hipotez) vs <strong>niejawne</strong> (abstrakcja percepcyjna) (Howard, 1983) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> Określenia <strong>„metoda różnicowa”</strong> nie ma w żadnym materiale. Najbliżej jest paradygmat recepcji Lewickiego z informacją zwrotną (uczenie się przez odróżnianie egzemplarzy od nie-egzemplarzy). Warto sprawdzić w książce, czy chodzi o to.</div>
+
+<div class="call uwaga"><b>Uwaga.</b> <strong>Błędy abstrakcji</strong> opisane są różnie. Opracowanie Nęcki: błąd abstrakcji pozytywnej = pominięcie cechy istotnej (wieloryb jako ryba), negatywnej = uznanie nieistotnej cechy za istotną (pszczoła jako ptak). Twoje notatki z wykładu ujmują to inaczej (pomijanie różnic / podobieństw). Sprawdź w książce.</div></div></details><details class="card"><summary>Wymiar pionowy i poziomy kategorii; cechy poziomu podstawowego</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Poziom (wymiar pionowy)</th>
+<th>Cechy</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nadrzędny</td>
+<td>wysoka ekonomia, mało cech</td>
+<td>meble</td>
+</tr>
+<tr>
+<td><strong>podstawowy</strong></td>
+<td>najlepsza równowaga ekonomii i specyficzności</td>
+<td>krzesło, stół</td>
+</tr>
+<tr>
+<td>podrzędny</td>
+<td>wiele cech, wąski zakres</td>
+<td>stół kuchenny</td>
+</tr>
+<tr>
+<td><span class="src">Nęcka, pojęcia i schematy</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cechy poziomu podstawowego:</strong> najszybciej identyfikowany, <strong>dzieci uczą się go najpierw</strong>, najczęściej używany w mowie (Rosch i in., 1976: wypisywanie cech meble / siedziska / wygodne fotele) <span class="src">Nęcka, pojęcia i schematy</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Wymiar poziomy</strong> = typowość egzemplarzy w obrębie poziomu <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+</ul></div></details><details class="card"><summary>Empiryczne dowody prototypowej organizacji (Rosch); prototyp</summary><div class="body"><ul>
+<li><strong>Rosch (1973):</strong> 113 osób rangowało typowość – wysoka zgodność <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Smith, Shoben i Rips:</strong> nietypowe egzemplarze weryfikowane ok. <strong>60 ms dłużej</strong> i z dwa razy większą liczbą błędów <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Loftus (1973):</strong> szybsze przypisanie kategorii dla typowych (wróbel) niż nietypowych (pingwin); <strong>Mervis i Pani (1980):</strong> uczenie na typowych szybsze <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Posner i Keele (1968, 1970):</strong> wzorce z kropek; nigdy niewidziany prototyp rozpoznawany jako znany → prototyp = <strong>średnia</strong> <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Rosch i Mervis (1975):</strong> <strong>podobieństwo rodzinne</strong> – prawie brak cech wspólnych wszystkim, a jednak prototypy <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li><strong>Prototyp:</strong> najbardziej typowy desygnat; definicje: najbardziej podobny do innych (Rosch), średnia (Posner i Keele), <strong>modalna</strong> (Neumann; Francuz 1991) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+<li>Prototypy zależą od <strong>kultury i kontekstu</strong>; <strong>pojęcia polimorficzne</strong> (Hampton) <span class="src">Nęcka, pojęcia i schematy</span>.</li>
+</ul></div></details><details class="card"><summary>Schemat jako relacja pomiędzy pojęciami</summary><div class="body"><ul>
+<li>Definicja z materiałów: <strong>schemat</strong> – złożona reprezentacja obejmująca sens typowej sytuacji i typowe zachowania (obiad w restauracji) <span class="src">Nęcka, pojęcia i schematy</span> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Sieć semantyczna</strong> (Collins i Quillian): pojęcia jako węzły, cechy na najwyższym możliwym poziomie; im wyższy poziom, tym dłuższa weryfikacja; rozprzestrzenianie aktywacji <span class="src">Nęcka, pojęcia i schematy</span> <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> <strong>Brakuje s. 128–135 Nęcki</strong>: teoria schematów, ram, planów, scen i tematów, złożone struktury sieciowe i podsumowanie rozdziału. To jest właśnie zagadnienie „schemat jako relacja pomiędzy pojęciami”. Plik urywa się w połowie zdania na s. 127.</div>
+
+<div class="call uwaga"><b>Uwaga.</b> Plik ma w nazwie „s. 92–119”, ale zawiera s. 98–127 (prawdopodobnie inne wydanie).</div></div></details></section><section class="blk" id="c6"><p class="eb">Ćwiczenia 6 · Nęcka i in., s. 398–407; 413–439; 448–457; 459–461; 477–485; 502–513; 542–551</p><h2><span class="num">C6</span> Myślenie, rozwiązywanie problemów i podejmowanie decyzji</h2><div class="lead"><span class="k">W skrócie</span><strong>Dedukcja</strong> jest niezawodna, ale nie daje nowej wiedzy; <strong>indukcja</strong> jest zawodna. W <strong>zadaniu Wasona</strong> poprawne są karty <strong>A i liczba nieparzysta</strong>, a rozwiązuje je tylko ok. 4% (lepiej wersje życiowe). <strong>Sylogizmy liniowe</strong> porównują natężenie cechy. Klasyczne problemy: <strong>świeca Dunckera, wieża z Hanoi, promienie X, dwa sznurki Maiera</strong>.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Dedukcja i indukcja</summary><div class="body"><ul>
+<li><strong>Rozumowanie dedukcyjne:</strong> wniosek niezawodnie wynika z przesłanek wg reguł logiki; <strong>indukcyjne:</strong> uogólnienie z ograniczonej liczby przypadków, probabilistyczne <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li>Poprawność logiczna ≠ prawdziwość wniosku <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Sylogizm kategoryczny:</strong> tryby <strong>a</strong> (ogólno-twierdzący), <strong>e</strong> (ogólno-przeczący), <strong>i</strong> (szczegółowo-twierdzący), <strong>o</strong> (szczegółowo-przeczący); z 256 sylogizmów tylko 24 niezawodne <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Błędy:</strong> <strong>efekt atmosfery</strong> (Woodworth i Sells; 51–72% błędów), <strong>inwersja terminów</strong> (Chapman i Chapman), <strong>strategia dopasowania</strong> (Wetherick i Gilhooly), <strong>belief bias</strong> (Evans i in., 1983: 92% / 46% / 8%) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Tendencja konfirmacyjna:</strong> zadanie <strong>2-4-6</strong> (Wason, 1960) – tylko 21% odkrywa regułę w pierwszej próbie <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Waltz i in. (1999):</strong> wspólny składnik dedukcji i indukcji = <strong>integracja relacyjna</strong> (kora przedczołowa) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul></div></details><details class="card"><summary>Rozumowanie warunkowe w zadaniu selekcyjnym Wasona</summary><div class="body"><ul>
+<li><strong>Implikacja</strong> „jeżeli p, to q”: <strong>modus ponens</strong> i <strong>modus tollens</strong> niezawodne; <strong>potwierdzenie następnika</strong> i <strong>zaprzeczenie poprzednika</strong> zawodne <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Wason (1966):</strong> karty A, G, 6, 9 i reguła „jeśli samogłoska, to liczba parzysta” → poprawnie <strong>A i 9</strong>; tylko <strong>4%</strong> poprawnie, 46% wybiera A i 6 <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Efekt materiału tematycznego:</strong> Griggs i Cox (1982) – piwo/cola i wiek: <strong>73%</strong> poprawnie vs 0 z 40 w wersji abstrakcyjnej <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Cosmides:</strong> ewolucyjny mechanizm <strong>wykrywania oszustów</strong> (umowa społeczna) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Byrne (1989):</strong> dodatkowa przesłanka osłabia użycie modus ponens <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul>
+<div class="call uwaga"><b>Uwaga.</b> Maruszewski opisuje wersję z kartami A, D, 4, 7 (poprawnie A i 7), Nęcka wersję A, G, 6, 9 (poprawnie A i 9). Zasada ta sama: samogłoska + karta, która może obalić regułę.</div></div></details><details class="card"><summary>Sylogizmy liniowe</summary><div class="body"><ul>
+<li>Związek między trzema terminami ma charakter <strong>liniowy</strong> i dotyczy porównania natężenia cechy („Adam wyższy od Bartka, Bartek od Cezarego” → Adam wyższy od Cezarego) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li>Bez wspólnego kierunku relacji („Bartek niższy od Cezarego”) nie da się ustalić, kto najwyższy <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Forma reprezentacji:</strong> wizualno-przestrzenna (Byrne i Johnson-Laird) vs propozycjonalna (Clark, 1969; Rips) vs mieszana (Sternberg, 1980). <strong>MacLeod, Hunt i Matthews (1978):</strong> różnice indywidualne (część badanych strategia werbalna, część obrazowa); fMRI (Reichle i in., 2000) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul></div></details><details class="card"><summary>Sposoby rozwiązywania problemów: cztery klasyczne zadania</summary><div class="body"><table>
+<thead>
+<tr>
+<th>Zadanie</th>
+<th>Co pokazuje</th>
+<th>Rozwiązanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Umocowanie świecy (Duncker, 1945)</strong></td>
+<td><strong>fiksacja funkcjonalna</strong> – pudełko widziane jako pojemnik</td>
+<td>pudełko jako podstawka przypięta pinezkami do drzwi; gdy pudełka podano puste, rozwiązywało więcej osób</td>
+</tr>
+<tr>
+<td><strong>Wieża z Hanoi</strong></td>
+<td><strong>analiza środków i celów</strong>, podcele, ruchy pozornie oddalające od celu; redukcja różnicy zawodzi</td>
+<td>3 krążki = 7 ruchów; Kotovsky, Hayes i Simon (1985); Egan i Greeno (1974)</td>
+</tr>
+<tr>
+<td><strong>Promienie X / problem guza (Duncker)</strong></td>
+<td>transfer przez <strong>analogię</strong> (twierdza)</td>
+<td>wiele słabych promieni z różnych stron zbiega się na guzie; Gick i Holyoak (1980): 10% / 30% / 75%</td>
+</tr>
+<tr>
+<td><strong>Dwa sznurki (Maier, 1931)</strong></td>
+<td><strong>fałszywe założenia</strong> i fiksacja funkcjonalna</td>
+<td>rozhuśtać sznurek ciężarkiem (np. obcęgami), zamiast sięgać do niego</td>
+</tr>
+<tr>
+<td><span class="src">Nęcka, myślenie i rozumowanie</span> <span class="src">Maruszewski, rozdz. 9</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Inne: <strong>dzbany Luchinsa</strong> (nastawienie), <strong>Hobbici i Orkowie</strong> (redukcja różnicy, cofanie się), <strong>model IDEAL</strong>, inkubacja (Dreistadt: sama przerwa nie wystarcza), <strong>wgląd</strong> (Metcalfe i Wiebe: nagłe „ciepło”) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul></div></details><details class="card"><summary>Podejmowanie decyzji</summary><div class="body"><ul>
+<li><strong>Klasyczna teoria decyzji</strong> (zysk × prawdopodobieństwo), <strong>SEU</strong>, model <strong>kompensacyjny</strong> – preskryptywne <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Ograniczona racjonalność</strong>, <strong>strategia zadowolenia</strong> (Simon), <strong>eliminacja wg aspektów</strong> (Tversky), <strong>take the best / take the last</strong> (Gigerenzer) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+<li><strong>Efekt obramowania</strong> (azjatycka epidemia, n = 152): 72% vs 28% (zyski), 22% vs 78% (straty) <span class="src">Nęcka, myślenie i rozumowanie</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> W pliku Nęcki brakuje m.in. <strong>s. 464–471</strong> (teoria modeli umysłowych Johnsona-Lairda), <strong>s. 488–501</strong> (typy problemów, teoria Newella i Simona), <strong>s. 514–527</strong> (fazy rozwiązywania problemów) i <strong>s. 542–571</strong> (heurystyki sądów). Sylabus wymaga s. 542–551, więc ten fragment trzeba uzupełnić z książki. Heurystyki masz z Maruszewskiego (W7).</div>
+
+<div class="call uwaga"><b>Uwaga.</b> Strony w pliku (420–431, 436–463, 472–487, 502–513, 528–541, 572–581) nie odpowiadają stronom z sylabusa (prawdopodobnie inne wydanie).</div></div></details></section><section class="blk" id="c7"><p class="eb">Ćwiczenia 7 · Jagodzińska (2013), rozdz. 14, s. 445–468; Kennedy (2010)</p><h2><span class="num">C7</span> Poznawcza psychologia starzenia się</h2><div class="lead"><span class="k">W skrócie</span>Z wiekiem słabnie przede wszystkim <strong>pamięć epizodyczna</strong>, <strong>pamięć robocza (centralny system wykonawczy)</strong> i <strong>pamięć prospektywna</strong>, a nie słabnie <strong>pamięć sensoryczna, krótkotrwała i wiedza semantyczna</strong>. Największe zmiany mózgowe dotyczą <strong>płatów czołowych</strong>. Teoria <strong>STAC</strong>: spadek można łagodzić nauką, ruchem i aktywnością społeczną.</div><div class="call brak"><b>Brak w materiałach.</b> <strong>Brak obu lektur</strong> do tych ćwiczeń: Jagodzińska (2013), rozdz. 14, s. 445–468, i Kennedy (2010). Poniżej jest tylko to, co jest w Twoich notatkach z zajęć. Do znalezienia.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Procesy poznawcze a wiek; starzenie się a pamięć</summary><div class="body"><ul>
+<li>Efektywność pamięci spada stopniowo <strong>po 40. roku życia</strong>, istotnie <strong>po 60.</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Bez różnic:</strong> pamięć sensoryczna i krótkotrwała; pętla fonologiczna działa dobrze <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Pamięć robocza:</strong> pogarszają się <strong>operacje</strong>, trudniej „przeglądać wyobrażenia”, wyraźne problemy <strong>centralnego systemu wykonawczego</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Proceduralna:</strong> małe zmiany; uczenie się nowych umiejętności raczej sprawne <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Semantyczna:</strong> wiedza ogólna i słownikowa <strong>nie spada</strong>, ale dostęp trwa dłużej; silniejszy <strong>efekt końca języka</strong>; dobre torowanie semantyczne <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Epizodyczna – największy deficyt:</strong> zapominanie <strong>źródła</strong> i kontekstu (podatność na zniekształcenia), trudność z modalnością informacji; rozpoznawanie oparte bardziej na znajomości niż na przypomnieniu <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Prospektywna</strong> słabnie (pomagają kalendarze) <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Emocje:</strong> dobre pamiętanie kontekstu emocjonalnego, przewaga informacji <strong>pozytywnych</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Efekt wachlarza:</strong> im więcej faktów skojarzonych z pojęciem, tym wolniejsze wydobywanie i więcej błędów <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Kontrola hamowania, uwaga, szybkość przetwarzania</summary><div class="body"><ul>
+<li>Uwaga (obszar czołowy) <strong>pogarsza się z wiekiem</strong> (wykład o uwadze) <span class="src">notatki z zajęć</span>.</li>
+<li>Badania kliniczne nad <strong>poznawczym starzeniem się</strong> jako odmiana metody klinicznej (Nęcka) <span class="src">Nęcka, rozdz. 1</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> O <strong>kontroli hamowania</strong> i <strong>szybkości przetwarzania</strong> u osób starszych materiały nie mówią nic poza zdaniem o uwadze. To zapewne treść Jagodzińskiej i Kennedy'ego.</div></div></details><details class="card"><summary>Koncepcje wyjaśniające</summary><div class="body"><ul>
+<li><strong>Zmiany neurologiczne:</strong> redukcja objętości tkanek, metabolizmu i przepływu krwi, zmiany neurochemiczne; po 60–70 r.ż. masa mózgu spada o 5–10%; <strong>największa redukcja w płatach czołowych</strong>; niewielka utrata neuronów w hipokampie, ale utrata na <strong>ścieżce wyjścia z hipokampa</strong> <span class="src">notatki z zajęć</span>.</li>
+<li><strong>STAC (Scaffolding Theory of Ageing and Cognition):</strong> sprawność można wspierać regularną nauką, ćwiczeniami fizycznymi, stymulacją umysłową i zaangażowaniem społecznym <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> Inne koncepcje wyjaśniające (np. teorie spowolnienia, deficytu hamowania, zasobów) nie występują w materiałach. Jeśli są w lekturach, trzeba je dopisać.</div></div></details></section><section class="blk" id="c8"><p class="eb">Ćwiczenia 8 · Maruszewski, rozdz. 10</p><h2><span class="num">C8</span> Rola emocji w procesach poznawczych</h2><div class="lead"><span class="k">W skrócie</span>W prostych sytuacjach pierwszy jest <strong>afekt</strong> (dolna droga), w złożonych <strong>poznanie</strong> (górna droga). Emocje <strong>zawężają uwagę</strong> (pamięć tunelowa), wpływają na kodowanie i wydobywanie (<strong>zgodność z nastrojem</strong>), a <strong>afekt pozytywny</strong> poszerza pole uwagi i sprzyja twórczości.</div><div class="call brak"><b>Brak w materiałach.</b> <strong>Brak Maruszewskiego, rozdz. 10</strong> w projekcie. Poniżej zebrałam wątki o emocjach rozsiane po innych rozdziałach i Twoich notatkach. Rozdział 10 jest do znalezienia.</div><div class="tools"><button class="op">Rozwiń wszystko</button><button class="cl">Zwiń</button></div><details class="card"><summary>Prymat emocji czy poznania</summary><div class="body"><ul>
+<li><strong>Zajonc:</strong> najpierw emocje; <strong>Lazarus:</strong> najpierw poznanie; spór nie do rozstrzygnięcia empirycznie, ale dał badania nad utajonym poznaniem <span class="src">Maruszewski, rozdz. 1</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Współcześnie: proste sytuacje – afekt (<strong>dolna droga</strong>, LeDoux), złożone – poznanie (<strong>górna droga</strong>) <span class="src">notatki z zajęć</span> <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li><strong>Uczucia</strong> – subiektywny składnik emocji <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Wpływ emocji na uwagę</summary><div class="body"><ul>
+<li><strong>Pamięć tunelowa:</strong> silne pobudzenie zawęża uwagę do zagrażających elementów, reszta nie jest rejestrowana <span class="src">Maruszewski, rozdz. 5</span> <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Stroop emocjonalny:</strong> wydłużone nazywanie koloru słów emocjonalnych, np. u osób z lękiem <span class="src">Nęcka, uwaga i kontrola</span>.</li>
+<li><strong>Obronność percepcyjna</strong> i ocena emocjonalna przed rozpoznaniem (W2) <span class="src">Maruszewski, rozdz. 2</span>.</li>
+<li>Emocje pozytywne <strong>rozszerzają pole uwagi</strong> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Emocje w kodowaniu i wydobywaniu; świadkowie zdarzeń</summary><div class="body"><ul>
+<li>Do zapamiętania potrzebne jest <strong>minimalne pobudzenie emocjonalne</strong>; silne zawęża uwagę <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Cahill i McGaugh (1995):</strong> emocje a pamięć <span class="src">Maruszewski, rozdz. 5</span>.</li>
+<li><strong>Pamięć fleszowa</strong> (Brown i Kulik, 1977) – wyraziste, ale też interpretowane wspomnienia <span class="src">Maruszewski, rozdz. 1</span>.</li>
+<li><strong>Świadkowie:</strong> Loftus i Palmer (1974) – „smashed” vs „hit” → wyższe prędkości i „pamiętane” szkło; <strong>zacieranie werbalne</strong>; fałszywe wspomnienia (Królik Bugs, rozlany poncz) wynikają z <strong>rekonstrukcyjnego</strong> charakteru pamięci <span class="src">notatki z zajęć</span>.</li>
+<li>Świadek posługuje się pamięcią <strong>epizodyczną</strong> <span class="src">Maruszewski, rozdz. 4</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> O <strong>zaangażowaniu emocjonalnym świadków a trafności pamięci</strong> materiały mówią tylko pośrednio (pamięć tunelowa, sugestia). Właściwy fragment jest zapewne w Maruszewskim r. 10.</div></div></details><details class="card"><summary>Wpływ nastroju na pamięć</summary><div class="body"><ul>
+<li><strong>Efekt zgodności z nastrojem:</strong> łatwiej przypominamy sobie treści zgodne z aktualnym nastrojem <span class="src">notatki z zajęć</span>.</li>
+<li><strong>Rezonans afektywny</strong> (Lubbard i Getz): emocja aktywuje treści o tym samym znaku; zależy od siły emocji, odległości idei i progu pobudzenia <span class="src">Maruszewski, rozdz. 7</span> <span class="src">notatki z zajęć</span>.</li>
+<li>Starsi lepiej pamiętają informacje <strong>pozytywne</strong> <span class="src">notatki z zajęć</span>.</li>
+</ul></div></details><details class="card"><summary>Afekt pozytywny a twórcze rozwiązywanie problemów</summary><div class="body"><ul>
+<li>Emocje pozytywne poszerzają pole uwagi → <strong>sprzyjają procesom kreatywnym</strong> <span class="src">notatki z zajęć</span>.</li>
+<li>Forgas, Laham i Vargas (2005): nastrój pozytywny (wymienieni wśród autorów w rozdz. 7) <span class="src">Maruszewski, rozdz. 7</span>.</li>
+<li><strong>„Gorące” funkcje wykonawcze:</strong> emocje, motywacja, nagroda, decyzje o znaczeniu osobistym <span class="src">notatki z zajęć</span>.</li>
+</ul>
+<div class="call brak"><b>Brak w materiałach.</b> Konkretnych badań nad afektem pozytywnym i twórczym rozwiązywaniem problemów (np. procedur, wyników) w materiałach nie ma.</div></div></details></section>
+
+<footer>Opracowanie na podstawie Twoich plików z folderu „Psychologia poznawcza” w Atlasie studiów. Nic spoza tych materiałów. Stan: 10 grudnia 2026.</footer>
+</div>
+<script>
+{
+const cards=[...document.querySelectorAll('.card')];
+for(const t of document.querySelectorAll('.card table'))if(!t.parentElement.classList.contains('tw')){const w=document.createElement('div');w.className='tw';t.before(w);w.append(t)}
+for(const s of document.querySelectorAll('.blk')){
+  s.querySelector('.op').onclick=()=>s.querySelectorAll('.card').forEach(d=>d.open=true);
+  s.querySelector('.cl').onclick=()=>s.querySelectorAll('.card').forEach(d=>d.open=false);
+}
+const orig=new Map(cards.map(c=>[c,c.querySelector('.body').innerHTML]));
+const q=document.getElementById('q'),hits=document.getElementById('hits');
+const norm=s=>s.toLowerCase();
+let tm;
+q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,180)});
+function run(){
+  const v=norm(q.value.trim());
+  let n=0;
+  for(const c of cards){
+    const b=c.querySelector('.body');b.innerHTML=orig.get(c);
+    if(!v){c.classList.remove('hide');c.open=false;continue}
+    const ok=norm(c.textContent).includes(v);
+    c.classList.toggle('hide',!ok);c.open=ok;
+    if(ok){n++;mark(b,v)}
+  }
+  for(const s of document.querySelectorAll('.blk'))s.classList.toggle('hide',!!v&&!s.querySelector('.card:not(.hide)'));
+  hits.textContent=v?(n?`Znalezione zagadnienia: ${n}`:'Nic nie znaleziono.'):'';
+}
+function mark(root,v){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];
+  while(w.nextNode())ns.push(w.currentNode);
+  for(const t of ns){const i=norm(t.data).indexOf(v);if(i<0)continue;
+    const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+v.length);const m=document.createElement('mark');r.surroundContents(m)}
+}
+}
+</script>
+</body>
+</html>
