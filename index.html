@@ -186,6 +186,14 @@ footer.scale .mono{font-size:.76rem}
 .dl .sub{font-size:.8rem;color:var(--muted)}
 .dl .when{font-size:.8rem;white-space:nowrap;text-align:right;color:var(--muted)}
 .dl .acts{grid-column:2/-1}
+.tchk{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin:0 8px -4px 0;border:1.5px solid var(--muted);border-radius:50%;cursor:pointer;font-size:12px;line-height:1;color:transparent;vertical-align:baseline;flex:none}
+.tchk:hover{border-color:var(--ok)}
+.tchk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tchk.on{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.dl.done{background:var(--sunk);border-left-color:var(--ok)}
+.dl.done .what .nm{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.dl.done .cnt b{font-size:1rem;color:var(--ok)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
 .dl.undated{grid-template-columns:minmax(0,1fr) auto}
 .dl.undated .acts{grid-column:auto}
 .tag{font-size:.7rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;font-weight:500;white-space:nowrap}
@@ -653,14 +661,20 @@ function dlRow(x, opts){
   const subj = opts.subj && s ? `<span class="sub">${esc(s.nazwa)}</span> ` : "";
   const tag = x.id ? `<span class="tag">dopisane</span>` : (x.c && !x.own ? `<span class="tag">${x.max ? "najpóźniej" : "z planu"}</span>` : "");
   const del = (state.canWrite && state.db ? `<button class="btn small ghost" data-tset="${esc(x.id || x.key)}">Zmień</button>` : "") + (x.id && state.canWrite ? `<button class="btn small danger" data-tdel="${esc(x.id)}">Usuń</button>` : "");
-  if (!x.d) return `<div class="dl undated" style="--c:${col}"><div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
+  const dn = isDone(x);
+  if (dn) return `<div class="dl done" style="--c:${col}"><div class="cnt"><b>✓</b></div><div><div class="what">${chk(x)}<span class="nm">${esc(x.n)}</span> <span class="tag ok">zrobione</span></div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div><div class="when">${x.d ? dLabel(x.d) : ""}</div></div>`;
+  if (!x.d) return `<div class="dl undated" style="--c:${col}"><div><div class="what${x.ex ? " exam" : ""}">${chk(x)}<span class="nm">${esc(x.n)}</span></div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
     ${state.canWrite && state.db ? `<div class="acts"><button class="btn small ghost" data-tset="${esc(x.key)}">Dopisz datę</button></div>` : ""}</div>`;
   const n = daysTo(x.d); const [a, b] = cntLabel(n);
   return `<div class="dl${n <= 7 ? " soon" : ""}" style="--c:${col}"><div class="cnt"><b>${a}</b><small>${b}</small></div>
-    <div><div class="what${x.ex ? " exam" : ""}">${esc(x.n)}${tag}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
+    <div><div class="what${x.ex ? " exam" : ""}">${chk(x)}<span class="nm">${esc(x.n)}</span>${tag}</div><div class="sub">${subj}${x.o ? (subj ? "· " : "") + esc(x.o) : ""}</div></div>
     <div class="when">${dLabel(x.d)}${x.g ? "<br>" + esc(x.g) : ""}</div>${del ? `<div class="acts">${del}</div>` : ""}</div>`;
 }
-function upcoming(p){ const t = todayIso(); return allDeadlines().filter(x => x.d && x.d >= t && (!p || x.p === p)).sort((a, b) => (a.d + (a.g || "")).localeCompare(b.d + (b.g || ""))); }
+function dKey(x){ return "t:" + (x.id ? x.id : x.p + "|" + x.n); }
+function isDone(x){ return !!state.done[dKey(x)]; }
+function chk(x){ const on = isDone(x); return `<button type="button" class="tchk${on ? " on" : ""}" data-tdone="${esc(dKey(x))}" aria-pressed="${on}" title="${on ? "Odznacz" : "Oznacz jako zrobione"}" aria-label="${on ? "Zrobione, odznacz" : "Oznacz jako zrobione"}: ${esc(x.n)}">✓</button>`; }
+function doneList(p){ return allDeadlines().filter(x => isDone(x) && (!p || x.p === p)).sort((a, b) => (b.d || "").localeCompare(a.d || "")); }
+function upcoming(p){ const t = todayIso(); return allDeadlines().filter(x => x.d && x.d >= t && !isDone(x) && (!p || x.p === p)).sort((a, b) => (a.d + (a.g || "")).localeCompare(b.d + (b.g || ""))); }
 function termForm(pre){
   if (!(state.canWrite && state.db)) return "";
   const s = pre && SUBJECTS.find(y => y.id === pre.p);
@@ -673,7 +687,7 @@ function termForm(pre){
     <button class="btn" type="submit">Zapisz termin</button><p class="msg" id="tf-msg"></p></form>`;
 }
 function renderTerms(){
-  const up = upcoming(); const und = allDeadlines().filter(x => !x.d);
+  const up = upcoming(); const und = allDeadlines().filter(x => !x.d && !isDone(x)); const dn = doneList();
   const pre = state.termPre ? allDeadlines().find(x => x.key === state.termPre || x.id === state.termPre) : null;
   return `<header><div class="eyebrow">Odliczanie</div><h1>Terminy zaliczeń</h1>
     <p class="lede">Kolokwia, wejściówki, wyjściówki i oddanie prac. Część terminów wynika z sylabusów i planu zajęć. Pozostałe dopisujesz sama, gdy prowadzący je poda. Na tej stronie dodane i zmienione terminy zapisują się w tej przeglądarce.</p></header>
@@ -682,7 +696,8 @@ function renderTerms(){
     <section class="panel" id="dopisz"><div class="panel-head"><h2>${pre ? (pre.d ? "Zmień termin: " : "Dopisz datę: ") + esc(pre.n) : "Dodaj termin"}</h2></div>${termForm(pre) || `<p class="note">Terminy dopisuje właścicielka atlasu.</p>`}</section>
     <section class="panel"><div class="panel-head"><h2>Bez daty</h2><span class="chip">${und.length}</span></div>
     <p class="note">Wiadomo z sylabusów, że będą, ale daty jeszcze nie znamy.</p>
-    <div class="cd-list">${und.map(x => dlRow(x, { subj:true })).join("")}</div></section>` + scaleFooter();
+    <div class="cd-list">${und.map(x => dlRow(x, { subj:true })).join("")}</div></section>` +
+    (dn.length ? `<section class="panel"><div class="panel-head"><h2>Zrobione</h2><span class="chip">${dn.length}</span></div><p class="note">Kliknij ✓, żeby odznaczyć.</p><div class="cd-list">${dn.map(x => dlRow(x, { subj:true })).join("")}</div></section>` : "") + scaleFooter();
 }
 const state = { terms: [], termPre: "", tools: [], toolsLoaded: false, done: {}, canWrite: false, db: null, progressRef: null, tab: {}, q: "" };
 
@@ -829,8 +844,8 @@ ${s.brakSylabusa ? `<div class="howto"><b>Brak sylabusa.</b> Wrzuć sylabus tego
 }
 
 function terminy(s){
-  const up = upcoming(s.id), und = allDeadlines().filter(x => !x.d && x.p === s.id);
-  const zal = (up.length || und.length) ? `<section class="panel" style="--c:var(${s.kolor})"><div class="panel-head"><h2>Terminy zaliczeń</h2><a href="#terminy">Wszystkie →</a></div><div class="cd-list">${up.map(x => dlRow(x, {})).join("")}${und.map(x => dlRow(x, {})).join("")}</div></section>` : "";
+  const up = upcoming(s.id), und = allDeadlines().filter(x => !x.d && !isDone(x) && x.p === s.id), dn = doneList(s.id);
+  const zal = (up.length || und.length || dn.length) ? `<section class="panel" style="--c:var(${s.kolor})"><div class="panel-head"><h2>Terminy zaliczeń</h2><a href="#terminy">Wszystkie →</a></div><div class="cd-list">${up.map(x => dlRow(x, {})).join("")}${und.map(x => dlRow(x, {})).join("")}${dn.map(x => dlRow(x, {})).join("")}</div></section>` : "";
   return zal + terminyZajec(s);
 }
 function terminyZajec(s){
@@ -945,6 +960,12 @@ document.addEventListener("click", async e => {
     if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Na pewno usunąć?"; setTimeout(() => { if (del.isConnected) { del.dataset.armed = ""; del.textContent = "Usuń"; } }, 4000); return; }
     try { await state.db.collection("narzedzia").doc(del.dataset.del).delete(); } catch (err) { del.textContent = "Nie udało się usunąć"; }
   }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-tdone]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.tdone; if (state.done[k]) delete state.done[k]; else state.done[k] = true;
+  saveLocal(); render();
+  if (state.progressRef) { try { await state.progressRef.set({ done: state.done, zmieniono: new Date().toISOString() }); } catch (err) {} }
 });
 document.addEventListener("change", async e => {
   const c = e.target.closest("input[data-key]"); if (!c) return;
