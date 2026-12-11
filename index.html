@@ -1160,7 +1160,12 @@ const MATERIALY = [
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"Hermans: dialogowe Ja", o:"teoria osobowości", u:"materialy/a0db2e69163c21a04cb6a435aff9f127.pdf", t:[8] },
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"Struktura i dynamika osobowości", o:"według teorii", u:"materialy/d6c6cd82bc6727a187c8f244c7495d88.pdf", t:[9,15] },
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"Zestawienie: struktura i dynamika", o:"tabela na egzamin", u:"materialy/f16a755d43e0ccf903c409187f210f44.pdf", t:[9,15] },
-  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Ocena teorii", o:"tabela kryteriów oceny", u:"materialy/5f6b31ab917a3c4ef59cd13cc637abbb.pdf", t:[9,15] }
+  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Ocena teorii", o:"tabela kryteriów oceny", u:"materialy/5f6b31ab917a3c4ef59cd13cc637abbb.pdf", t:[9,15] },
+  { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 4: okres prenatalny i niemowlęcy", o:"Brzezińska i in., moje notatki", u:"materialy/f443a7ff5a8e6a40bfc4db2fa8860856.pdf", t:[10,1,2] },
+  { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 5: dzieciństwo", o:"Brzezińska i in., moje notatki", u:"materialy/75aba7255f7350b2e95189efbb2594e8.pdf", t:[11,12,2,3] },
+  { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 6: dorastanie", o:"Brzezińska i in., moje notatki", u:"materialy/ceee0cd1d1e1ced846e99967fa3f4648.pdf", t:[13,4] },
+  { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 7: dorosłość", o:"Brzezińska i in., moje notatki", u:"materialy/de96c4ae0c82a1c3ff22c36792749107.pdf", t:[14,15,6,8] },
+  { p:"psychologia-rozwoju-czlowieka", z:"Moje notatki", n:"Notatki z wykładów, semestr letni", o:"44 s.", u:"materialy/9085fb4ca6afa8f6c1ac9373012218b6.pdf", t:[0,1,2,3,4,5,6,7,8,9] }
 ];
 const matFor = (sid, i) => MATERIALY.filter(m => m.p === sid && m.t.includes(i));
 const matLink = m => `<button type="button" class="mat" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><span class="pdf">PDF</span>${esc(m.z)}: ${esc(m.n)}</button>`;
