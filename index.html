@@ -1157,7 +1157,10 @@ const MATERIALY = [
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"Little: projekty osobiste", o:"teoria osobowości", u:"materialy/d832fcdaa02e6d0cbe511b0e349790ca.pdf", t:[6] },
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"Mądrzycki: plany życiowe", o:"teoria osobowości", u:"materialy/aca79eb9404a4c5dede0b0af8e856489.pdf", t:[6] },
   { p:"psychologia-osobowosci", z:"Moje notatki", n:"McAdams", o:"teoria osobowości", u:"materialy/31a01e603448a9b96e1cf6eef07fcb50.pdf", t:[8] },
-  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Hermans: dialogowe Ja", o:"teoria osobowości", u:"materialy/a0db2e69163c21a04cb6a435aff9f127.pdf", t:[8] }
+  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Hermans: dialogowe Ja", o:"teoria osobowości", u:"materialy/a0db2e69163c21a04cb6a435aff9f127.pdf", t:[8] },
+  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Struktura i dynamika osobowości", o:"według teorii", u:"materialy/d6c6cd82bc6727a187c8f244c7495d88.pdf", t:[9,15] },
+  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Zestawienie: struktura i dynamika", o:"tabela na egzamin", u:"materialy/f16a755d43e0ccf903c409187f210f44.pdf", t:[9,15] },
+  { p:"psychologia-osobowosci", z:"Moje notatki", n:"Ocena teorii", o:"tabela kryteriów oceny", u:"materialy/5f6b31ab917a3c4ef59cd13cc637abbb.pdf", t:[9,15] }
 ];
 const matFor = (sid, i) => MATERIALY.filter(m => m.p === sid && m.t.includes(i));
 const matLink = m => `<button type="button" class="mat" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><span class="pdf">PDF</span>${esc(m.z)}: ${esc(m.n)}</button>`;
