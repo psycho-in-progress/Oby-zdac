@@ -206,6 +206,9 @@ footer.scale .mono{font-size:.76rem}
 .hhead h1{font-size:2.3rem;margin:4px 0 2px}
 .hhead .who{color:var(--muted);font-size:.95rem}
 .hsearch{display:none;position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px}
+.hmenu{display:none;position:absolute;right:44px;top:0;width:40px;height:40px;place-items:center;color:var(--ink);border-radius:8px}
+.hmenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu{display:flex;flex-direction:column;gap:18px;max-width:520px}
 .hsearch svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
 .seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:18px 0 6px;max-width:560px}
 .seg i{height:7px;border-radius:2px;background:color-mix(in srgb,var(--zc) 22%,var(--bg))}
@@ -247,10 +250,13 @@ footer.scale .mono{font-size:.76rem}
   nav.side .brand::before{content:"← "}
   body.home nav.side .brand{display:none}
   .hsearch{display:block}
+  .hmenu{display:grid}
   .tiles{grid-template-columns:1fr 1fr}
   .zbar{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom, 0px))}
   body.home main{padding-bottom:90px}
 }
+.eyebrow a.back{color:inherit;text-decoration:none}
+.eyebrow a.back:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -279,7 +285,10 @@ footer.scale .mono{font-size:.76rem}
    ============================================================ */
 const TERMS = [
   { id: "r2-zima-2026", nazwa: "Rok 2 · semestr zimowy", rok: "2026/2027",
-    bloki: { P1: "Blok P1 · podstawy procesów i metod", P2: "Blok P2 · psychologia stosowana" } }
+    bloki: { P1: "Blok P1 · podstawy procesów i metod", P2: "Blok P2 · psychologia stosowana" } },
+  /* Poprzednie semestry: tylko w menu, każdy ma własną stronę #semestr-<id> */
+  { id: "r1-lato-2026", nazwa: "Rok 1 · semestr letni", rok: "2025/2026", past: true, bloki: { A: "Przedmioty" } },
+  { id: "r1-zima-2025", nazwa: "Rok 1 · semestr zimowy", rok: "2025/2026", past: true, bloki: { A: "Przedmioty" } }
 ];
 
 const SUBJECTS = [
@@ -525,6 +534,524 @@ const SUBJECTS = [
       "Suchańska, A. (2007). Rozmowa i obserwacja w diagnozie psychologicznej. Wydawnictwa Akademickie i Profesjonalne."
     ]
   }
+},
+/* ===== Rok 1, 2025/2026 (z sylabusów) ===== */
+{
+  id: "biologiczne-podstawy-zachowania", nazwa: "Biologiczne podstawy zachowania", term: "r1-zima-2025", blok: "A", kolor: "--h1",
+  ects: 8, godziny: "24 W + 12 Ć", naklad: 200, koordynator: "dr hab. Jarosław Michałowski, prof. USWPS",
+  opis: "Budowa i działanie układu nerwowego, neurony i synapsy, metody neuronauki, podłoże ruchu, emocji i pamięci, układ dokrewny i genetyka. Na ćwiczeniach: nagroda i uzależnienia, neuroplastyczność, uwaga, sen i ból, język, zmysły.",
+  ocenianie: [
+    ["Egzamin pisemny", "Treści z wykładów.", "31 / 60"],
+    ["Kolokwium", "Zaliczenie ćwiczeń.", "15 / 30"],
+    ["Prezentacja grupowa", "Poprawność merytoryczna (4–7 pkt) i sposób prezentacji (1–3 pkt).", "5 / 10"]
+  ],
+  uwaga: "Warunek zaliczenia: obecność na min. 9 godzinach zajęć. Jedna poprawka pracy pisemnej, kolokwium i egzaminu; liczy się wynik z drugiego podejścia.",
+  tematy: [
+    { t:"W", n:"Aktualne koncepcje funkcjonowania układu nerwowego", o:"Przedmiot badań i metody pracy w neuropsychologii i neuronauce.", l:["Kalat (2020), rozdz. 3","Sadowski (2007), rozdz. 3, s. 67–112"] },
+    { t:"W", n:"Komórki nerwowe i synapsy", o:"Budowa, rodzaje i czynność neuronów. Synapsy: budowa, rodzaje i przekazywanie informacji.", l:["Kalat (2020), rozdz. 1","Sadowski (2007), rozdz. 4, s. 113–147"] },
+    { t:"W", n:"Rozwój, budowa i funkcje układu nerwowego", o:"", l:["Kalat (2020), rozdz. 2","Sadowski (2007), rozdz. 4, s. 113–147"] },
+    { t:"W", n:"Metody badawcze w neuropsychologii i neuronauce", o:"", l:["Kalat (2020), rozdz. 3","Jaśkowski (2009), rozdz. 2, s. 42–79"] },
+    { t:"W", n:"Neurobiologiczne podłoże czynności ruchowych", o:"Mechanizm skurczu mięśni, odruchy, korowa kontrola ruchu i zachowania.", l:["Kalat (2020), rozdz. 7","Sadowski (2007), rozdz. 11, s. 267–305"] },
+    { t:"W", n:"Neuronalne podłoże emocji i pamięci", o:"", l:["Kalat (2020), rozdz. 11 i 12","Jaśkowski (2009), rozdz. 7, s. 186–210","LeDoux (2017), rozdz. 4, s. 161–206"] },
+    { t:"W", n:"Układ dokrewny i system jego regulacji", o:"", l:["Sadowski (2007), rozdz. 14, s. 349–378","Campbell (2016), rozdz. 45, s. 975–996"] },
+    { t:"W", n:"Podstawy genetyki człowieka", o:"", l:["Campbell (2016), rozdz. 13–18, s. 248–380"] },
+    { t:"C", n:"Mózg a zachowanie: emocje, nagroda, uzależnienia", o:"Neuronalne podłoże emocji, układ nagrody, biologiczne mechanizmy uzależnienia, działanie leków psychoaktywnych.", l:["Kalat (2020), rozdz. 11 i 14"] },
+    { t:"C", n:"Uczenie się i neuroplastyczność", o:"", l:["Kalat (2020), rozdz. 4.3 i 12"] },
+    { t:"C", n:"Mózgowe podłoże procesów pamięci", o:"", l:["Kalat (2020), rozdz. 12"] },
+    { t:"C", n:"Mózgowe mechanizmy uwagi", o:"", l:["Kalat (2020), rozdz. 13.2","Strelau, Doliński (2008), t. 2, rozdz. 17.4, s. 598–605"] },
+    { t:"C", n:"Czuwanie, sen i ból", o:"", l:["Kalat (2020), rozdz. 8 i 6.2"] },
+    { t:"C", n:"Mózgowe podłoże procesów językowych", o:"", l:["Kalat (2020), rozdz. 13.1","Strelau, Doliński (2008), t. 2, rozdz. 17.6, s. 616–625"] },
+    { t:"C", n:"Organizacja układów czuciowych", o:"Budowa narządów zmysłów: wzrok, słuch, równowaga, receptory skórne.", l:["Campbell i in. (2012), Układy nerwowe, s. 1100–1105"] },
+    { t:"C", n:"Metody badania układu nerwowego", o:"", l:["Jaśkowski (2009), rozdz. 2, s. 42–79"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Kalat, J. W. (2020). Biologiczne podstawy psychologii. Wydawnictwo Naukowe PWN.",
+      "Sadowski, B. (2007). Biologiczne mechanizmy zachowania ludzi i zwierząt. Wydawnictwo Naukowe PWN.",
+      "Jaśkowski, P. (2009). Neuronauka poznawcza. Jak mózg tworzy umysł. Vizja Press & IT.",
+      "LeDoux, J. (2017). Lęk. Nauka na tropie źródeł lęku i strachu. Copernicus Center Press.",
+      "Campbell, N. A. i in. (2016). Biologia. Dom Wydawniczy REBIS.",
+      "Strelau, J., Doliński, D. (2008). Psychologia akademicka. Podręcznik. Tom 2. GWP."
+    ],
+    dodatkowa: [
+      "Grabowska, A. (2016). Plastyczny mózg – „używaj albo trać”. Wszechświat, 117(1–3), 20–28.",
+      "Rodriguez-Parkitna, J., Cieślak, P., Łopata, K., Zygmunt, M. (2014). Neuronalne mechanizmy motywacji. Wszechświat, 115(1), 40–45.",
+      "Rymarczyk, K., Makowska, I., Pałka-Szafraniec, K. (2015). Plastyczność dorosłej kory mózgowej. Aktualności Neurologiczne, 15(2), 80–87."
+    ]
+  }
+},
+{
+  id: "podstawowe-umiejetnosci-psychologiczne", nazwa: "Podstawowe umiejętności psychologiczne", term: "r1-zima-2025", blok: "A", kolor: "--h2",
+  ects: 4, godziny: "18 warsztatów", naklad: 100, koordynator: "dr Katarzyna Brzuszkiewicz", cLabel: "Warsztaty",
+  opis: "Komunikacja interpersonalna i budowanie kontaktu: komunikaty werbalne i niewerbalne, asertywność i NVC, aktywne słuchanie, zadawanie pytań, profesjonalny kontakt psycholog–klient i etyka zawodu.",
+  ocenianie: [
+    ["Wyjściówki", "4 wyjściówki (zajęcia 2, 3, 5 i 6), po 12 pkt, pytania zamknięte i krótkie otwarte. Można poprawić najsłabszą.", "24 / 48"],
+    ["Scenka", "Praca w parach: nagranie scenki, transkrypcja i autoanaliza (2 osobne pliki). −1 pkt za każdy dzień spóźnienia.", "27 / 52"]
+  ],
+  uwaga: "Obecność obowiązkowa, dopuszczalna jedna nieobecność. Obowiązują tylko fragmenty literatury podane przy zajęciach.",
+  tematy: [
+    { t:"C", n:"Integracja i komunikacja interpersonalna", o:"Czym jest komunikacja, płaszczyzny komunikacyjne (anatomia wypowiedzi).", l:["Morreale, Spitzberg, Barge (2007), s. 30–36","Stewart (2014), s. 45–58"] },
+    { t:"C", n:"Budowanie kontaktu w relacjach", o:"Komunikacja werbalna i niewerbalna i ich spójność, koncentrowanie się na drugiej osobie, bariery w słuchaniu. Wyjściówka 1.", l:["Stewart, Logan (2014), s. 80–104","Grove (2014), s. 122–132"] },
+    { t:"C", n:"Otwartość i postawa w relacjach. Informacja zwrotna", o:"Asertywność, model krytyki FUO, porozumienie bez przemocy (NVC), komunikacja w sytuacjach trudnych, nastawienia emocjonalne i poznawcze. Wyjściówka 2.", l:["Król-Fijewska, Fijewski (2013), s. 22–109","Rosenberg (2016), rozdz. 1, s. 11–25"] },
+    { t:"C", n:"Aktywne słuchanie: narzędzia", o:"Parafrazowanie, klaryfikowanie, odzwierciedlanie, podsumowywanie. Rodzaje i cele pytań. Symulacje rozmów (2 spotkania). Wyjściówka 3.", l:["Ustjan (2009), s. 152–187","Okun (2002), rozdz. 3, s. 69–82"] },
+    { t:"C", n:"Profesjonalny kontakt psycholog–klient", o:"Komunikacja w diagnozie, terapii, treningu i doradztwie. Rozmowa codzienna a profesjonalna. Zasady etyczne. Wyjściówka 4.", l:["Okun (2002), rozdz. 2","Kodeks etyczny psychologa (PTP)"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Morreale, S. P., Spitzberg, B. H., Barge, J. K. (2007). Komunikacja między ludźmi (s. 30–36). PWN.",
+      "Stewart, J. (red.) (2014). Mosty zamiast murów. Podręcznik komunikacji interpersonalnej. PWN (s. 45–58, 80–104, 122–132).",
+      "Król-Fijewska, M., Fijewski, P. (2013). Asertywność menedżera (s. 22–109). PWE.",
+      "Rosenberg, M. (2016). Porozumienie bez przemocy. O języku życia (rozdz. 1, s. 11–25). Czarna Owca.",
+      "Ustjan, D. (2009). Pytania i inne instrumenty konwersacyjne. W: K. Stemplewska-Żakowicz, K. Krejtz (red.), Wywiad psychologiczny (t. 2, s. 152–187). PTP.",
+      "Okun, B. F. (2002). Skuteczna pomoc psychologiczna (rozdz. 2 i 3). Instytut Psychologii Zdrowia PTP.",
+      "Kodeks etyczny psychologa. Polskie Towarzystwo Psychologiczne (psych.org.pl)."
+    ],
+    dodatkowa: [
+      "Bolton, R. (2014). Bariery na drodze komunikacji. W: J. Stewart (red.), Mosty zamiast murów (s. 174–186). PWN.",
+      "Król-Fijewska, M. (2023). Stanowczo łagodnie bez lęku dziś. Bookolika (opcjonalnie do tematu 3)."
+    ]
+  }
+},
+{
+  id: "obszary-zastosowan-psychologii", nazwa: "Obszary zastosowań psychologii", term: "r1-zima-2025", blok: "A", kolor: "--h3",
+  ects: 3, godziny: "12 e-learning", naklad: 75, koordynator: "dr Małgorzata Klimka-Kołysko", cLabel: "Moduły e-learningowe",
+  opis: "Kurs e-learningowy: przegląd dziedzin, w których pracują psycholodzy. Klinika, biznes i organizacje, psychologia rozwojowo-kliniczna dzieci, psychoseksuologia, psychologia sądowa, sportu, edukacyjna, negocjacje i kariera naukowa.",
+  ocenianie: [
+    ["Aktywności na platformie", "Zadania realizowane na platformie e-learningowej.", "51 / 100"]
+  ],
+  uwaga: "Przy modułach bez podanej literatury wszystkie teksty są w materiałach kursu e-learningowego.",
+  tematy: [
+    { t:"C", n:"Psychologia kliniczna", o:"Rola psychologa klinicznego, psychoterapeuty i innych specjalistów, koncepcje i modele, grupy odbiorców, diagnoza i typy pomocy psychologicznej.", l:["Bednarek (2016), rozdz. 1, s. 19–56","Kubitsky (2017), rozdz. Terapeuta, s. 11–50","Milska-Wrzosińska (2018), rozdz. XV, s. 299–311","Lauveng (2009), s. 13–29","Podgrodzka-Niell, Ryszkowa (2014)"] },
+    { t:"C", n:"Psychologia w biznesie i organizacjach", o:"Praca psychologa w organizacjach, psychologia kariery, analiza pracy i praca emocjonalna, metafory i tożsamość organizacji, marketing i reklama, psychologia ekonomiczna i konsumenta.", l:["Rożnowski, Fortuna (2020)","Ratajczak (2007)"] },
+    { t:"C", n:"Psychologia rozwojowo-kliniczna dzieci i młodzieży", o:"Etyka badań, wczesny rozwój emocjonalno-społeczny, przywiązanie, sen, rozwój moralny, egocentryzm rozwojowo i klinicznie.", l:["Grzegorzewska, Cierpiałkowska, Borkowska (2020)","Dziemidowicz (2020), s. 63–75"] },
+    { t:"C", n:"Psychoseksuologia", o:"Fizjologia seksualności, motywacje i pożądanie, podniecenie, orgazm i ich zaburzenia.", l:[] },
+    { t:"C", n:"Psychologia sądowa", o:"Śledztwo, opiniowanie w prawie karnym, sprawy nieletnich, rodzinne i cywilne, psychologia penitencjarna.", l:["Rode i in. (2020), rozdz. 1, s. 15–53"] },
+    { t:"C", n:"Psychologia sportu", o:"Zagadnienia społeczne i kliniczne, sport dzieci i młodzieży, trening mentalny.", l:[] },
+    { t:"C", n:"Psychologia edukacyjna", o:"Psycholog szkolny, specjalne potrzeby edukacyjne, przemoc w szkole, praca z nauczycielami, szkoła demokratyczna.", l:[] },
+    { t:"C", n:"Psychologia w negocjacjach", o:"Fazy i strategie negocjacji, manipulacja i taktyki, radzenie sobie z manipulacją, fiasko negocjacji, dobry negocjator.", l:["Fisher, Ury, Patton (2007)","Ury (2013)","Cialdini (2010)","Niemczyk, Kędzierski (2014)"] },
+    { t:"C", n:"Kariera naukowo-badawcza w psychologii", o:"Ścieżka naukowa, praca naukowca, wdrażanie wyników badań do praktyki.", l:[] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Bednarek, D. (2016). Zawód psycholog. Regulacje prawne i etyka zawodowa. PWN (rozdz. 1, s. 19–56).",
+      "Kubitsky, J. (2017). Pomóc i samemu przeżyć. Poradnik psychoterapeuty. PZWL (s. 11–50).",
+      "Milska-Wrzosińska, Z. (red.) (2018). Psychoterapia dziś. Rozmowy. PWN (rozdz. XV, s. 299–311).",
+      "Lauveng, A. (2009). Niepotrzebna jak róża. Smak Słowa (s. 13–29).",
+      "Podgrodzka-Niell, M., Ryszkowa, M. (2014). Stygmatyzacja na drodze zdrowienia w chorobach psychicznych. Psychiatria Polska, 48(6), 1201–1211.",
+      "Rożnowski, B., Fortuna, P. (2020). Psychologia biznesu. Psychologia w biznesie. PWN.",
+      "Ratajczak, Z. (2007). Psychologia pracy i organizacji. PWN.",
+      "Grzegorzewska, I., Cierpiałkowska, L., Borkowska, A. R. (red.) (2020). Psychologia kliniczna dzieci i młodzieży. PWN.",
+      "Dziemidowicz, E. (2020). Rodzina i ekrany (s. 63–75). Fundacja Dajemy Dzieciom Siłę.",
+      "Rode, D., Dukała, K., Kabzińska, J., Zalewska-Łunkiewicz, K. (2020). Kliniczna psychologia sądowa (rozdz. 1, s. 15–53).",
+      "Fisher, R., Ury, W., Patton, B. (2007). Dochodząc do TAK. PWE.",
+      "Ury, W. (2013). Odchodząc od NIE. PWE.",
+      "Cialdini, R. B. (2010). Wywieranie wpływu na ludzi. Teoria i praktyka. GWP.",
+      "Niemczyk, A., Kędzierski, M. (2014). O negocjacjach i negocjatorach. Poradnik praktyka. Helion.",
+      "Rządca, R. A., Wujec, P. (2001). Negocjacje. PWE.",
+      "Dawson, R. (2007). Sekrety negocjacji dla biznesmenów. MT Biznes.",
+      "Sztuka prowadzenia zwycięskich negocjacji (2013). ICAN."
+    ],
+    dodatkowa: [
+      "Janusz, B., Drożdżowicz, L. (2013). Śmierć i żałoba w rodzinie. Oddziaływania terapeutyczne. Psychoterapia, 2, 45–54.",
+      "Trzebińska, E., Filipiak, M. (2015). Rola doświadczenia klinicznego w diagnozie zdrowia psychicznego. Roczniki Psychologiczne, 18(1), 61–78.",
+      "Jacob, G., Lieb, K., Berger, M. (2019). Trudne dialogi. Edra (rozdz. 5.2, s. 76–78).",
+      "Gibson, E. J., Walk, R. D. (1960). The visual cliff. Scientific American, 202(4), 67–71.",
+      "Hock, R. R. (2003). 40 prac badawczych, które zmieniły oblicze psychologii. GWP.",
+      "Harvard Business Review (prasa)."
+    ]
+  }
+},
+{
+  id: "krytyczna-analiza-tekstow", nazwa: "Krytyczna analiza tekstów psychologicznych", term: "r1-zima-2025", blok: "A", kolor: "--h4",
+  ects: 3, godziny: "12 Ć", naklad: 75, koordynator: "dr Katarzyna Grunt-Mejer",
+  opis: "Krytyczne myślenie i praca z literaturą naukową: wyszukiwanie publikacji, tekst naukowy a popularnonaukowy, recenzja, tezy i przesłanki, mapa argumentacji, standardy APA. Zespołowa analiza wybranego mitu psychologicznego.",
+  ocenianie: [
+    ["Analiza mitu, cz. 1: mapa argumentacji", "Zespoły 3–4 os.: definicja mitu, przegląd badań, 6–10 argumentów wyższego rzędu ułożonych hierarchicznie, ocena siły dowodów (potwierdzony, prawdopodobny, obalony).", "24 / 48"],
+    ["Analiza mitu, cz. 2: praca pisemna", "Spójny tekst do 700 słów: przesłanki za i przeciw oraz aktualny stan wiedzy, zgodnie z APA, z uwzględnieniem uwag do mapy.", "16 / 30"],
+    ["Aktywność lub zadania domowe", "Jedna nieobecność bez usprawiedliwienia.", "11 / 22"]
+  ],
+  uwaga: "Część literatury wskazuje prowadzący na pierwszych zajęciach (zależnie od wybranej tematyki).",
+  tematy: [
+    { t:"C", n:"Wprowadzenie do krytycznej analizy tekstów naukowych", o:"Gdzie i jak szukać rzetelnych informacji i publikacji naukowych, zawężanie wyszukiwania, analiza tekstu zgodnie z zasadami krytycznego myślenia.", l:["Harasimczuk, Cieciuch (2012)","Lilienfeld i in. (2017)","McBurney (2002)"] },
+    { t:"C", n:"Od odkrycia do publikacji", o:"Konstrukcja i rodzaje tekstów naukowych, tekst naukowy a popularnonaukowy, recenzja naukowa (peer review) jako gwarancja rzetelności.", l:[] },
+    { t:"C", n:"Tezy i przesłanki w tekście", o:"Analiza przesłanek i jakości argumentacji, logika dowodzenia, przewidywania i wyjaśnienia oparte na związkach między zmiennymi, mapa argumentacji, przekonująca narracja (2 spotkania).", l:[] },
+    { t:"C", n:"Budowa tekstów naukowych", o:"Standardy APA, zasady raportu końcowego, prezentacje map argumentacji.", l:["Harasimczuk, Cieciuch (2012)"] },
+    { t:"C", n:"Wzajemne ocenianie prac", o:"Informacja zwrotna, biblioteka dobrych praktyk i najczęstszych błędów, dyskusja o mitach.", l:[] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Harasimczuk, J., Cieciuch, J. (2012). Podstawowe standardy edytorskie naukowych tekstów psychologicznych w języku polskim na podstawie reguł APA. Liberi Libri.",
+      "Lilienfeld, S., Lynn, S., Ruscio, J., Beyerstein, B. (2017). 50 wielkich mitów psychologii popularnej. CIS.",
+      "McBurney, D. (2002). Myśleć jak psycholog. GWP."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "wprowadzenie-do-psychologii-spolecznej", nazwa: "Wprowadzenie do psychologii społecznej", term: "r1-zima-2025", blok: "A", kolor: "--h5",
+  ects: 6, godziny: "24 W + 12 Ć", naklad: 150, koordynator: "dr Maciej Kościelniak",
+  opis: "Przedmiot i metody psychologii społecznej, spostrzeganie siebie i innych, grupa, prospołeczność, agresja, postawy i władza. Podręcznik: Wojciszke i Grzyb (2024).",
+  ocenianie: [
+    ["Egzamin pisemny", "Forma podana przez prowadzących wykład; w terminie indywidualnym lub przywróconym możliwy egzamin ustny.", "26 / 50"],
+    ["Aktywność na ćwiczeniach", "Dyskusja, refleksja nad lekturą, burza mózgów, scenki.", "6 / 12"],
+    ["Wejściówki", "Na wszystkich zajęciach, również pierwszych. Nie można ich pisać ani poprawiać później.", "6 / 12"],
+    ["Projekt zespołowy", "Grupy 4–5 os., do wyboru: komentarz medialny, projekt interwencji społecznej, projekt filmowy, kampania społeczna albo studium przypadku z organizacji. Ocena: wiedza (5–10), zastosowanie (5–10), atrakcyjność wystąpienia (3–6).", "13 / 26"]
+  ],
+  uwaga: "Na ćwiczeniach dopuszczalne maks. dwie nieobecności, w tym jedna nieusprawiedliwiona. Obecność na wykładach nie jest sprawdzana.",
+  tematy: [
+    { t:"W", n:"Czym i jak zajmuje się psychologia społeczna (1)", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 1"] },
+    { t:"W", n:"Czym i jak zajmuje się psychologia społeczna (2)", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 1"] },
+    { t:"W", n:"Spostrzeganie siebie", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 6"] },
+    { t:"W", n:"Psychologia grupy", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 18"] },
+    { t:"W", n:"Prospołeczność", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 14"] },
+    { t:"W", n:"Agresja", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 15"] },
+    { t:"W", n:"Ja a inni (1)", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 5","Skarżyńska (2012), rozdz. 1"] },
+    { t:"W", n:"Ja a inni (2)", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 7"] },
+    { t:"W", n:"Postawy", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 8"] },
+    { t:"W", n:"Władza", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 17"] },
+    { t:"C", n:"Metody psychologii społecznej", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 1"] },
+    { t:"C", n:"Psychologia grupy", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 18"] },
+    { t:"C", n:"Prospołeczność i agresja", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 14 i 15"] },
+    { t:"C", n:"Spostrzeganie siebie i innych", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 5 i 7","Skarżyńska (2012), rozdz. 1"] },
+    { t:"C", n:"Postawy", o:"", l:["Wojciszke, Grzyb (2024), rozdz. 8"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Wojciszke, B., Grzyb, T. (2024). Psychologia społeczna (wyd. II zaktualizowane). Wydawnictwo Naukowe Scholar.",
+      "Skarżyńska, K. (red.) (2012). Między ludźmi… oczekiwania, interesy, emocje. Wydawnictwo Naukowe Scholar (rozdz. 1)."
+    ],
+    dodatkowa: [
+      "Ariely, D. (2018). Potęga irracjonalności. Ukryte siły, które wpływają na nasze decyzje. Wydawnictwo Smak Słowa.",
+      "Aronson, E. (2000). Człowiek – istota społeczna (wyd. 2). Wydawnictwo Naukowe. PWN.",
+      "Aronson, E. (red.) (2000).  Człowiek istota społeczna. Wybór tekstów. Wydawnictwo Naukowe PWN.",
+      "Aronson, E., Wilson, T. D., Akert, R. M. (1997). Psychologia społeczna. Serce i umysł. Zysk i S-ka.",
+      "Besta, T., Jaśko, K., Grzymała-Moszczyńska, J., Górska, P. (2019). Walcz, protestuj, zmieniaj świat. Wydawnictwo Smak Słowa.",
+      "Buss, D. M. (2001). Psychologia ewolucyjna. Gdańskie Wydawnictwo Psychologiczne.",
+      "Buss, D. M. (2014). Morderca za ścianą. Zabójcze skłonności ludzkiego umysłu. Gdańskie Wydawnictwo Psychologiczne.",
+      "Buss, D. M. (2014). Ewolucja pożądania. Jak ludzie dobierają się w pary. Gdańskie Wydawnictwo Psychologiczne.",
+      "Bloom, P. (2015). To tylko dzieci. Narodziny dobra i zła. Wydawnictwo Smak Słowa.",
+      "Bloom, P. (2017). Przeciw empatii. Argumenty za racjonalnych współczuciem. Wydawnictwo Charaktery.",
+      "Cain, S. (2012). Ciszej proszę… Siła introwersji w świecie, który nie może przestać gadać. Wydawnictwo Laurum.",
+      "Cialdini, R. (2004). Wywieranie wpływu na ludzi. Gdańskie Wydawnictwo Psychologiczne.",
+      "Doliński, D. (2006). Techniki wpływu społecznego. Wydawnictwo naukowe SCHOLAR.",
+      "Doliński, D., Grzyb, T. (2017). Posłuszni do bólu. O uległości wobec autorytetu w 50 lat po eksperymencie Milgrama. Wydawnictwo Smak Słowa.",
+      "Gilovich, T., Ross, L. (2017). Najmądrzejszy w pokoju. Jakie korzyści możemy czerpać z najważniejszych odkryć psychologii społecznej. Wydawnictwo Smak Słowa.",
+      "Haidt, J. (2006). Szczęście: od mądrości Starożytnych po Koncepcje Współczesne. Gdańskie Wydawnictwo Psychologiczne.",
+      "Haidt, J. (2014). Prawy umysł. Dlaczego dobrych ludzi dzieli religia i polityka? Wydawnictwo Smak Słowa.",
+      "Kenrick, D., Goldstein, N., Sanford, B. (2012). Sześć poziomów wpływu społecznego. Nauka, praktyka i psychologia Roberta Cialdiniego. Wydawnictwo Helion.",
+      "Kenrick, D., Neuberg, S., Cialdini, R. (2002). Psychologia społeczna. Rozwiązane tajemnice. Gdańskie Wydawnictwo Psychologiczne.",
+      "Kofta, M., Szustrowa, T. (2001). Złudzenia, które pozwalają żyć. Wydawnictwo Naukowe PWN.",
+      "Kosakowska-Berezecka, N., Besta, T. (2017). Między grupami. Przewodnik po relacjach z ludźmi, którzy się od nas różnią. Wydawnictwo Smak Słowa.",
+      "Kahneman, D. (2012). Pułapki myślenia. O myśleniu szybkim i wolnym. Wydawnictwo Media Rodzina.",
+      "Kahneman, D., Sibony, O., Sunstein, C. R. (2022). Szum. Czyli skąd się biorą błędy w naszych decyzjach. Media Rodzina.",
+      "McKay M., Davis M. i Fanning P. (2002). Sztuka skutecznego porozumiewania się. Gdańskie Wydawnictwo Psychologiczne (część I, część II).",
+      "Michel, W. (2015). Test Marshmallow. O korzyściach płynących z samokontroli. Wydawnictwo Smak Słowa.",
+      "Miller, A. G. (red.) (2008). Dobro i zło z perspektywy psychologii społecznej. Wydawnictwo WAM.",
+      "Pinker, S. (2012). Tabula rasa. Spory o naturę ludzką. Gdańskie Wydawnictwo Psychologiczne.",
+      "Pinker, S. (2012). Zmierzch przemocy. Lepsza strona naszej natury. Zysk i S-ka.",
+      "Seligman, M. E. P. (1993). Optymizmu można się nauczyć. Jak zmienić swoje myślenie i swoje życie. Wydawnictwo Media Rodzina.",
+      "Skarżyńska, K. (2006). Między ludźmi... oczekiwania, interesy, emocje. Wydawnictwo naukowe SCHOLAR.",
+      "Sunstein, C. R., Thaler, R. H. (2017). Impuls. Jak pogodzić wolność wyboru z przymusem do racjonalnej decyzji. Zysk i S-ka.",
+      "Wojciszke, B. (2011). Psychologia miłości. Gdańskie Wydawnictwo Psychologiczne.",
+      "Wojciszke, B. (2011). Psychologia społeczna. Wydawnictwo Naukowe Scholar.",
+      "Wojciszke. B. (2010). Sprawczość i wspólnotowość. Podstawowe wymiary spostrzegania społecznego. Gdańskie Wydawnictwo Psychologiczne.",
+      "Zimbardo, P. (2008). Efekt Lucyfera. Dlaczego dobrzy ludzie czynią zło? Wydawnictwo Naukowe PWN."
+]
+  }
+},
+{
+  id: "wprowadzenie-do-psychologii", nazwa: "Wprowadzenie do psychologii: historia i współczesność", term: "r1-zima-2025", blok: "A", kolor: "--h6",
+  ects: 6, godziny: "24 W + 12 Ć", naklad: 150, koordynator: "dr Anna Ziółkowska, prof. USWPS",
+  opis: "Korzenie i główne szkoły psychologii, ewolucja przedmiotu i metod, polska myśl psychologiczna, psychologia akademicka a stosowana, etyka i pseudonauka. Na ćwiczeniach teksty źródłowe: James, Freud, Watson, Skinner, Maslow, Rogers, Buss.",
+  ocenianie: [
+    ["Egzamin pisemny", "Treści i lektury z wykładów i ćwiczeń.", "32 / 60"],
+    ["Aktywny udział w dyskusjach", "Ćwiczenia.", "3 / 6"],
+    ["Zadania domowe", "Ćwiczenia.", "2 / 6"],
+    ["Kolokwia", "Znajomość lektur sprawdzana na zajęciach.", "10 / 20"],
+    ["Zadania grupowe", "Aktywność w zadaniach na zajęciach.", "4 / 8"]
+  ],
+  uwaga: "Ćwiczenia (łącznie min. 19 / 40 pkt) są warunkiem przystąpienia do egzaminu. Obecność obowiązkowa, dopuszczalna jedna nieobecność.",
+  tematy: [
+    { t:"W", n:"Dlaczego warto studiować psychologię?", o:"Naukowe i przednaukowe korzenie psychologii.", l:["Benjamin (2008), rozdz. 1–2, s. 15–53","Schultz, Schultz (2008), rozdz. 2–4, s. 27–114"] },
+    { t:"W", n:"Najważniejsze kierunki i szkoły psychologiczne", o:"Szkoły psychologiczne jako stale rozwijające się sposoby poznawania człowieka (wykłady 2–4).", l:["Benjamin (2008), rozdz. 7–8, 11, s. 143–187, 237–259","Wadeley, Birch, Malim (2007), rozdz. 2, s. 27–59"] },
+    { t:"W", n:"Ewolucja przedmiotu i metod badawczych", o:"Jak zmiana przedmiotu wymuszała zmianę metod i odwrotnie. Proces badawczy i metody badawcze w psychologii.", l:["Zimbardo, Johnson, McCann (2011), t. 1, rozdz. 1.3, s. 53–76","Schultz, Schultz (2008), rozdz. 5 i 7, s. 115–132, 167–201","Rathus (2006), rozdz. 2, s. 76–103"] },
+    { t:"W", n:"Historia polskiej myśli psychologicznej", o:"Wybrani prekursorzy, rozwój psychologii akademickiej i stosowanej.", l:["Rzepa, Dobroczyński (2019), rozdz. 4–6, s. 113–356"] },
+    { t:"W", n:"Psychologia akademicka a psychologia stosowana", o:"Obszary psychologii stosowanej kiedyś i dziś, stare i nowe spory akademików z praktykami.", l:["Wadeley, Birch, Malim (2007), rozdz. 7, s. 193–228","Schultz, Schultz (2008), rozdz. 8, s. 203–251","Kosslyn, Rosenberg (2006), rozdz. 1, s. 50–56"] },
+    { t:"W", n:"Współczesne kierunki psychologii. Interdyscyplinarność", o:"Przyszłe kierunki badań, teorii i praktyki psychoterapeutycznej.", l:["Schultz, Schultz (2008), rozdz. 14 (fragm.), s. 465–467; rozdz. 15, s. 471–499","Rathus (2006), rozdz. 16, s. 647–683"] },
+    { t:"W", n:"Etyka w psychologii", o:"Ewolucja myśli etycznej, przykłady historyczne i współczesne rozwiązania w badaniach i praktyce. Badania na zwierzętach.", l:["Grobler, Koczanowicz (2008), s. 51–55","Brzeziński, Toeplitz-Winiewska (2008), s. 137–169","Wadeley, Birch, Malim (2007), rozdz. 5, s. 119–158"] },
+    { t:"W", n:"Psychologia a pseudonauka", o:"Fałszywe tropy w historii i dziś, kontrowersyjne badania, metody i zdyskredytowane nurty.", l:["Wadeley, Birch, Malim (2007), rozdz. 3–4, s. 60–118"] },
+    { t:"C", n:"Historia psychologii. Psychologia jako nauka", o:"Od Wundta do dziś, introspekcja a psychologia empiryczna, co znaczy być psychologiem.", l:["James (1892/2002), s. 35–42 i 91–118","Gerrig, Zimbardo (2012), rozdz. 1 (fragm.), s. 20–24"] },
+    { t:"C", n:"Metody badawcze w psychologii", o:"Zmienna zależna i niezależna, korelacja, eksperyment.", l:["Nęcka (2023), rozdz. 2, s. 46–82"] },
+    { t:"C", n:"Psychoanaliza Freuda", o:"Trójsystemowa koncepcja osobowości, stadia rozwoju, mechanizmy obronne ego, terapia psychoanalityczna.", l:["Freud (1940/2000), s. 99–156","Tavris, Wade (2008), rozdz. 11"] },
+    { t:"C", n:"Behawioryzm klasyczny", o:"Manifest behawiorystyczny Watsona, warunkowanie klasyczne i jego zastosowania.", l:["Watson (1913/2000), s. 139–154","Tavris, Wade (2008), rozdz. 5"] },
+    { t:"C", n:"Behawioryzm: dalsze rozwinięcia", o:"Behawioryzm radykalny Skinnera, warunkowanie instrumentalne i zastosowania, modelowanie i teoria społecznego uczenia się Bandury.", l:["Skinner (1971/1978), s. 25–64","Tavris, Wade (2008), rozdz. 6"] },
+    { t:"C", n:"Psychologia humanistyczna", o:"„Trzecia siła”, samoaktualizacja i hierarchia potrzeb Maslowa, teoria fenomenologiczna Rogersa.", l:["Maslow (1954/1964), s. 135–164","Rogers (1956/1995), s. 314–325"] },
+    { t:"C", n:"Psychologia poznawcza", o:"Rewolucja poznawcza, charakterystyka podejścia, główne obszary badań, zastosowania.", l:["Kosslyn, Rosenberg (2006), rozdz. 1, s. 46–47","Tavris, Wade (2008), rozdz. 7–8"] },
+    { t:"C", n:"Ewolucjonizm i socjobiologia", o:"Strategie doboru partnera u kobiet i mężczyzn, zdrada, teoria inwestycji rodzicielskich, altruizm krewniaczy i odwzajemniony.", l:["Buss (2001), rozdz. 4–6, s. 127–213"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Benjamin, L. T. (2008). Historia współczesnej psychologii. PWN.",
+      "Schultz, D. P., Schultz, S. E. (2008). Historia współczesnej psychologii. Wydawnictwo UJ.",
+      "Wadeley, A., Birch, A., Malim, T. (2007). Wprowadzenie do psychologii. PWN.",
+      "Zimbardo, P. G., Johnson, R. L., McCann, V. (2011). Psychologia. Kluczowe koncepcje. Tom 1. PWN.",
+      "Rathus, S. A. (2006). Psychologia współczesna. GWP.",
+      "Rzepa, T., Dobroczyński, B. (2019). Historia polskiej myśli psychologicznej. PWN.",
+      "Kosslyn, S. M., Rosenberg, R. S. (2006). Psychologia: mózg, człowiek, świat. Znak.",
+      "Grobler, A., Koczanowicz, L. (2008). Elementy filozofii dla psychologów. W: J. Strelau, D. Doliński (red.), Psychologia. Podręcznik akademicki (t. 1). GWP.",
+      "Brzeziński, J., Toeplitz-Winiewska, M. (2008). Etyczne problemy działalności praktycznej, edukacyjnej i naukowej psychologa. W: J. Strelau, D. Doliński (red.), Psychologia. Podręcznik akademicki (t. 1). GWP.",
+      "James, W. (1892/2002). Psychologia. Kurs skrócony. PWN.",
+      "Gerrig, R. J., Zimbardo, P. G. (2012). Psychologia i życie. PWN.",
+      "Nęcka, E. (2023). Psychologia. Wprowadzenie. Wydawnictwo Scholar.",
+      "Freud, Z. (1940/2000). Poza zasadą przyjemności. PWN.",
+      "Tavris, C., Wade, C. (2008). Psychologia. Podejścia i koncepcje. Zysk i S-ka.",
+      "Watson, J. B. (1913/2000). Psychologia, jak widzi ją behawiorysta. W: J. Siuta, K. Krzyżewski (red.), Behawioryzm i psychologia świadomości. Wydawnictwo UJ.",
+      "Skinner, B. F. (1971/1978). Poza wolnością i godnością. PIW.",
+      "Maslow, A. H. (1954/1964). Teoria hierarchii potrzeb. W: J. Reykowski (red.), Problemy osobowości i motywacji w psychologii amerykańskiej. PWN.",
+      "Rogers, C. R. (1956/1995). Co to znaczy stać się osobą? W: K. Zamiara (red.), Materiały z historii psychologii. Instytut Kulturoznawstwa UAM.",
+      "Buss, D. (2001). Psychologia ewolucyjna. GWP."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "psychologia-spoleczna", nazwa: "Psychologia społeczna", term: "r1-lato-2026", blok: "A", kolor: "--h1",
+  ects: 6, godziny: "24 W + 12 Ć", naklad: 150, koordynator: "dr Maciej Kościelniak",
+  opis: "Kontynuacja „Wprowadzenia do psychologii społecznej”: wpływ społeczny, poznanie społeczne, atrakcyjność i miłość, przekonania, moralność, stereotypy i uprzedzenia, psychologia środowiskowa, prawo i reklama, szczęście.",
+  ocenianie: [
+    ["Egzamin pisemny", "Forma podana przez prowadzących wykład; w terminie indywidualnym lub przywróconym możliwy egzamin ustny.", "26 / 50"],
+    ["Aktywność na ćwiczeniach", "Dyskusja, refleksja nad lekturą, burza mózgów, scenki.", "6 / 12"],
+    ["Wejściówki", "Na wszystkich zajęciach, również pierwszych. Bez możliwości poprawy; uwagi do punktacji w ciągu 7 dni.", "6 / 12"],
+    ["Projekt zespołowy", "Grupy 4–5 os.: komentarz medialny, interwencja społeczna, projekt filmowy, kampania społeczna albo studium przypadku. Rodzaj projektu musi być inny niż w semestrze zimowym.", "13 / 26"]
+  ],
+  uwaga: "W sylabusie rozdział 19 Wojciszke i Grzyb podano zarówno przy stereotypach, jak i przy szczęściu. Na ćwiczeniach dopuszczalne maks. dwie nieobecności, w tym jedna nieusprawiedliwiona.",
+  tematy: [
+    { t:"W", n:"Wpływ społeczny", o:"", l:["Doliński (2008), rozdz. 1 i 2"] },
+    { t:"W", n:"Poznanie społeczne", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 3"] },
+    { t:"W", n:"Atrakcyjność", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 12"] },
+    { t:"W", n:"Miłość i bliskie związki", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 13"] },
+    { t:"W", n:"Przekonania społeczne", o:"", l:["Wojciszke (2011), rozdz. 4"] },
+    { t:"W", n:"Moralność", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 9"] },
+    { t:"W", n:"Stereotypy i uprzedzenia", o:"Stosunki międzygrupowe.", l:["Wojciszke, Grzyb (2025), rozdz. 19"] },
+    { t:"W", n:"Psychologia środowiskowa", o:"", l:["Lewicka, Bańka (2010), w: Strelau, Doliński, t. 2"] },
+    { t:"W", n:"Psychologia społeczna w praktyce: prawo i reklama", o:"", l:["Aronson, Wilson, Akert (2006), ostatni rozdział","Doliński (2004), w: Tyszka (red.)"] },
+    { t:"W", n:"Psychologia społeczna szczęścia", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 19 (Szczęście)"] },
+    { t:"C", n:"Atrakcyjność, miłość i bliskie związki", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 12 i 13"] },
+    { t:"C", n:"Przekonania społeczne", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 4"] },
+    { t:"C", n:"Moralność", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 9"] },
+    { t:"C", n:"Stereotypy i uprzedzenia", o:"", l:["Wojciszke, Grzyb (2025), rozdz. 19"] },
+    { t:"C", n:"Psychologia środowiskowa", o:"", l:["Lewicka, Bańka (2010), w: Strelau, Doliński, t. 2"] },
+    { t:"C", n:"Psychologia społeczna w praktyce: reklama i prawo", o:"", l:["Aronson, Wilson, Akert (2006), s. 423–446"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Wojciszke, B., Grzyb, T. (2025). Psychologia społeczna (wyd. II zaktualizowane). Wydawnictwo Naukowe Scholar.",
+      "Wojciszke, B. (2011). Psychologia społeczna. Wydawnictwo Naukowe Scholar (rozdz. 4).",
+      "Doliński, D. (2008). Techniki wpływu społecznego. Wydawnictwo Naukowe Scholar (rozdz. 1 i 2).",
+      "Lewicka, M., Bańka, A. (2010). Psychologia środowiskowa. W: J. Strelau, D. Doliński (red.), Psychologia akademicka. Podręcznik (t. 2). GWP.",
+      "Aronson, E., Wilson, T. D., Akert, R. M. (2006). Psychologia społeczna. Zysk i S-ka.",
+      "Doliński, D. (2004). Reklama i jej wpływ na zakupy. W: T. Tyszka (red.), Psychologia ekonomiczna. GWP."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "psychologia-rozwoju-czlowieka", nazwa: "Psychologia rozwoju człowieka", term: "r1-lato-2026", blok: "A", kolor: "--h2",
+  ects: 6, godziny: "24 W + 18 Ć", naklad: 150, koordynator: "dr hab. Konrad Piotrowski",
+  opis: "Rozwój człowieka w cyklu życia: okres prenatalny, niemowlęctwo, dzieciństwo, dorastanie i wyłaniająca się dorosłość, dorosłość wczesna, średnia i późna. Bloki rozszerzające o perfekcjonizmie i ciemnej stronie rodzicielstwa.",
+  ocenianie: [
+    ["Egzamin pisemny", "Test z pytaniami zamkniętymi z wykładów, ćwiczeń i lektur, po zakończeniu zajęć.", "31 / 60"],
+    ["Poradnik popularnonaukowy", "Grupy do 3 os., dla uzgodnionej grupy odbiorców (np. rodzice, nauczyciele). Zagadnienie i grupa docelowa (0–6), teorie i min. 3 badania (0–6), część poradnikowa (0–8).", "10 / 20"],
+    ["Kolokwia", "Dwa sprawdziany z lektur do ćwiczeń (w połowie i na końcu semestru), po maks. 10 pkt, min. 5 z każdego. Jedna poprawka.", "10 / 20"]
+  ],
+  uwaga: "Na ćwiczeniach dopuszczalna jedna nieusprawiedliwiona nieobecność.",
+  tematy: [
+    { t:"W", n:"Psychologia rozwoju człowieka: wprowadzenie", o:"", l:["Bee (2004), rozdz. 2","Brzezińska, Ziółkowska, Appelt (2016), rozdz. 4–7","Schaffer, Kipp (2015), cz. I i II"] },
+    { t:"W", n:"Rozwój prenatalny", o:"", l:[] },
+    { t:"W", n:"Okres noworodkowy, niemowlęcy i wczesne dzieciństwo", o:"", l:[] },
+    { t:"W", n:"Średnie i późne dzieciństwo", o:"", l:[] },
+    { t:"W", n:"Okres dorastania i wyłaniającej się dorosłości", o:"", l:[] },
+    { t:"W", n:"Blok rozszerzający: rozwój perfekcjonizmu", o:"Rozwój perfekcjonizmu i jego wpływ na rozwój człowieka.", l:[] },
+    { t:"W", n:"Wczesna dorosłość", o:"", l:[] },
+    { t:"W", n:"Blok rozszerzający: ciemna strona rodzicielstwa", o:"Wypalenie, żal i kryzys.", l:[] },
+    { t:"W", n:"Średnia i późna dorosłość", o:"", l:[] },
+    { t:"W", n:"Podsumowanie: rozwój w cyklu życia", o:"", l:[] },
+    { t:"C", n:"Okres prenatalny, noworodkowy, niemowlęcy", o:"", l:["Brzezińska, Ziółkowska, Appelt (2016), rozdz. 4"] },
+    { t:"C", n:"Wczesne dzieciństwo", o:"", l:["Brzezińska, Ziółkowska, Appelt (2016), rozdz. 5"] },
+    { t:"C", n:"Średnie i późne dzieciństwo", o:"", l:[] },
+    { t:"C", n:"Dorastanie", o:"", l:["Brzezińska, Ziółkowska, Appelt (2016), rozdz. 6"] },
+    { t:"C", n:"Wczesna dorosłość", o:"", l:["Brzezińska, Ziółkowska, Appelt (2016), rozdz. 7"] },
+    { t:"C", n:"Średnia i późna dorosłość", o:"", l:[] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Bee, H. (2004). Psychologia rozwoju człowieka. Zysk i S-ka (rozdz. 2).",
+      "Brzezińska, A. I., Ziółkowska, B., Appelt, K. (2016). Psychologia rozwoju człowieka. GWP (rozdz. 4–7).",
+      "Schaffer, D. R., Kipp, K. (2015). Psychologia rozwoju. Od dziecka do dorosłości. Harmonia Universalis (cz. I i II)."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "umiejetnosci-pracy-w-grupie", nazwa: "Umiejętności pracy w grupie", term: "r1-lato-2026", blok: "A", kolor: "--h3",
+  ects: 3, godziny: "18 warsztatów", naklad: 75, koordynator: "dr Małgorzata Klimka-Kołysko", cLabel: "Warsztaty",
+  opis: "Grupa i zespół: dynamika i rozwój grupy, praca zespołowa i role, komunikacja i konflikt, asertywność, facylitacja oraz psycholog jako trener grupowy.",
+  ocenianie: [
+    ["Quizy", "3 testy jednokrotnego wyboru z literatury, po 5–10 pkt. Udział obowiązkowy, jedna poprawka niezaliczonego quizu.", "15 / 30"],
+    ["Projekt zespołowy", "Zespoły 4–6 os.: scenariusz warsztatu lub szkolenia (4–5 h, maks. 5 stron, APA) i poprowadzenie jednego ćwiczenia na zajęciach (30–40 min). Scenariusz 21–40 pkt, ćwiczenie 5–10 pkt.", "26 / 50"],
+    ["Wzajemna ocena w zespole", "Współpraca, zaangażowanie w role, profesjonalizm, rozwiązywanie sporów, etyka.", "10 / 20"]
+  ],
+  uwaga: "Obecność obowiązkowa: jedna nieobecność bez usprawiedliwienia, druga do odrobienia, trzecia uniemożliwia zaliczenie. Zmyślone przez AI źródła oznaczają niezaliczenie pracy.",
+  tematy: [
+    { t:"C", n:"Grupa i zespół. Dynamika grupy", o:"Członkostwo, spójność i wielkość grupy, normy, relacje i role. Poziom jawny i niejawny procesu grupowego, modele rozwoju grupy, dynamika w biznesie, klinice i psychologii społecznej.", l:["Brown (2006), s. 17–35, 153–175","Kozak (2014), s. 12–55","Vinogradov, Yalom (2007), s. 78–101"] },
+    { t:"C", n:"Zespół i praca w zespole", o:"Zalety i wady pracy zespołowej, budowanie i integracja, cele, metody pracy grupowej, grupowe podejmowanie decyzji, pułapki pracy zespołowej.", l:["Gellert, Nowak (2008), s. 279–284"] },
+    { t:"C", n:"Role w zespole", o:"Role w dobrze działającym zespole, etapy pracy a aktywność ról, mocne i słabe strony ról, rola lidera.", l:["Kozak (2014), s. 12–55"] },
+    { t:"C", n:"Komunikacja i konflikt w zespole", o:"Efektywna komunikacja, współpraca przy zadaniach, konflikt i strategie zarządzania nim.", l:["Duhigg (2024), cz. II, rozdz. 5"] },
+    { t:"C", n:"Asertywność", o:"Pojęcie, techniki asertywne, asertywność a relacje w zespole.", l:["Zubrzycka-Maciąg, Kirenko (2021), s. 1–21"] },
+    { t:"C", n:"Facylitacja", o:"Jak wpływać na pracę grupy, by osiągnąć rezultaty w optymalnym czasie i wykorzystać potencjał członków.", l:["Mann, Marszewska (2015)"] },
+    { t:"C", n:"Psycholog jako trener grupowy i facylitator", o:"Które zachowania grupowe wzmacniać, a którym zapobiegać, narzędzia prowadzenia zajęć grupowych. Ćwiczenia prowadzone przez studentów.", l:[] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Brown, R. (2006). Procesy grupowe. Dynamika wewnątrzgrupowa i międzygrupowa. GWP (s. 17–35, 153–175).",
+      "Kozak, A. (2014). Proces grupowy. Onepress (s. 12–55).",
+      "Vinogradov, S., Yalom, I. D. (2007). Psychoterapia grupowa. Krótki przewodnik dla terapeutów. Instytut Psychologii Zdrowia PTP (s. 78–101).",
+      "Gellert, M., Nowak, C. (2008). Zespół. GWP (s. 279–284).",
+      "Duhigg, C. (2024). Siła komunikacji. Odkryj sekret rozmów, które łączą. PWN (cz. II, rozdz. 5).",
+      "Zubrzycka-Maciąg, T., Kirenko, J. (2021). Analiza psychometryczna Kwestionariusza Asertywności Nauczyciela. W: Podręcznik Pracowni Narzędzi Badawczych KNP PAN (nr 33, s. 1–21).",
+      "Mann, T., Marszewska, J. (2015). Facylitacja – wiedza, umiejętności, sztuka czy magia. Wydawnictwo RP."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "psychologia-osobowosci", nazwa: "Psychologia osobowości", term: "r1-lato-2026", blok: "A", kolor: "--h4",
+  ects: 6, godziny: "24 W + 18 Ć", naklad: 150, koordynator: "dr Mariusz Zięba",
+  opis: "Główne podejścia do osobowości: cechowe, psychodynamiczne, humanistyczne i egzystencjalne, poznawcze i społeczno-poznawcze, samoregulacja, przekonania, stres i zdrowie, ujęcie narracyjne i dialogowe Ja, integracja teorii.",
+  ocenianie: [
+    ["Egzamin pisemny", "Pytania zamknięte i otwarte (opisowe) z literatury obowiązkowej, wykładów i ćwiczeń.", "26 / 50"],
+    ["Wejściówki", "3–5 niezapowiadanych krótkich sprawdzianów z lektur do ćwiczeń.", "5 / 15"],
+    ["Aktywność", "Dyskusje oraz zadania indywidualne i grupowe na zajęciach.", "5 / 15"],
+    ["Praca grupowa", "Analiza przypadku przez 2–3 wskazane teorie osobowości, zespoły 3–4 os. Pojęcia (0–8), interpretacja (0–8), krytyczne użycie wiedzy (0–4). Bez narzędzi AI. Spóźnienie: −2 pkt (do 3 dni) lub −4 pkt.", "10 / 20"]
+  ],
+  uwaga: "Na ćwiczeniach dopuszczalna jedna nieusprawiedliwiona nieobecność. Kolejność tematów nie zawsze odpowiada numerom zajęć.",
+  tematy: [
+    { t:"W", n:"Przedmiot badań i podstawowe pojęcia psychologii osobowości", o:"", l:["Cervone, Pervin (2011), rozdz. 1 i 2"] },
+    { t:"W", n:"Teorie cechowe", o:"", l:["Oleś (2018), rozdz. 7"] },
+    { t:"W", n:"Psychodynamiczne koncepcje osobowości", o:"", l:["Cervone, Pervin (2011), rozdz. 4"] },
+    { t:"W", n:"Humanistyczne koncepcje osobowości. Psychologia egzystencjalna", o:"", l:["Cervone, Pervin (2011), rozdz. 5 i 6","Oleś (2018), rozdz. 12.1"] },
+    { t:"W", n:"Poznawcze podejście w badaniu osobowości", o:"", l:["Cervone, Pervin (2011), rozdz. 11","Oleś (2018), rozdz. 8"] },
+    { t:"W", n:"Teorie uczenia się społecznego i podejście społeczno-poznawcze", o:"Rozbieżności w systemie Ja i ich znaczenie regulacyjne.", l:["Cervone, Pervin (2011), rozdz. 12","Bąk (2018), rozdz. 1"] },
+    { t:"W", n:"Osobowość w działaniu", o:"Teorie samoregulacji, cele i projekty osobiste.", l:["Mądrzycki (1996), rozdz. 3.3","Oleś (2018), rozdz. 5.2"] },
+    { t:"W", n:"Przekonania o sobie i świecie. Osobowość a stres i zdrowie", o:"Rola przekonań w regulacji zachowania.", l:["Cervone, Pervin (2011), rozdz. 13","Ogińska-Bulik, Juczyński (2008), rozdz. 3–5"] },
+    { t:"W", n:"Osobowość w ujęciu narracyjnym. Dialogowe Ja", o:"Osobowość w kontekście: relacje, kultura i rozwój.", l:["Oleś (2018), rozdz. 12.2 i 12.3","Cervone, Pervin (2011), rozdz. 14"] },
+    { t:"W", n:"Ocena teorii osobowości. Integracja nauki o osobowości", o:"", l:["Cervone, Pervin (2011), rozdz. 15","Oleś (2018), rozdz. 13"] },
+    { t:"C", n:"Pojęcie osobowości i główne podejścia badawcze", o:"", l:["Cervone, Pervin (2011), s. 5–12","Oleś (2018), rozdz. 1"] },
+    { t:"C", n:"Psychodynamiczne podejście do osobowości", o:"", l:["Oleś (2018), rozdz. 2, 4.1 i 11.1.5"] },
+    { t:"C", n:"Psychologia humanistyczna. Motywacyjne składniki osobowości", o:"", l:["Oleś (2018), rozdz. 5 i 11.2"] },
+    { t:"C", n:"Ile jest Ja w osobowości?", o:"Rozbieżności w systemie Ja i ich znaczenie regulacyjne.", l:["Bąk (2018), rozdz. 1","Oleś (2018), rozdz. 9.2"] },
+    { t:"C", n:"Charakterystyczne adaptacje. Przekonania o sobie i świecie", o:"", l:["Oleś (2018), rozdz. 9.1","Cervone, Pervin (2011), rozdz. 13"] },
+    { t:"C", n:"Porównywanie głównych teorii osobowości", o:"Powtórka literatury z całego semestru.", l:["Cervone, Pervin (2011), rozdz. 15"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Cervone, D., Pervin, L. A. (2011). Osobowość. Teoria i badania. Wydawnictwo UJ.",
+      "Oleś, P. K. (2018). Wprowadzenie do psychologii osobowości (wyd. nowe). Wydawnictwo Naukowe Scholar.",
+      "Bąk, W. (2018). Standardy Ja. Hierarchiczny model samowiedzy. Liberi Libri (rozdz. 1).",
+      "Mądrzycki, T. (1996). Osobowość jako system tworzący i realizujący plany. GWP (rozdz. 3.3).",
+      "Ogińska-Bulik, N., Juczyński, Z. (2008). Osobowość, stres a zdrowie. Difin (rozdz. 3–5)."
+    ],
+    dodatkowa: []
+  }
+},
+{
+  id: "psychologia-emocji-i-motywacji", nazwa: "Psychologia emocji i motywacji", term: "r1-lato-2026", blok: "A", kolor: "--h5",
+  ects: 6, godziny: "24 W + 18 Ć", naklad: 150, koordynator: "dr Katarzyna Brzuszkiewicz",
+  opis: "Pojęcia afektu, emocji i nastroju, klasyczne i współczesne teorie emocji, neurobiologia, emocje podstawowe i ich ekspresja, emocje a poznanie, emocje samoświadomościowe, regulacja emocji. Motywacja w różnych systemach teoretycznych, motywacja osiągnięć, wewnętrzna i zewnętrzna, siła woli.",
+  ocenianie: [
+    ["Egzamin pisemny", "Treści i lektury obowiązkowe do wykładów.", "31 / 60"],
+    ["Kolokwium pisemne", "Treści i lektury z ćwiczeń.", "10 / 20"],
+    ["Aktywność", "Zadania na ćwiczeniach i domowe, przygotowanie do zajęć.", "10 / 20"]
+  ],
+  uwaga: "Niestacjonarnie: obecność na min. 5 spotkaniach ćwiczeniowych, dopuszczalna 1 nieobecność.",
+  tematy: [
+    { t:"W", n:"Podstawowe pojęcia", o:"Afekt, emocja, nastrój, emocjonalność. Perspektywa potoczna i naukowa, odruch orientacyjny. Trzy grupy współczesnych teorii: konstrukcjonizm psychologiczny, teorie oceny poznawczej, teorie emocji podstawowych.", l:["Ekman, Davidson (1998), s. 50–54","Cosmides, Tooby (2005), s. 128–159","Barrett (2018), s. 49–69"] },
+    { t:"W", n:"Klasyczne teorie emocji", o:"James–Lange, Cannon–Bard, Schachter–Singer, hipoteza mimicznego sprzężenia zwrotnego, naczyniowa teoria Zajonca.", l:["LeDoux (2000), s. 48–60, 91–98"] },
+    { t:"W", n:"Neurobiologia emocji", o:"Układ limbiczny, ciało migdałowate, autonomiczny układ nerwowy, mózgowe mechanizmy strachu.", l:["LeDoux (2000), s. 183–208","LeDoux (2017), s. 29–43, 112–160"] },
+    { t:"W", n:"Emocje podstawowe", o:"Współczesne koncepcje, metody badania, ekspresje mimiczne i wokalne, uniwersalność a specyfika kulturowa, różnice indywidualne.", l:["Ekman (2012)","Barrett (2018), s. 72–87","Matsumoto, Juang (2007), s. 281–321","de Waal (2019), s. 149–207","Draheim (2001)"] },
+    { t:"W", n:"Emocje a procesy poznawcze", o:"Oceny poznawcze, spór o pierwszeństwo emocji i poznania, emocje nieświadome, emocje a pamięć, emocje samoświadomościowe.", l:["Ekman, Davidson (1998), s. 179–183, 248–249, 255–258, 262–263"] },
+    { t:"W", n:"Motywacja w różnych systemach teoretycznych", o:"Pionierzy, psychoanaliza, teorie uczenia się, psychologia poznawcza i ewolucyjna.", l:["Franken (2006), s. 15–45"] },
+    { t:"W", n:"Nieświadoma i świadoma motywacja osiągnięć", o:"Dwa systemy motywacji, model McClellanda, ukryta i jawna motywacja osiągnięć, predyktory, teorie poznawcze, teoria Dweck.", l:["Franken (2006), s. 461–489"] },
+    { t:"W", n:"Motywacja wewnętrzna i zewnętrzna, samoregulacja", o:"Wzmocnienia, efekt nadmiernego uzasadnienia, nagrody i pochwały, teoria autodeterminacji i flow, cele, motywacyjne funkcje Ja.", l:["Franken (2006), s. 490–525"] },
+    { t:"C", n:"Podstawowe koncepcje emocji", o:"Problemy z definiowaniem, emocja a nastrój i temperament, klasyczne teorie.", l:["Maruszewski i in. (2011), s. 513–516, 537–553","Ekman, Davidson (1999), s. 50–69"] },
+    { t:"C", n:"Emocje podstawowe i ekspresja emocji", o:"Koncepcja Ekmana, argumenty za i przeciw, wzorce mimiczne, uniwersalność a kultura.", l:["Maruszewski i in. (2011), s. 553–564","Ekman, Davidson (1999), s. 20–25","Matsumoto, Juang (2007), s. 281–300","Barrett (2018), s. 72–87"] },
+    { t:"C", n:"Mózg emocjonalny. Funkcje i wzbudzanie emocji", o:"", l:["LeDoux, Phelps (2005), s. 210–229","Maruszewski i in. (2011), s. 521–529","Ekman, Davidson (1999), s. 112–115","Oatley, Jenkins (2003), s. 260–284"] },
+    { t:"C", n:"Emocje samoświadomościowe", o:"Wstyd i poczucie winy, model strukturalny, funkcje, różnice indywidualne.", l:["Lewis (2005), s. 780–797"] },
+    { t:"C", n:"Regulacja emocji", o:"Model procesualny, rodzaje i konsekwencje regulacji, różnice indywidualne.", l:["Maruszewski i in. (2011), s. 564–570","Levenson (1999), s. 233–239","Szczygieł (2014), s. 193–209"] },
+    { t:"C", n:"Motywacja w najważniejszych systemach teoretycznych", o:"Ujęcie psychoanalityczne, neobehawiorystyczne, poznawcze i ewolucyjne. Teorie potrzeb.", l:["Maruszewski i in. (2011), s. 588–598"] },
+    { t:"C", n:"Podstawowe mechanizmy motywacyjne", o:"Pobudzenie, emocja a program działania, procesy poznawcze, uruchamianie, podtrzymywanie i porzucanie działań celowych.", l:["Doliński, Łukaszewski (2000), s. 441–468"] },
+    { t:"C", n:"Typy motywacji", o:"Przywracanie równowagi, motywacja zadaniowa i poznawcza, konflikty motywacyjne, siła woli, wytrwałość, samokontrola.", l:["Doliński, Łukaszewski (2000), s. 469–491","Baumeister, Tierney (2013), s. 19–29, 31–54, 226–256"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Ekman, P., Davidson, R. (1998). Natura emocji. Podstawowe zagadnienia. GWP.",
+      "Cosmides, L., Tooby, J. (2005). Psychologia ewolucyjna a emocje. W: M. Lewis, J. M. Haviland-Jones (red.), Psychologia emocji (s. 128–159). GWP.",
+      "Barrett, L. F. (2018). Jak powstają emocje. CeDeWu.",
+      "LeDoux, J. (2000). Mózg emocjonalny. Media Rodzina.",
+      "LeDoux, J. (2017). Lęk. Copernicus Center Press.",
+      "Ekman, P. (2012). Emocje ujawnione. Helion.",
+      "Matsumoto, D., Juang, L. (2007). Psychologia międzykulturowa. GWP.",
+      "de Waal, F. (2019). Ostatni uścisk mamy. Copernicus Center Press.",
+      "Draheim, S. E. (2001). System kodowania ruchów twarzy (FACS) jako metoda mierzenia zachowań mimicznych. Psychologia – Etologia – Genetyka, 3/4, 97–113.",
+      "Franken, R. E. (2006). Psychologia motywacji. GWP.",
+      "Maruszewski, T., Doliński, D., Łukaszewski, W., Marszał-Wiśniewska, M. (2011). Emocje i motywacja. W: J. Strelau (red.), Psychologia. Podręcznik akademicki (t. 1). GWP.",
+      "LeDoux, J. E., Phelps, E. A. (2005). Sieci emocjonalne w mózgu. W: M. Lewis, J. M. Haviland-Jones (red.), Psychologia emocji (s. 210–229). GWP.",
+      "Oatley, K., Jenkins, J. M. (2003). Zrozumieć emocje. PWN.",
+      "Lewis, M. (2005). Emocje samoświadomościowe. W: M. Lewis, J. M. Haviland-Jones (red.), Psychologia emocji (s. 780–797). GWP.",
+      "Levenson, R. (1999). Kontrola emocji. W: P. Ekman, R. Davidson (red.), Natura emocji (s. 233–239). GWP.",
+      "Szczygieł, D. (2014). Regulacja emocji a dobrostan. W: R. Derbis, Ł. Baka (red.), Oblicza jakości życia (s. 193–209). Wydawnictwo AJD.",
+      "Doliński, D., Łukaszewski, W. (2000). Mechanizmy leżące u podstaw motywacji; Typy motywacji. W: J. Strelau (red.), Psychologia. Podręcznik akademicki (t. 2, s. 441–491). GWP.",
+      "Baumeister, R., Tierney, J. (2013). Siła woli. Media Rodzina."
+    ],
+    dodatkowa: [
+      "Davidson, R. J., Begley, S. (2013). Życie emocjonalne mózgu. Wydawnictwo UJ.",
+      "Łosiak, W. (2007). Psychologia emocji. WAiP.",
+      "Łukaszewski, W., Marszał-Wiśniewska, M. (2006). Wytrwałość w działaniu. GWP.",
+      "Mischel, W. (2015). Test marshmallow. Smak Słowa.",
+      "Rajtar, M., Straczuk, J. (red.) (2012). Emocje w kulturze. WUW."
+    ]
+  }
+},
+{
+  id: "esej-psychologiczny", nazwa: "Esej psychologiczny: projekt indywidualny", term: "r1-lato-2026", blok: "A", kolor: "--h6",
+  ects: 4, godziny: "6 Ć + 12 projekt", naklad: 100, koordynator: "dr Elwira Brygoła",
+  opis: "Trening pisania eseju naukowego: trzy spotkania w grupie tematycznej, indywidualna praca nad esejem (3–5 stron, APA, min. 3 źródła naukowe) i jedna konsultacja pierwszej wersji.",
+  ocenianie: [
+    ["Dwie propozycje tematu", "Każda wsparta min. 2 pozycjami literatury naukowej, na drugie zajęcia.", "0 / 10"],
+    ["Znajomość zasad pisania", "Praca w grupach 2–3 os. nad przydzielonym esejem (komentarze w pliku).", "5 / 10"],
+    ["Pierwsza wersja eseju", "Nieobowiązkowa. 6 kryteriów: struktura, objętość, min. 3 źródła (jedno z 2016 lub nowsze), brak plagiatu, treść, poprawność językowa.", "0 / 14"],
+    ["Esej finalny", "6 kryteriów po 1–11 pkt: styl APA, jasność języka, wartość źródeł, trafność źródeł, dowody a wiedza potoczna, zrozumienie złożoności problemu. Poprawka w ciągu 2 tygodni.", "34 / 66"]
+  ],
+  uwaga: "Obecność na wszystkich 3 spotkaniach; dwie nieobecności uniemożliwiają zaliczenie. Spóźniony esej finalny: −10 pkt i brak poprawy. Zmyślone przez AI źródła oznaczają 0 pkt.",
+  tematy: [
+    { t:"C", n:"Spotkanie 1: tematyka grupy", o:"Grupy do wyboru: 1) współczesne podejścia terapeutyczne i skuteczność terapii (mgr Karkosz), 2) moda na introwertyzm (mgr Popa), 3) uważność i medytacja (mgr Godlewski), 4) ciało–umysł–dusza w psychologii sportu (mgr Jenczylik).", l:["Briere, Scott (2020), rozdz. 4, s. 131–166","Cain (2012), s. 14–56","Radoń (2017), s. 11–12, 19–31, 95–104","Łuszczyńska (2020), rozdz. 2","Tołwiński (2006), s. 139–143"] },
+    { t:"C", n:"Spotkanie 2: wybór tematu eseju", o:"Dwie propozycje tytułu, wybór i doprecyzowanie jednego w konsultacji z prowadzącym.", l:[] },
+    { t:"C", n:"Spotkanie 3: esej naukowy w psychologii", o:"Czym jest esej i jak go przygotować, standardy APA 7, informacja zwrotna do pierwszej wersji.", l:["Kulesza, Doliński (2020), cz. I","Skimina, Harasimczuk, Cieciuch (2022)"] }
+  ],
+  lit: {
+    obowiazkowa: [
+      "Briere, J. N., Scott, C. (2020). Podstawy terapii traumy: diagnoza i metody terapeutyczne (wyd. 2). Wydawnictwo UJ (rozdz. 4, s. 131–166).",
+      "Cain, S. (2012). Ciszej proszę… Siła introwersji w świecie, który nie może przestać gadać. Laurum (s. 14–56).",
+      "Radoń, S. (2017). Czy medytacja naprawdę działa? WAM (s. 11–12, 19–31, 95–104).",
+      "Łuszczyńska, A. (2020). Psychologia sportu i aktywności fizycznej. Zagadnienia kliniczne. PWN (rozdz. 2).",
+      "Tołwiński, B. (2006). Kalos kagathos – piękny i dobry. W: D. Parzelski (red.), Psychologia w sporcie (s. 139–143). Wydawnictwa UW.",
+      "Kulesza, W., Doliński, D. (2020). Jak pisać prace dyplomowe z psychologii. Smak Słowa (cz. I).",
+      "Skimina, E., Harasimczuk, J., Cieciuch, J. (2022). Podstawowe standardy edytorskie naukowych tekstów psychologicznych w języku polskim na podstawie reguł APA 7. Liberi Libri."
+    ],
+    dodatkowa: [
+      "Pinker, S. (2016). Piękny styl. Smak Słowa (rozdz. 1–3)."
+    ]
+  }
 }
 ];
 
@@ -622,7 +1149,17 @@ const EGZAMIN = {
   "metodologia-i-statystyka": { k:"Wykłady + ćwiczenia", d:"oraz literatura obowiązkowa" },
   "psychologia-edukacji": { k:"Wykłady + ćwiczenia", d:"oraz lektury obowiązkowe" },
   "psychologia-pracy-i-organizacji": { k:"Tylko wykład", d:"ćwiczenia zaliczasz kolokwiami" },
-  "rozmowa-psychologiczna": { k:"Brak egzaminu", d:"zaliczenie: wejściówki i projekt" }
+  "rozmowa-psychologiczna": { k:"Brak egzaminu", d:"zaliczenie: wejściówki i projekt" },
+  "biologiczne-podstawy-zachowania": { k:"Tylko wykład", d:"ćwiczenia zaliczasz kolokwium i prezentacją" },
+  "wprowadzenie-do-psychologii": { k:"Wykłady + ćwiczenia", d:"oraz lektury z obu form zajęć" },
+  "podstawowe-umiejetnosci-psychologiczne": { k:"Brak egzaminu", d:"zaliczenie: wyjściówki i scenka" },
+  "obszary-zastosowan-psychologii": { k:"Brak egzaminu", d:"zaliczenie: aktywności na platformie" },
+  "krytyczna-analiza-tekstow": { k:"Brak egzaminu", d:"zaliczenie: mapa argumentacji i praca pisemna" },
+  "psychologia-rozwoju-czlowieka": { k:"Wykłady + ćwiczenia", d:"oraz lektury; test z pytaniami zamkniętymi" },
+  "psychologia-osobowosci": { k:"Wykłady + ćwiczenia", d:"oraz literatura obowiązkowa; pytania zamknięte i otwarte" },
+  "psychologia-emocji-i-motywacji": { k:"Tylko wykład", d:"oraz lektury do wykładów; ćwiczenia zaliczasz kolokwium" },
+  "umiejetnosci-pracy-w-grupie": { k:"Brak egzaminu", d:"zaliczenie: quizy i projekt zespołowy" },
+  "esej-psychologiczny": { k:"Brak egzaminu", d:"zaliczenie: esej" }
 };
 const TERMINY = [
   { p:"psychologia-pracy-i-organizacji", n:"Kolokwium 1", d:"2026-11-28", g:"13:45", o:"2. spotkanie ćwiczeń, online. Min. 7 z 15 pkt, bez AI.", c:1 },
@@ -706,11 +1243,14 @@ function subjProgress(s){ const n = s.tematy.length; let d = 0; s.tematy.forEach
 
 function renderNav(){
   const cur = location.hash.slice(1);
-  $("#nav").innerHTML = `<div class="navgroup"><a class="navlink" href="#plan" ${cur === "plan" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Plan zajęć</a><a class="navlink" href="#terminy" ${cur === "terminy" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Terminy zaliczeń</a></div>` + TERMS.map(t => {
+  $("#nav").innerHTML = `<div class="navgroup"><a class="navlink" href="#plan" ${cur === "plan" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Plan zajęć</a><a class="navlink" href="#terminy" ${cur === "terminy" ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--accent)"></span>Terminy zaliczeń</a></div>` + TERMS.filter(t => !t.past).map(t => {
     const subs = SUBJECTS.filter(s => s.term === t.id);
     return `<div class="navgroup"><h3>${esc(t.nazwa)} ${esc(t.rok)}</h3>` + subs.map(s =>
       `<a class="navlink" href="#${s.id}" style="--c:var(${s.kolor})" ${cur === s.id ? 'aria-current="page"' : ""}><span class="dot"></span>${esc(s.nazwa)}<span class="pct">${subjProgress(s).pct}%</span></a>`).join("") + `</div>`;
-  }).join("");
+  }).join("") + `<div class="navgroup"><h3>Poprzednie semestry</h3>` + TERMS.filter(t => t.past).map(t => {
+    const on = cur === "semestr-" + t.id || SUBJECTS.some(s => s.term === t.id && s.id === cur);
+    return `<a class="navlink" href="#semestr-${t.id}" ${on ? 'aria-current="page"' : ""}><span class="dot" style="--c:var(--muted)"></span>${esc(t.nazwa.replace("Rok 1 · ", "Rok 1, "))} ${esc(t.rok)}<span class="pct">${termProgress(t).pct}%</span></a>`;
+  }).join("") + `</div>`;
 }
 
 const ZCOL = ["var(--z1)", "var(--z2)", "var(--z3)"];
@@ -747,13 +1287,14 @@ function renderHome(){
   const d = new Date();
   let h = `<header class="hhead"><div class="day">${DNI[d.getDay()]}, ${d.getDate()} ${MIES[d.getMonth()]}</div><h1>Studia</h1>
     <div class="who">Psychologia SWPS · rok 2, semestr zimowy</div>
+    <a class="hmenu" href="#menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
     <button class="hsearch" type="button" id="hsearch" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     ${seg}<div class="segl">${segl}</div></header>`;
   const up = upcoming();
   if (up.length) {
     h += `<div class="duebox"><div class="k"><span>Do zaliczenia</span><a href="#terminy">Wszystkie (${up.length}) →</a></div>` + up.slice(0, 3).map(x => { const s = SUBJECTS.find(y => y.id === x.p); const k = s && KROTKO[s.id] ? KROTKO[s.id][0] : (s ? s.nazwa : "");
       return `<a class="due" href="#terminy" style="--c:var(${s ? s.kolor : "--accent"})"><b>${esc(x.n)}</b><span class="s">${esc(k)}</span><span class="w">${kiedy(daysTo(x.d))}</span></a>`; }).join("") + `</div>`; }
-  TERMS.forEach(t => {
+  TERMS.filter(t => !t.past).forEach(t => {
     h += `<section class="term"><div class="term-head"><h2>${esc(t.nazwa)}</h2><span class="chip mono">${esc(t.rok)}</span></div>`;
     Object.entries(t.bloki).forEach(([k, label]) => {
       const subs = SUBJECTS.filter(s => s.term === t.id && s.blok === k);
@@ -790,7 +1331,7 @@ function renderSubject(s){
   const list = s.tematy.map((x, i) => ({...x, i})).filter(x => x.t === tab);
   const nW = s.tematy.filter(x => x.t === "W").length, nC = s.tematy.length - nW;
   let h = `<header class="subj-head" style="--c:var(${s.kolor})">
-    <div class="eyebrow">${esc(t.nazwa)} ${esc(t.rok)} · ${esc(t.bloki[s.blok] || s.blok)}</div>
+    <div class="eyebrow">${t.past ? `<a class="back" href="#semestr-${t.id}">← ${esc(t.nazwa)} ${esc(t.rok)}</a>` : esc(t.nazwa) + " " + esc(t.rok) + " · " + esc(t.bloki[s.blok] || s.blok)}</div>
     <h1>${esc(s.nazwa)}</h1><p class="lede">${esc(s.opis)}</p></header>
   <div class="facts">
     <div class="fact"><span>ECTS</span><b class="mono">${s.ects ?? "–"}</b></div>
@@ -805,10 +1346,10 @@ function renderSubject(s){
     <div class="panel-head"><h2>Narzędzia do nauki</h2></div>
     <div id="tools"></div>
   </section>
-${(() => { const ms = MATERIALY.filter(m => m.p === s.id); return ms.length ? `
+${(() => { const ms = MATERIALY.filter(m => m.p === s.id); return ms.length || t.past ? `
   <section class="panel" style="--c:var(${s.kolor})">
-    <div class="panel-head"><h2>Materiały</h2><span class="chip">${ms.length} plików PDF</span></div>
-    <div class="matlist">${ms.map(m => `<button type="button" class="matitem" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><small>${esc(m.z)}</small><b>${esc(m.n)}</b><small>${esc(m.o)}</small></button>`).join("")}</div>
+    <div class="panel-head"><h2>Materiały</h2><span class="chip">${ms.length ? ms.length + " plików PDF" : "na razie pusto"}</span></div>
+    ${ms.length ? "" : `<div class="empty">Nie ma tu jeszcze materiałów z tego przedmiotu. Wrzuć je do projektu, a pojawią się w tym miejscu.</div>`}<div class="matlist">${ms.map(m => `<button type="button" class="matitem" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><small>${esc(m.z)}</small><b>${esc(m.n)}</b><small>${esc(m.o)}</small></button>`).join("")}</div>
   </section>` : ""; })()}
 
   ${terminy(s)}
@@ -817,7 +1358,7 @@ ${s.brakSylabusa ? `<div class="howto"><b>Brak sylabusa.</b> Wrzuć sylabus tego
     <div class="panel-head"><h2>Tematy</h2>
       <div class="tabs" role="tablist">
         ${nW ? `<button role="tab" id="tab-W" aria-selected="${tab === "W"}" data-tab="W">Wykłady (${nW})</button>` : ""}
-        ${nC ? `<button role="tab" id="tab-C" aria-selected="${tab === "C"}" data-tab="C">Ćwiczenia (${nC})</button>` : ""}
+        ${nC ? `<button role="tab" id="tab-C" aria-selected="${tab === "C"}" data-tab="C">${esc(s.cLabel || "Ćwiczenia")} (${nC})</button>` : ""}
       </div></div>
     <ol class="topics">` + list.map((x, k) => {
       const key = topicKey(s, x.i); const d = !!state.done[key];
@@ -886,6 +1427,36 @@ function renderSearch(q){
     <div class="results">` + hits.slice(0, 80).map(h => `<a class="hit" href="#${h.s.id}" data-tab="${h.tab || ""}" style="--c:var(${h.s.kolor})"><small>${esc(h.s.nazwa)} · ${esc(h.sub.length > 140 ? h.sub.slice(0, 140) + "…" : h.sub)}</small>${mk(h.title)}</a>`).join("") + `</div>`;
 }
 
+function isPast(s){ const t = TERMS.find(x => x.id === s.term); return !!(t && t.past); }
+function termProgress(t){ let d = 0, n = 0; SUBJECTS.filter(s => s.term === t.id).forEach(s => { const p = subjProgress(s); d += p.d; n += p.n; }); return { d, n, pct: n ? Math.round(d / n * 100) : 0 }; }
+function renderSemester(t){
+  const subs = SUBJECTS.filter(s => s.term === t.id); const p = termProgress(t);
+  const ects = subs.reduce((a, s) => a + (s.ects || 0), 0); const nm = MATERIALY.filter(m => subs.some(s => s.id === m.p)).length;
+  return `<header><div class="eyebrow">Poprzedni semestr</div><h1>${esc(t.nazwa)}</h1>
+    <p class="lede">Rok akademicki ${esc(t.rok)}. Tematy, literatura i zasady zaliczenia z sylabusów. Materiały z tego semestru dodasz później, każdy przedmiot ma na nie miejsce.</p>
+    <div class="stats">
+      <div class="stat"><b class="mono">${subs.length}</b><span>przedmiotów</span></div>
+      <div class="stat"><b class="mono">${p.n}</b><span>tematów</span></div>
+      <div class="stat"><b class="mono">${p.d}/${p.n}</b><span>opanowanych</span></div>
+      <div class="stat"><b class="mono">${ects}</b><span>ECTS</span></div>
+      <div class="stat"><b class="mono">${nm}</b><span>plików</span></div>
+    </div></header>
+  <section class="term"><div class="grid">` + subs.map(s => {
+    const q = subjProgress(s); const nt = state.tools.filter(x => x.przedmiot === s.id).length; const m = MATERIALY.filter(x => x.p === s.id).length;
+    return `<a class="card" href="#${s.id}" style="--c:var(${s.kolor})"><h2>${esc(s.nazwa)}</h2>
+      <div class="meta"><span class="chip mono">${s.ects} ECTS</span><span class="chip">${esc(s.godziny)}</span>${EGZAMIN[s.id] ? `<span class="chip exam">egzamin: ${esc(EGZAMIN[s.id].k.toLowerCase())}</span>` : ""}</div>
+      <div class="bar" aria-hidden="true"><i style="width:${q.pct}%"></i></div>
+      <div class="foot"><span>${q.d} z ${q.n} tematów</span><span>${m ? m + " PDF · " : ""}${nt} ${nt === 1 ? "narzędzie" : (nt >= 2 && nt <= 4 ? "narzędzia" : "narzędzi")}</span></div></a>`;
+  }).join("") + `</div></section>` + scaleFooter();
+}
+function renderMenu(){
+  const cur = TERMS.find(t => !t.past);
+  const link = (href, txt, c) => `<a class="navlink" href="${href}" style="--c:${c}"><span class="dot"></span>${txt}</a>`;
+  return `<header><div class="eyebrow">Menu</div><h1>Atlas studiów</h1></header><div class="menu">
+    <div class="navgroup">${link("#plan", "Plan zajęć", "var(--accent)")}${link("#terminy", "Terminy zaliczeń", "var(--accent)")}</div>
+    <div class="navgroup"><h3>${esc(cur.nazwa)} ${esc(cur.rok)}</h3>${SUBJECTS.filter(s => s.term === cur.id).map(s => link("#" + s.id, esc(s.nazwa), `var(${s.kolor})`)).join("")}</div>
+    <div class="navgroup"><h3>Poprzednie semestry</h3>${TERMS.filter(t => t.past).map(t => link("#semestr-" + t.id, esc(t.nazwa) + " " + esc(t.rok), "var(--muted)")).join("")}</div></div>`;
+}
 function render(){
   renderNav();
   const id = location.hash.slice(1);
@@ -894,9 +1465,11 @@ function render(){
   if (state.q.trim().length >= 2) main.innerHTML = renderSearch(state.q.trim());
   else if (id === "plan") main.innerHTML = renderPlan();
   else if (id === "terminy") main.innerHTML = renderTerms();
+  else if (id.startsWith("semestr-") && TERMS.some(t => t.past && "semestr-" + t.id === id)) main.innerHTML = renderSemester(TERMS.find(t => "semestr-" + t.id === id));
+  else if (id === "menu") main.innerHTML = renderMenu();
   else if (s) { main.innerHTML = renderSubject(s); renderTools(s); }
   else main.innerHTML = renderHome();
-  document.body.classList.toggle("home", !state.q.trim() && !s && id !== "plan" && id !== "terminy");
+  document.body.classList.toggle("home", !state.q.trim() && !s && id !== "plan" && id !== "terminy" && id !== "menu" && !id.startsWith("semestr-"));
   if (!document.body.classList.contains("home")) document.body.classList.remove("szukaj");
 }
 
