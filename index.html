@@ -1166,7 +1166,10 @@ const MATERIALY = [
   { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 6: dorastanie", o:"Brzezińska i in., moje notatki", u:"materialy/ceee0cd1d1e1ced846e99967fa3f4648.pdf", t:[13,4] },
   { p:"psychologia-rozwoju-czlowieka", z:"Kolokwium", n:"Rozdz. 7: dorosłość", o:"Brzezińska i in., moje notatki", u:"materialy/de96c4ae0c82a1c3ff22c36792749107.pdf", t:[14,15,6,8] },
   { p:"psychologia-rozwoju-czlowieka", z:"Moje notatki", n:"Notatki z wykładów, semestr letni", o:"51 s.", u:"materialy/9085fb4ca6afa8f6c1ac9373012218b6.pdf", t:[0,1,2,3,4,5,6,7,8,9] },
-  { p:"psychologia-spoleczna", z:"Moje notatki", n:"Wykłady 1–2: wpływ społeczny, poznanie społeczne", o:"10 s.", u:"materialy/2f7a169a13dda287368066996d5d68cc.pdf", t:[0,1] }
+  { p:"psychologia-spoleczna", z:"Moje notatki", n:"Wykłady 1–2: wpływ społeczny, poznanie społeczne", o:"10 s.", u:"materialy/2f7a169a13dda287368066996d5d68cc.pdf", t:[0,1] },
+  { p:"metodologia-i-statystyka", z:"Notatka do kolokwium", n:"Statystyka: notatka do kolokwium", o:"26 s.: miary, progi siły efektu i założeń, przygotowanie bazy, statystyki opisowe, normalność, korelacje, kontyngencja, testy dla prób niezależnych, zależnych i jednej próby, kroki w Jamovi i wzory raportów", u:"materialy/792f80e7110c1b1c6ff8f891083a7670.pdf", t:[9,10,11,12,13,14] },
+  { p:"metodologia-i-statystyka", z:"Notatka do kolokwium", n:"Ściąga: progi i wybór testu", o:"2 s.: progi siły efektu i założeń, który wariant testu, jaki test do jakiego pytania lub hipotezy, kierunek hipotezy w Jamovi", u:"materialy/4c5f91330fd73809163d749bb0f76ddd.pdf", t:[9,10,11,12,13,14] },
+  { p:"metodologia-i-statystyka", z:"Notatka do kolokwium", n:"Oznaczenia i skróty w statystyce", o:"1 s.: symbole (N, M, Me, SD, df, W, rrb, d Cohena, H₀, α, 1−β i inne) i ich znaczenie", u:"materialy/909234f172677c789a3e614714a45329.pdf", t:[9,10,11,12,13,14] }
 ];
 const matFor = (sid, i) => MATERIALY.filter(m => m.p === sid && m.t.includes(i));
 const matLink = m => `<button type="button" class="mat" data-pdf="${esc(m.u)}" data-title="${esc(m.z + ": " + m.n)}"><span class="pdf">PDF</span>${esc(m.z)}: ${esc(m.n)}</button>`;
